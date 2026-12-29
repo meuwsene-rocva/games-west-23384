@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
   <title>Oefening 2: Sociale Kaart & Netwerkkoppeling | MBO College West – KD 23384 Sociaal werk</title>
-  
-  
-  
   <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
 :root {
   --text: #36404D;
@@ -1293,16 +1290,81 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
   global.SW = SW;
 })(window);
 </script>
-  <script>/* Oefening 2: Sociale Kaart & Netwerkkoppeling (B1-K1-W3, KD p. 9-10) – Oefenwerkplaats v3 */
+  <script>/* Oefening 2: Sociale Kaart & Netwerkkoppeling (B1-K1-W3, KD p. 9-10) – Ronde 3 Bedienbare Wijkkaart */
 (function (global) {
   'use strict';
 
   const TARGETS_BASE = [
-    { id: 'koffie', name: 'Koffieochtend De Kade', svgName: 'Koffieochtend De Kade', kind: 'informal', tag: 'Informeel', icon: 'cup', desc: 'Laagdrempelige buurtgroep voor ontmoeting en praatje.' },
-    { id: 'schuldhulp', name: 'Schuldhulp & Budgetteam West', svgName: 'Schuldhulp & Budgetteam', kind: 'formal', tag: 'Formeel', icon: 'euro', desc: 'Professionele hulp bij schulden, beslag en achterstanden.' },
-    { id: 'wijkteam', name: 'Wijkteam Gezin & Zorg', svgName: 'Wijkteam Gezin & Zorg', kind: 'formal', tag: 'Formeel', icon: 'care', desc: 'Professionele ondersteuning bij overbelasting en opvoeding.' },
-    { id: 'maatje', name: 'Buurtmaatje / Taalmaatje', svgName: 'Buurt- / Taalmaatje', kind: 'informal', tag: 'Informeel', icon: 'book', desc: 'Vrijwillige 1-op-1 ondersteuning bij taal of boodschappen.' },
-    { id: 'weigeren', name: 'Geen koppeling (gemotiveerd weigeren)', svgName: 'Geen koppeling (weigeren)', kind: 'refuse', tag: 'Eigen regie', icon: 'shield', desc: 'Respecteer een gemotiveerde weigering en houd de deur open.' }
+    {
+      id: 'wijkteam',
+      name: 'Wijkteam Gezin & Zorg',
+      svgName: 'Wijkteam Gezin',
+      place: 'Wijkpost West · Lelieplein 14',
+      kind: 'formal',
+      tag: 'Formeel',
+      icon: 'care',
+      x: 392, y: 74,
+      bereikbaarheid: '5 min lopen vanaf Lelieplein (bushalte lijn 22) · gelijkvloers · ook huisbezoek mogelijk.',
+      beschikbaarheid: 'Ma t/m vr 08:30–17:00 · vaste gezinsprofessional binnen 3 werkdagen beschikbaar.',
+      terugkoppeling: 'Warme overdracht met toestemming: bewoner ontvangt naam contactpersoon, eerste afspraakdatum en belcheck na 1 week.',
+      desc: 'Professionele ondersteuning bij overbelasting, opvoeding en complexe gezinsvragen.'
+    },
+    {
+      id: 'maatje',
+      name: 'Buurtmaatje / Taalmaatje',
+      svgName: 'Taalpunt / Maatje',
+      place: 'Wijkbibliotheek · Marktlaan 8',
+      kind: 'informal',
+      tag: 'Informeel',
+      icon: 'book',
+      x: 604, y: 74,
+      bereikbaarheid: '6 min lopen via Marktlaan · lift aanwezig · ook 1-op-1 op rustige leesplek of dichtbij huis.',
+      beschikbaarheid: 'Flexibele dag- én avondmomenten · vrijwillig maatje beschikbaar vanaf volgende week.',
+      terugkoppeling: 'Kennismaking op proef samen inplannen; na 2 ontmoetingen korte terugkoppeling of de match prettig voelt.',
+      desc: 'Vrijwillige 1-op-1 ondersteuning bij taal oefenen, dagelijkse vragen of eropuit gaan.'
+    },
+    {
+      id: 'koffie',
+      name: 'Koffieochtend De Kade',
+      svgName: 'Buurthuis De Kade',
+      place: 'Buurthuis De Kade · Kadeweg 2',
+      kind: 'informal',
+      tag: 'Informeel',
+      icon: 'cup',
+      x: 392, y: 204,
+      bereikbaarheid: '3 min lopen vanaf de flats · rolstoeltoegankelijk · bushalte Kadebrug voor de deur.',
+      beschikbaarheid: 'Di & do 09:30–11:30 · vrije inloop, direct plek zonder wachtlijst of aanmelding vooraf.',
+      terugkoppeling: 'Laagdrempelig samen voorstellen aan de gastheer/gastvrouw; bewoner bepaalt zelf hoe lang en hoe vaak hij/zij komt.',
+      desc: 'Laagdrempelige buurtgroep voor ontmoeting, koffie en aanspraak in de eigen wijk.'
+    },
+    {
+      id: 'schuldhulp',
+      name: 'Schuldhulp & Budgetteam West',
+      svgName: 'Financieel Punt',
+      place: 'Financieel Punt · Kadeweg 48',
+      kind: 'formal',
+      tag: 'Formeel',
+      icon: 'euro',
+      x: 604, y: 204,
+      bereikbaarheid: '7 min lopen of telefonisch/spreekkamer · gesloten spreekkamer (AVG-privacy) · geen buren in wachtruimte.',
+      beschikbaarheid: 'Ma t/m vr · spoedintake bij dreigende afsluiting of beslag binnen 48 uur beschikbaar.',
+      terugkoppeling: 'Warme aanmelding met schriftelijke samenvatting voor bewoner; bevestiging intake binnen 2 werkdagen en vinger aan de pols.',
+      desc: 'Professionele vertrouwelijke hulp bij schulden, aanmaningen, beslag en betalingsregelingen.'
+    },
+    {
+      id: 'weigeren',
+      name: 'Geen koppeling (gemotiveerd weigeren)',
+      svgName: 'Geen koppeling (weigeren)',
+      place: 'Eigen regie · geen externe overdracht',
+      kind: 'refuse',
+      tag: 'Eigen regie',
+      icon: 'shield',
+      x: 500, y: 312,
+      bereikbaarheid: 'Geen locatiebezoek nodig · sociaal werker blijft laagdrempelig bereikbaar via inloop of telefoon.',
+      beschikbaarheid: 'Direct vast te leggen · bewoner kan op elk later moment zelf opnieuw contact opnemen.',
+      terugkoppeling: 'Eigen keuze expliciet bevestigen, afspraak kort en feitelijk noteren (zonder gegevens te delen) en contactkaartje achterlaten.',
+      desc: 'Respecteer een gemotiveerde weigering, bewaak eigen regie en houd de deur open.'
+    }
   ];
 
   const REFUSAL_REASONS = [
@@ -1315,31 +1377,36 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     {
       id: 'A',
       short: 'Variant A · Noorderkade',
-      briefHTML: 'Werk op het prikbord <span class="term-dotted" title="Overzicht van formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Ga eerst <strong>in gesprek</strong>, stel een verdiepende vraag, leg bij externe koppeling <strong>AVG-toestemming</strong> vast en trek een verbindingslijn (klik of sleep). Een gemotiveerde weigering is toegestaan.',
+      briefHTML: 'Verbind op de <strong>wijkkaart Noorderkade</strong> elke hulpvraag met een passende plek (of gemotiveerde weigering). Ga eerst <strong>in gesprek + doorvragen</strong>, check <strong>bereikbaarheid, beschikbaarheid &amp; AVG</strong> en herstel een verkeerde route direct.',
       residents: [
         {
-          id: 'r1', name: 'Mevr. Yilmaz (fictief)', short: 'Mevr. Yilmaz', shirt: '#7C3AED', summary: 'Stapelende aanmaningen, dreigende afsluiting energie.',
+          id: 'r1', name: 'Mevr. Yilmaz (fictief)', short: 'Mevr. Yilmaz', home: 'Flat De Lelie', x: 112, y: 78, shirt: '#7C3AED',
+          summary: 'Stapelende aanmaningen, dreigende afsluiting energie.',
           draagkracht: 25, draaglast: 90,
           voice1: '“Ik lig elke nacht wakker van alle enveloppen en aanmaningen. Het groeit mij echt boven het hoofd.”',
           followUpQ: 'Vraag door naar draaglast & privacy',
-          voice2: '“Mijn buren hoeven niet te weten hoe diep ik in de problemen zit; ik zoek vertrouwelijke, deskundige ondersteuning om overzicht te krijgen.”',
+          voice2: '“Mijn buren hoeven niet te weten hoe diep ik in de problemen zit; ik zoek binnen een paar dagen vertrouwelijke, deskundige hulp in een dichte spreekkamer.”',
           correctTarget: 'schuldhulp',
           conflictTarget: 'koffie',
           conflictReason: 'Mevr. Yilmaz wil geen geldzorgen delen in een open buurtgroep uit de eigen straat (AVG/privacy- en schaamterisico).',
-          wrongHint: 'De draaglast is veel hoger dan de draagkracht en ze vraagt vertrouwelijke deskundige hulp. Een informeel traject is niet verplicht; schakel formele schuldhulp in.'
+          mismatchReason: 'Let op beschikbaarheid en deskundigheid: bij dreigende energieafsluiting is binnen 48 uur een gesloten spreekkamer met formele schuldhulp nodig.',
+          wrongHint: 'De draaglast is veel hoger dan de draagkracht en ze vraagt spoedige, vertrouwelijke hulp in een gesloten spreekkamer (Financieel Punt).'
         },
         {
-          id: 'r2', name: 'Dhr. Hendriks (fictief)', short: 'Dhr. Hendriks', shirt: '#0F766E', summary: 'Mist aanspraak sinds buurtsuper op de hoek sloot.',
+          id: 'r2', name: 'Dhr. Hendriks (fictief)', short: 'Dhr. Hendriks', home: 'Kadeplein', x: 112, y: 184, shirt: '#0F766E',
+          summary: 'Mist aanspraak sinds de buurtsuper op de hoek sloot.',
           draagkracht: 75, draaglast: 35,
           voice1: '“Thuis red ik mij nog goed hoor, maar de middagen duren soms lang sinds ik bijna niemand meer tegenkom bij de winkel.”',
-          followUpQ: 'Vraag door naar eigen wens & energie',
-          voice2: '“Ik hoef geen hulpverlening aan huis, maar af en toe op loopafstand met buurtgenoten aan tafel zitten lijkt mij wel gezellig.”',
+          followUpQ: 'Vraag door naar bereikbaarheid & eigen wens',
+          voice2: '“Ik hoef geen hulpverlening aan huis, maar op 3 minuten lopen gelijkvloers met buurtgenoten aan tafel zitten op di/do-ochtend lijkt mij heerlijk.”',
           correctTarget: 'koffie',
           conflictTarget: null,
-          wrongHint: 'Dhr. Hendriks heeft goede draagkracht en wil laagdrempelige ontmoeting met buurtgenoten dichtbij huis.'
+          mismatchReason: 'Deze plek past niet bij zijn wens: hij zoekt laagdrempelige ontmoeting op korte loopafstand met directe inloop zonder hulpverleningstraject.',
+          wrongHint: 'Dhr. Hendriks heeft goede draagkracht en wil laagdrempelige ontmoeting dichtbij huis (Buurthuis De Kade, 3 min lopen, direct plek).'
         },
         {
-          id: 'r3', name: 'Karim B. (fictief)', short: 'Karim B.', shirt: '#B45309', summary: 'Buurman tipte hem voor extra ondersteuning bij taal.',
+          id: 'r3', name: 'Karim B. (fictief)', short: 'Karim B.', home: 'Hofstraat', x: 112, y: 290, shirt: '#B45309',
+          summary: 'Buurman tipte hem voor extra ondersteuning bij taal.',
           draagkracht: 70, draaglast: 45,
           voice1: '“Aardig dat de buurman meedenkt, maar met mijn ploegendienst is het lastig plannen.”',
           followUpQ: 'Vraag door naar eigen grens & voorkeur',
@@ -1347,38 +1414,44 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           correctTarget: 'weigeren',
           conflictTarget: 'maatje',
           conflictReason: 'Karim heeft expliciet aangegeven nu geen koppeling te willen. Toch koppelen schendt eigen regie en privacy.',
-          wrongHint: 'Karim maakt een duidelijke eigen afweging om nu geen koppeling aan te gaan. Respecteer dit als gemotiveerde weigering.'
+          mismatchReason: 'Karim wil op dit moment geen externe locatie of traject. Respecteer zijn eigen afweging.',
+          wrongHint: 'Karim maakt een duidelijke eigen afweging om nu geen koppeling aan te gaan. Kies ‘Geen koppeling (weigeren)’.'
         }
       ]
     },
     {
       id: 'B',
       short: 'Variant B · Mantelzorg & Taal',
-      briefHTML: 'Nieuwe bewoners op het prikbord <span class="term-dotted" title="Formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Voer gesprek + verdiepende vraag, borg <strong>AVG-toestemming</strong> bij externe koppeling en weeg formeel, informeel of weigeren af.',
+      briefHTML: 'Nieuwe hulpvragen op de <strong>wijkkaart Noorderkade</strong>. Voer gesprek + verdiepende vraag, check <strong>bereikbaarheid, beschikbaarheid &amp; AVG</strong> en verbind (of weiger gemotiveerd).',
       residents: [
         {
-          id: 'r1', name: 'Sanne V. (fictief)', short: 'Sanne V.', shirt: '#9333EA', summary: 'Alleenstaande ouder, kind valt uit op school, ernstige uitputting.',
+          id: 'r1', name: 'Sanne V. (fictief)', short: 'Sanne V.', home: 'Flat De Lelie', x: 112, y: 78, shirt: '#9333EA',
+          summary: 'Alleenstaande ouder, kind valt uit op school, ernstige uitputting.',
           draagkracht: 20, draaglast: 92,
           voice1: '“Ik werk drie diensten, slaap amper en de gesprekken met school stapelen zich op.”',
-          followUpQ: 'Vraag door naar draaglast & nodige steun',
-          voice2: '“Een luisterend oor van een vrijwilliger is lief, maar niet genoeg. Ik heb een vaste deskundige nodig die met school en mij meedenkt.”',
+          followUpQ: 'Vraag door naar draaglast & bereikbaarheid',
+          voice2: '“Een luisterend oor van een vrijwilliger is lief, maar niet genoeg. Ik heb snel een vaste gezinsprofessional nodig, liefst vlakbij Lelieplein of aan huis.”',
           correctTarget: 'wijkteam',
           conflictTarget: 'maatje',
           conflictReason: 'Bij ernstige gezins- en opvoedoverbelasting is een vrijwillig maatje onveilig en ontoereikend.',
-          wrongHint: 'Hier is professionele gezinsondersteuning nodig (Wijkteam). Een informeel traject mag nooit worden opgelegd.'
+          mismatchReason: 'Controleer type hulp en beschikbaarheid: Sanne heeft binnen enkele werkdagen professionele gezinsondersteuning (evt. huisbezoek) nodig.',
+          wrongHint: 'Koppel Sanne aan Wijkpost West (Wijkteam Gezin & Zorg: 5 min lopen of huisbezoek, binnen 3 werkdagen).'
         },
         {
-          id: 'r2', name: 'Fatima A. (fictief)', short: 'Fatima A.', shirt: '#0F766E', summary: 'Wil graag zekerder worden in Nederlands spreken.',
+          id: 'r2', name: 'Fatima A. (fictief)', short: 'Fatima A.', home: 'Kadeplein', x: 112, y: 184, shirt: '#0F766E',
+          summary: 'Wil graag zekerder worden in Nederlands spreken.',
           draagkracht: 80, draaglast: 30,
           voice1: '“Ik begrijp bijna alles al goed, maar in een grote groep klap ik snel dicht als ik moet spreken.”',
-          followUpQ: 'Vraag door naar passende vorm',
-          voice2: '“Rustig 1-op-1 oefenen met iemand uit de buurt past goed bij mijn werktijden en helpt mij richting vrijwilligerswerk.”',
+          followUpQ: 'Vraag door naar passende vorm & tijden',
+          voice2: '“Rustig 1-op-1 oefenen op een flexibel avondmoment in de wijkbibliotheek past goed bij mijn werktijden.”',
           correctTarget: 'maatje',
           conflictTarget: null,
-          wrongHint: 'Fatima vraagt zelf gericht om laagdrempelige 1-op-1 oefening en heeft voldoende draagkracht.'
+          mismatchReason: 'Kijk naar vorm en beschikbaarheid: een drukke ochtendgroep of formeel loket sluit niet aan bij haar wens voor rustig 1-op-1 oefenen in de avond.',
+          wrongHint: 'Fatima zoekt 1-op-1 taaloefening met flexibele avondmomenten (Taalpunt / Buurt- & Taalmaatje aan de Marktlaan).'
         },
         {
-          id: 'r3', name: 'Dhr. De Vries (fictief)', short: 'Dhr. De Vries', shirt: '#475569', summary: 'Woont rustig alleen; buren vinden hem erg stil.',
+          id: 'r3', name: 'Dhr. De Vries (fictief)', short: 'Dhr. De Vries', home: 'Hofstraat', x: 112, y: 290, shirt: '#475569',
+          summary: 'Woont rustig alleen; buren vinden hem erg stil.',
           draagkracht: 78, draaglast: 25,
           voice1: '“De buren bedoelen het goed, maar ik vind mijn rust in de straat eigenlijk wel prettig.”',
           followUpQ: 'Vraag door naar eigen netwerk & grens',
@@ -1386,17 +1459,19 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           correctTarget: 'weigeren',
           conflictTarget: 'koffie',
           conflictReason: 'Dhr. De Vries wijst een koppeling gemotiveerd af; toch aanmelden schendt zijn eigen regie.',
-          wrongHint: 'Geen ondersteuningsvraag en heldere eigen grens: kies ‘Geen koppeling (gemotiveerd weigeren)’.'
+          mismatchReason: 'Dhr. De Vries heeft geen ondersteuningsvraag en geeft duidelijk zijn eigen grens aan.',
+          wrongHint: 'Geen ondersteuningsvraag en heldere eigen grens: kies ‘Geen koppeling (weigeren)’.'
         }
       ]
     },
     {
       id: 'C',
-      short: 'Variant C · Burenconflict',
-      briefHTML: 'Nieuwe bewoners op het prikbord <span class="term-dotted" title="Formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Voer gesprek + verdiepende vraag, borg <strong>AVG-toestemming</strong> en let scherp op conflictrisico en draaglast.',
+      short: 'Variant C · Burenconflict & Mobiliteit',
+      briefHTML: 'Nieuwe hulpvragen op de <strong>wijkkaart Noorderkade</strong>. Voer gesprek + verdiepende vraag, let op <strong>bereikbaarheid, conflictrisico &amp; AVG</strong> en maak elke route herstelbaar.',
       residents: [
         {
-          id: 'r1', name: 'Mevr. Koster (fictief)', short: 'Mevr. Koster', shirt: '#BE185D', summary: 'Spanning in het portiek met twee directe buren.',
+          id: 'r1', name: 'Mevr. Koster (fictief)', short: 'Mevr. Koster', home: 'Flat De Lelie', x: 112, y: 78, shirt: '#BE185D',
+          summary: 'Spanning in het portiek met twee directe buren.',
           draagkracht: 65, draaglast: 55,
           voice1: '“Het is op de gang al maanden ongemakkelijk met de bovenburen, dus ik blijf liever op mijzelf.”',
           followUpQ: 'Vraag door naar veiligheid & grens',
@@ -1404,123 +1479,224 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           correctTarget: 'weigeren',
           conflictTarget: 'koffie',
           conflictReason: 'VEILIGHEIDS-/CONFLICTRISICO: Koppelen aan een groep met een actief burenconflict is onveilig en tegen de uitdrukkelijke wens van de bewoner.',
-          wrongHint: 'Door het actieve conflict en haar duidelijke grens is een gemotiveerde weigering (‘Geen koppeling’) de juiste beroepskeuze.'
+          mismatchReason: 'Mevr. Koster kiest er bewust voor nu geen koppeling aan te gaan. Respecteer haar grens.',
+          wrongHint: 'Door het actieve conflict en haar duidelijke grens is ‘Geen koppeling (weigeren)’ de juiste beroepskeuze.'
         },
         {
-          id: 'r2', name: 'Jeroen T. (fictief)', short: 'Jeroen T.', shirt: '#1D4ED8', summary: 'Verloor baan, loonbeslag dreigt, post blijft dicht.',
+          id: 'r2', name: 'Jeroen T. (fictief)', short: 'Jeroen T.', home: 'Kadeplein', x: 112, y: 184, shirt: '#1D4ED8',
+          summary: 'Verloor baan, loonbeslag dreigt, post blijft dicht.',
           draagkracht: 30, draaglast: 88,
           voice1: '“Sinds mijn contract stopte stapelen de rekeningen op en heb ik brieven van de deurwaarder ontvangen.”',
-          followUpQ: 'Vraag door naar draaglast & gewenste hulp',
-          voice2: '“Ik kom er met tips alleen niet meer uit; ik wil graag professionele hulp om met schuldeisers afspraken te maken.”',
+          followUpQ: 'Vraag door naar urgentie & gewenste hulp',
+          voice2: '“Ik kom er met tips alleen niet meer uit; ik heb binnen 48 uur professionele hulp nodig om met schuldeisers afspraken te maken.”',
           correctTarget: 'schuldhulp',
           conflictTarget: null,
-          wrongHint: 'Bij dreigend beslag is professionele schuldhulp nodig (geen verplicht informeel traject).'
+          mismatchReason: 'Bij dreigend loonbeslag is spoedige formele schuldhulp nodig (Financieel Punt, spoedintake binnen 48 uur).',
+          wrongHint: 'Bij dreigend beslag past Financieel Punt Noord (Schuldhulp & Budgetteam, spoedintake binnen 48 uur).'
         },
         {
-          id: 'r3', name: 'Oma Noor (fictief)', short: 'Oma Noor', shirt: '#0F766E', summary: 'Nieuw in de flat, zoekt contact op loopafstand.',
+          id: 'r3', name: 'Oma Noor (fictief)', short: 'Oma Noor', home: 'Hofstraat', x: 112, y: 290, shirt: '#0F766E',
+          summary: 'Nieuw in de flat, slecht ter been, zoekt contact om de hoek.',
           draagkracht: 76, draaglast: 30,
           voice1: '“Ik woon hier pas twee maanden en ken behalve de bezorger nog bijna niemand in de straat.”',
           followUpQ: 'Vraag door naar mobiliteit & voorkeur',
-          voice2: '“Ver lopen gaat niet meer zo goed, maar even samen koffie drinken om de hoek in het buurthuis zou ik erg fijn vinden.”',
+          voice2: '“Ver lopen gaat niet meer met mijn rollator, maar op 3 minuten lopen gelijkvloers koffie drinken in het buurthuis zou ik erg fijn vinden.”',
           correctTarget: 'koffie',
           conflictTarget: null,
-          wrongHint: 'Oma Noor kiest zelf voor laagdrempelig buurtcontact dichtbij huis.'
+          mismatchReason: 'Let op bereikbaarheid met rollator: Oma Noor zoekt gelijkvloerse, laagdrempelige ontmoeting om de hoek zonder wachtlijst.',
+          wrongHint: 'Oma Noor kiest zelf voor laagdrempelig buurtcontact op korte, gelijkvloerse loopafstand (Buurthuis De Kade).'
         }
       ]
     }
   ];
 
   function targetIconSVG(icon) {
-    if (icon === 'cup') return `<rect x="-8" y="-6" width="14" height="12" rx="2" fill="#0E6BA8"/><path d="M6 -4 Q11 -4 11 0 Q11 4 6 4" fill="none" stroke="#0E6BA8" stroke-width="2"/><path d="M-4 -10 Q-2 -13 0 -10 M2 -10 Q4 -13 6 -10" fill="none" stroke="#64748B" stroke-width="1.4"/>`;
-    if (icon === 'euro') return `<circle cx="0" cy="0" r="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#3730A3">€</text>`;
-    if (icon === 'care') return `<path d="M0 8 C-10 1 -11 -7 -5 -8 C-2 -9 0 -6 0 -4 C0 -6 2 -9 5 -8 C11 -7 10 1 0 8 Z" fill="#4F46E5"/>`;
-    if (icon === 'book') return `<rect x="-9" y="-8" width="18" height="16" rx="2" fill="#0F766E"/><line x1="0" y1="-8" x2="0" y2="8" stroke="#FFFFFF" stroke-width="1.8"/><line x1="-6" y1="-2" x2="-2" y2="-2" stroke="#CCFBF1" stroke-width="1.4"/><line x1="2" y1="-2" x2="6" y2="-2" stroke="#CCFBF1" stroke-width="1.4"/>`;
-    return `<path d="M0 -10 L9 -6 V1 C9 6 5 10 0 11 C-5 10 -9 6 -9 1 V-6 Z" fill="#475569"/><path d="M-4 1 L-1 4 L5 -3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`;
+    if (icon === 'cup') return `<rect x="-7" y="-5" width="12" height="10" rx="2" fill="#0E6BA8"/><path d="M5 -3 Q9 -3 9 0 Q9 3 5 3" fill="none" stroke="#0E6BA8" stroke-width="1.8"/><path d="M-3 -9 Q-1 -12 1 -9 M2 -9 Q4 -12 6 -9" fill="none" stroke="#64748B" stroke-width="1.3"/>`;
+    if (icon === 'euro') return `<circle cx="0" cy="0" r="9.5" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/><text x="0" y="3.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730A3">€</text>`;
+    if (icon === 'care') return `<path d="M0 7 C-9 1 -10 -6 -4.5 -7.5 C-2 -8 0 -5.5 0 -3.5 C0 -5.5 2 -8 4.5 -7.5 C10 -6 9 1 0 7 Z" fill="#4F46E5"/>`;
+    if (icon === 'book') return `<rect x="-8" y="-7" width="16" height="14" rx="2" fill="#0F766E"/><line x1="0" y1="-7" x2="0" y2="7" stroke="#FFFFFF" stroke-width="1.6"/><line x1="-5" y1="-2" x2="-2" y2="-2" stroke="#CCFBF1" stroke-width="1.3"/><line x1="2" y1="-2" x2="5" y2="-2" stroke="#CCFBF1" stroke-width="1.3"/>`;
+    return `<path d="M0 -9 L8 -5.5 V1 C8 5.5 4.5 9 0 10 C-4.5 9 -8 5.5 -8 1 V-5.5 Z" fill="#475569"/><path d="M-3.5 1 L-1 3.5 L4.5 -2.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>`;
   }
 
-  function renderBoardSVG(v, targets, state) {
-    const resY = [88, 198, 308];
-    const tgtY = [64, 130, 196, 262, 328];
-
-    const cords = v.residents.map((r, ri) => {
+  function renderMapSVG(v, state) {
+    // Route paths following the Noorderkade street network (never occluded by buildings!)
+    const routes = v.residents.map((r, ri) => {
       const tid = state.links[r.id];
       if (!tid) return '';
-      const ti = targets.findIndex(t => t.id === tid);
-      if (ti < 0) return '';
-      const x1 = 270, y1 = resY[ri];
-      const x2 = 456, y2 = tgtY[ti];
+      const t = TARGETS_BASE.find(x => x.id === tid);
+      if (!t) return '';
+      const x1 = r.x + 96, y1 = r.y;
+      const x2 = tid === 'weigeren' ? t.x - 122 : t.x - 84;
+      const y2 = t.y;
       const isConflict = r.conflictTarget === tid;
+      const isMismatch = !!state.checkedMismatches[r.id];
       const isRefuse = tid === 'weigeren';
-      const targetObj = targets[ti];
-      const stroke = isConflict ? '#991B1B' : (isRefuse ? '#475569' : (targetObj.kind === 'formal' ? '#3730A3' : '#0E6BA8'));
-      const dash = (isRefuse || isConflict) ? 'stroke-dasharray="7 5"' : '';
-      return `<path class="svg-cord" d="M${x1} ${y1} C352 ${y1}, 374 ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="3.6" stroke-linecap="round" ${dash}/>
-              <circle cx="${x1}" cy="${y1}" r="5.5" fill="#D97706" stroke="#78350F" stroke-width="1.2"/>
-              <circle cx="${x2}" cy="${y2}" r="5.5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      const stroke = isConflict ? '#991B1B' : (isMismatch ? '#B45309' : (isRefuse ? '#475569' : (t.kind === 'formal' ? '#3730A3' : '#0F766E')));
+      const dash = (isConflict || isMismatch || isRefuse) ? 'stroke-dasharray="7 5"' : '';
+      const midTag = isConflict ? '⛔ Conflict' : (isMismatch ? '⚠ Herstel' : (isRefuse ? 'Regie' : '✓ Route'));
+
+      let d, mx, my;
+      if (t.x > 500) {
+        // East column (Taalpunt / Financieel Punt): follow Marktlaan/Kadeweg central street corridor!
+        const laneY = 135 + ri * 5;
+        d = `M${x1} ${y1} C${x1 + 32} ${y1}, 236 ${laneY}, 268 ${laneY} L486 ${laneY} C506 ${laneY}, 504 ${y2}, ${x2} ${y2}`;
+        mx = 496;
+        my = laneY;
+      } else if (isRefuse) {
+        d = `M${x1} ${y1} C${x1 + 48} ${y1}, ${x2 - 48} ${y2}, ${x2} ${y2}`;
+        mx = 294;
+        my = Math.round((y1 + y2) / 2);
+      } else {
+        // West column (Wijkteam / Buurthuis De Kade)
+        d = `M${x1} ${y1} C${x1 + 42} ${y1}, ${x2 - 42} ${y2}, ${x2} ${y2}`;
+        mx = 258;
+        my = Math.round((y1 + y2) / 2);
+      }
+
+      return `
+        <g pointer-events="none">
+          <path class="svg-cord" d="${d}" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" opacity="0.88"/>
+          <path class="svg-cord" d="${d}" fill="none" stroke="${stroke}" stroke-width="3.6" stroke-linecap="round" ${dash}/>
+          <circle cx="${x1}" cy="${y1}" r="5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="${x2}" cy="${y2}" r="5.5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.6"/>
+          <rect x="${mx - 29}" y="${my - 9.5}" width="58" height="18" rx="9" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.5"/>
+          <text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${stroke}">${midTag}</text>
+        </g>`;
     }).join('');
 
-    const leftCards = v.residents.map((r, i) => {
-      const y = resY[i];
-      const stage = state.consultStage[r.id] || 0; // 0=none, 1=initial, 2=follow-up done
+    // Resident home cards on west side of neighborhood map
+    const resPins = v.residents.map(r => {
+      const stage = state.consultStage[r.id] || 0;
       const consent = !!state.consent[r.id];
       const linked = state.links[r.id];
       const active = state.activeResident === r.id;
-      const isBad = r.conflictTarget && linked === r.conflictTarget;
-      const stroke = isBad ? '#991B1B' : (active ? '#0E6BA8' : (linked ? '#166534' : '#B8C2CF'));
+      const isBad = (r.conflictTarget && linked === r.conflictTarget) || !!state.checkedMismatches[r.id];
+      const stroke = isBad ? '#991B1B' : (active ? '#0E6BA8' : (linked ? '#166534' : '#94A3B8'));
       const fill = isBad ? '#FEF2F2' : (active ? '#EBF5FB' : '#FFFFFF');
-      const mouth = isBad ? 'M-5 6 Q0 2 5 6' : (stage >= 2 ? 'M-5 4 Q0 8 5 4' : 'M-4 5 L4 5');
-      const tilt = Math.max(-14, Math.min(14, Math.round((r.draaglast - r.draagkracht) / 5)));
+      const mouth = isBad ? 'M-4.5 5 Q0 1.5 4.5 5' : (stage >= 2 ? 'M-4.5 3.5 Q0 7 4.5 3.5' : 'M-3.5 4.5 L3.5 4.5');
+      const tilt = Math.max(-12, Math.min(12, Math.round((r.draaglast - r.draagkracht) / 6)));
+      const statusText = isBad
+        ? '⛔ Route herstellen'
+        : (stage >= 2 ? (consent ? '✓ Gesproken · AVG ✓' : '✓ Gesproken (2/2)') : (stage === 1 ? '▸ Stel vervolgvraag' : '⚠ Eerst spreken'));
+      const statusCol = isBad ? '#991B1B' : (stage >= 2 ? '#166534' : '#92400E');
 
       return `
-        <g class="svg-hit" data-svg-res="${r.id}" tabindex="0" role="button"
-           aria-label="${SW.esc(r.name)}" aria-pressed="${active}">
-          <rect x="20" y="${y - 44}" width="250" height="88" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.8 : 1.6}"/>
-          <circle cx="145" cy="${y - 36}" r="4.5" fill="${active ? '#0E6BA8' : '#E4002B'}"/>
-          <g transform="translate(52, ${y - 4})">
-            <circle cx="0" cy="0" r="22" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <path d="M-14 18 Q-14 5 0 5 Q14 5 14 18 Z" fill="${r.shirt}"/>
-            <circle cx="0" cy="-6" r="9.5" fill="#F3CBA4"/>
-            <circle cx="-3.5" cy="-7" r="1.2" fill="#36404D"/><circle cx="3.5" cy="-7" r="1.2" fill="#36404D"/>
-            <path d="${mouth}" fill="none" stroke="#36404D" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="svg-hit" data-svg-res="${r.id}" data-fk="g2-svg-res-${r.id}" tabindex="0" role="button"
+           aria-label="Bewoner ${SW.esc(r.name)}, ${SW.esc(r.home)}" aria-pressed="${active}">
+          <rect x="16" y="${r.y - 42}" width="192" height="84" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.8 : 1.6}"/>
+          <g transform="translate(42, ${r.y - 4})">
+            <circle cx="0" cy="0" r="19" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <path d="M-12 15 Q-12 4 0 4 Q12 4 12 15 Z" fill="${r.shirt}"/>
+            <circle cx="0" cy="-5" r="8" fill="#F3CBA4"/>
+            <circle cx="-3" cy="-6" r="1.1" fill="#36404D"/><circle cx="3" cy="-6" r="1.1" fill="#36404D"/>
+            <path d="${mouth}" fill="none" stroke="#36404D" stroke-width="1.3" stroke-linecap="round"/>
           </g>
-          <text x="84" y="${y - 16}" font-size="12.5" font-weight="700" fill="#36404D">${SW.esc(r.short)}</text>
-          <text x="84" y="${y}" font-size="10" font-weight="600" fill="${stage >= 2 ? '#166534' : '#92400E'}">
-            ${stage >= 2 ? (consent ? '✓ Gesproken · AVG akkoord' : '✓ Gesproken (2/2)') : (stage === 1 ? '▸ Stel vervolgvraag (1/2)' : '⚠ Eerst in gesprek gaan')}
-          </text>
-          <text x="84" y="${y + 18}" font-size="9.5" font-weight="700" fill="#166534">Kracht ${r.draagkracht}%</text>
-          <text x="144" y="${y + 18}" font-size="9.5" font-weight="700" fill="#92400E">Last ${r.draaglast}%</text>
-          <g transform="translate(132, ${y + 30})">
-            <line x1="-22" y1="0" x2="22" y2="0" stroke="#64748B" stroke-width="2" transform="rotate(${Math.round(tilt * 0.65)})"/>
-            <polygon points="-3.5,8 3.5,8 0,0" fill="#64748B"/>
+          <text x="68" y="${r.y - 21}" font-size="11.5" font-weight="700" fill="#36404D">${SW.esc(r.short)}</text>
+          <text x="68" y="${r.y - 8}" font-size="9" font-weight="600" fill="#5A6675">📍 ${SW.esc(r.home)}</text>
+          <text x="68" y="${r.y + 6}" font-size="9.5" font-weight="700" fill="${statusCol}">${statusText}</text>
+          <text x="68" y="${r.y + 21}" font-size="8.8" font-weight="700" fill="#166534">Kracht ${r.draagkracht}%</text>
+          <text x="122" y="${r.y + 21}" font-size="8.8" font-weight="700" fill="#92400E">Last ${r.draaglast}%</text>
+          <g transform="translate(116, ${r.y + 31})">
+            <line x1="-18" y1="0" x2="18" y2="0" stroke="#64748B" stroke-width="1.8" transform="rotate(${Math.round(tilt * 0.65)})"/>
+            <polygon points="-3,6.5 3,6.5 0,0" fill="#64748B"/>
           </g>
-          ${linked === 'weigeren' ? `<rect x="176" y="${y + 12}" width="84" height="19" rx="4" fill="#F3F4F6" stroke="#475569" stroke-dasharray="3 2"/><text x="218" y="${y + 25}" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">REGIE BEWAAKT</text>` : ''}
+          ${linked === 'weigeren' ? `<rect x="148" y="${r.y + 21}" width="54" height="15" rx="4" fill="#F3F4F6" stroke="#475569"/><text x="175" y="${r.y + 31.5}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#374151">REGIE</text>` : ''}
         </g>`;
     }).join('');
 
-    const rightCards = targets.map((t, i) => {
-      const y = tgtY[i];
+    // Map destination buildings + Eigen regie zone
+    const placePins = TARGETS_BASE.map(t => {
+      const isInspected = state.inspectedTarget === t.id;
+      const isLinkedToActive = state.activeResident && state.links[state.activeResident] === t.id;
       const badgeColor = t.kind === 'formal' ? '#3730A3' : (t.kind === 'informal' ? '#0F766E' : '#374151');
-      const ready = !!state.activeResident;
+      const bgFill = isLinkedToActive ? '#EBF5FB' : (isInspected ? '#FFFBEB' : '#FFFFFF');
+      const borderCol = isLinkedToActive ? '#0E6BA8' : (isInspected ? '#D97706' : badgeColor);
+
+      if (t.id === 'weigeren') {
+        return `
+          <g class="svg-hit" data-svg-tgt="${t.id}" data-fk="g2-svg-tgt-${t.id}" tabindex="0" role="button"
+             aria-label="Kies ${SW.esc(t.name)} (${SW.esc(t.tag)})" aria-pressed="${isLinkedToActive}">
+            <rect x="${t.x - 122}" y="${t.y - 26}" width="244" height="52" rx="10" fill="${bgFill}" stroke="${borderCol}" stroke-width="${isLinkedToActive || isInspected ? 2.5 : 1.6}" stroke-dasharray="6 4"/>
+            <g transform="translate(${t.x - 98}, ${t.y})">${targetIconSVG(t.icon)}</g>
+            <text x="${t.x - 76}" y="${t.y - 4}" font-size="11.5" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
+            <text x="${t.x - 76}" y="${t.y + 12}" font-size="9.5" font-weight="600" fill="#475569">Eigen regie · geen externe overdracht</text>
+          </g>`;
+      }
+
+      const shortMeta = t.id === 'koffie' ? '3 min · Di/Do · direct plek'
+        : t.id === 'schuldhulp' ? '7 min · AVG-kamer · 48u'
+        : t.id === 'wijkteam' ? '5 min/huis · binnen 3 dgn'
+        : '6 min · avond 1-op-1';
+
       return `
-        <g class="svg-hit" data-svg-tgt="${t.id}" tabindex="0" role="button" aria-label="Koppel aan ${SW.esc(t.name)} (${SW.esc(t.tag)})">
-          <rect x="456" y="${y - 26}" width="264" height="52" rx="9" fill="${ready ? '#F6FBFF' : '#FFFFFF'}"
-                stroke="${ready ? '#0E6BA8' : '#B8C2CF'}" stroke-width="${ready ? 2 : 1.5}" ${ready ? 'stroke-dasharray="5 3"' : ''}/>
-          <g transform="translate(480, ${y})">${targetIconSVG(t.icon)}</g>
-          <text x="502" y="${y - 4}" font-size="12" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
-          <text x="502" y="${y + 13}" font-size="10.5" font-weight="700" fill="${badgeColor}">${SW.esc(t.tag)}</text>
+        <g class="svg-hit" data-svg-tgt="${t.id}" data-fk="g2-svg-tgt-${t.id}" tabindex="0" role="button"
+           aria-label="Wijkplek ${SW.esc(t.name)} (${SW.esc(t.tag)}): ${SW.esc(shortMeta)}" aria-pressed="${isLinkedToActive}">
+          <!-- Gebouwsilhouet achter locatiekaart -->
+          <rect x="${t.x - 84}" y="${t.y - 36}" width="168" height="72" rx="10" fill="${bgFill}" stroke="${borderCol}" stroke-width="${isLinkedToActive || isInspected ? 2.6 : 1.7}"/>
+          <rect x="${t.x - 84}" y="${t.y - 36}" width="168" height="17" rx="9" fill="${badgeColor}"/>
+          <rect x="${t.x - 84}" y="${t.y - 25}" width="168" height="6" fill="${badgeColor}"/>
+          <text x="${t.x - 74}" y="${t.y - 24}" font-size="9" font-weight="700" fill="#FFFFFF">${SW.esc(t.tag.toUpperCase())}</text>
+          <text x="${t.x + 74}" y="${t.y - 24}" text-anchor="end" font-size="8.5" font-weight="600" fill="#E2E8F0">Klik = koppel</text>
+          <g transform="translate(${t.x - 62}, ${t.y + 8})">${targetIconSVG(t.icon)}</g>
+          <text x="${t.x - 42}" y="${t.y + 2}" font-size="11.2" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
+          <text x="${t.x - 42}" y="${t.y + 17}" font-size="9.3" font-weight="600" fill="#5A6675">${SW.esc(shortMeta)}</text>
         </g>`;
     }).join('');
 
-    return `<svg viewBox="0 0 740 374" role="img" aria-label="Interactief prikbord Sociale Kaart Noorderkade">
-      <defs><linearGradient id="g2Cork" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E7D8C3"/><stop offset="100%" stop-color="#D9C5A8"/></linearGradient></defs>
-      <rect x="0" y="0" width="740" height="374" fill="#9A724C"/>
-      <rect x="8" y="8" width="724" height="358" rx="8" fill="url(#g2Cork)"/>
-      <text x="22" y="29" font-size="11.5" font-weight="700" fill="#36404D">BEWONERS (klik om te kiezen)</text>
-      <text x="456" y="29" font-size="11.5" font-weight="700" fill="#36404D">SOCIALE KAART &amp; KEUZERUIMTE</text>
-      <rect x="294" y="14" width="142" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-      <text x="365" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.regieScore >= 85 ? '#166534' : '#92400E'}">Eigen regie: ${state.regieScore}%</text>
-      ${cords}${leftCards}${rightCards}
+    return `<svg viewBox="0 0 740 364" role="img" aria-label="Bedienbare wijkkaart Sociale Kaart Noorderkade met bewoners, wijkvoorzieningen, straten en routes">
+      <defs>
+        <linearGradient id="g2MapBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EEF4EC"/><stop offset="100%" stop-color="#E4EFE8"/></linearGradient>
+        <linearGradient id="g2Water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient>
+      </defs>
+      <!-- Wijkondergrond -->
+      <rect x="0" y="0" width="740" height="364" rx="10" fill="url(#g2MapBg)"/>
+      <!-- Noorderpark groenstrook -->
+      <rect x="260" y="18" width="456" height="236" rx="14" fill="#DCEBD8" opacity="0.65"/>
+      <circle cx="498" cy="140" r="18" fill="#A7D7A9" opacity="0.7"/>
+      <circle cx="516" cy="148" r="13" fill="#86C78A" opacity="0.7"/>
+      <circle cx="288" cy="240" r="14" fill="#A7D7A9" opacity="0.7"/>
+      <!-- Wegennet Noorderkade -->
+      <path d="M214 0 L214 364" stroke="#FFFFFF" stroke-width="18"/>
+      <path d="M214 0 L214 364" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <path d="M214 140 L740 140" stroke="#FFFFFF" stroke-width="16"/>
+      <path d="M214 140 L740 140" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 6"/>
+      <path d="M498 18 L498 268" stroke="#FFFFFF" stroke-width="14"/>
+      <path d="M498 18 L498 268" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 5"/>
+      <!-- Gracht Noorderkade (zuidrand) -->
+      <path d="M224 268 Q450 258 740 268 L740 282 Q450 272 224 282 Z" fill="url(#g2Water)"/>
+      <rect x="376" y="258" width="32" height="26" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+      <!-- Straatnamen & Bushalte -->
+      <text x="294" y="144" font-size="9" font-weight="700" fill="#64748B" letter-spacing="0.06em">MARKTLAAN</text>
+      <text x="580" y="144" font-size="9" font-weight="700" fill="#64748B" letter-spacing="0.06em">KADEWEG</text>
+      <rect x="228" y="244" width="76" height="17" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="266" y="255.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400E">🚌 Lijn 22</text>
+      <!-- Woonstrook links -->
+      <rect x="8" y="8" width="208" height="348" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="20" y="26" font-size="10.5" font-weight="700" fill="#36404D">BEWONERS · HULPVRAGEN</text>
+      <!-- Titelbalk rechtsboven & Eigen regie meter -->
+      <rect x="230" y="10" width="234" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="240" y="24.5" font-size="10" font-weight="700" fill="#36404D">WIJKKAART NOORDERKADE (N ↑ · 200 m)</text>
+      <rect x="576" y="10" width="148" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="650" y="24.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="${state.regieScore >= 85 ? '#166534' : '#92400E'}">Eigen regie: ${state.regieScore}%</text>
+      ${resPins}
+      ${placePins}
+      ${routes}
     </svg>`;
+  }
+
+  function preserveFocusExact(root, renderFn) {
+    const active = document.activeElement;
+    let sel = null;
+    if (active && root.contains(active)) {
+      const fk = active.getAttribute('data-fk');
+      if (fk) sel = `[data-fk="${CSS.escape(fk)}"]`;
+      else if (active.id) sel = '#' + CSS.escape(active.id);
+    }
+    renderFn();
+    if (sel) {
+      const next = root.querySelector(sel);
+      if (next && !next.disabled) next.focus({ preventScroll: true });
+    }
   }
 
   global.mountGame2 = function mountGame2(root, opts) {
@@ -1537,13 +1713,15 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         consultStage: {}, // 0, 1, 2
         consent: {},      // explicit AVG consent for external link
         activeResident: v.residents[0].id,
+        inspectedTarget: 'koffie',
         links: {},
+        checkedMismatches: {}, // tracks mismatched routes after checking so student sees & recovers them
         refusalReason: '',
         safetyBlocked: false,
         regieScore: 100,
         mistakes: 0,
         stepErrors: { consult: 0, link: 0, refuse: 0 },
-        banner: { type: 'info', title: 'Betrek eerst elke bewoner (gesprek + vervolgvraag)', text: 'Klik op ‘In gesprek’, stel de verdiepende vraag, vink bij externe koppeling AVG-toestemming aan en koppel daarna op het prikbord.' },
+        banner: { type: 'info', title: 'Verken de wijkkaart & spreek elke bewoner (2 stappen)', text: 'Klik op een wijkplek om bereikbaarheid en beschikbaarheid te bekijken, ga met elke bewoner in gesprek (+ doorvraag), check AVG-toestemming en trek de juiste route.' },
         hintText: '',
         showHint: false,
         completed: false
@@ -1551,12 +1729,39 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     }
 
     function rerender() {
-      SW.preserveFocus(root, render);
+      preserveFocusExact(root, render);
+    }
+
+    function recomputeSafety() {
+      const conflictActive = state.variant.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
+      const unsafeRefuse = state.refusalReason === 'toch_melden';
+      state.safetyBlocked = conflictActive || unsafeRefuse;
+    }
+
+    function unlinkResident(resId) {
+      const r = state.variant.residents.find(x => x.id === resId);
+      if (!r || !state.links[resId]) return;
+      delete state.links[resId];
+      delete state.checkedMismatches[resId];
+      if (!Object.values(state.links).includes('weigeren')) {
+        state.refusalReason = '';
+      }
+      recomputeSafety();
+      state.completed = false;
+      state.banner = {
+        type: 'info',
+        title: `Route bij ${r.short} losgekoppeld`,
+        text: `Kies nu op de wijkkaart een andere passende plek (of ‘Geen koppeling’) voor ${r.name}.`
+      };
+      state.hintText = ''; state.showHint = false;
+      SW.beep('info');
+      rerender();
     }
 
     function assignLink(resId, tgtId) {
       const r = state.variant.residents.find(x => x.id === resId);
       if (!r) return;
+      state.inspectedTarget = tgtId;
       const stage = state.consultStage[resId] || 0;
       if (stage < 2) {
         state.mistakes++; state.stepErrors.consult++;
@@ -1566,22 +1771,21 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           title: 'Bewoner nog niet volledig betrokken',
           text: `${r.name} trekt zich terug: je koppelde voordat je het gesprek én de verdiepende vraag had afgerond.`
         };
-        state.hintText = 'Rond eerst ‘In gesprek’ én de verdiepende vraag af om de echte wens, privacygrens en draaglast te kennen (B1-K1-W3, KD p. 9).';
+        state.hintText = 'Rond eerst ‘In gesprek’ én de verdiepende vraag af om de echte wens, privacygrens en bereikbaarheidseis te kennen (B1-K1-W3, KD p. 9).';
         state.showHint = false;
         SW.beep('warn');
         rerender();
         return;
       }
 
-      // Explicit AVG consent check when linking to an external facility (NOT required for 'weigeren')
       if (tgtId !== 'weigeren' && !state.consent[resId]) {
         state.mistakes++; state.stepErrors.link++;
         state.banner = {
           type: 'danger',
           title: 'AVG-blokkade: toestemming ontbreekt',
-          text: `Je mag ${r.short} niet aan een externe voorziening koppelen zonder eerst expliciet AVG-toestemming te checken.`
+          text: `Je mag ${r.short} niet aan een externe voorziening op de wijkkaart koppelen zonder eerst expliciet AVG-toestemming te checken.`
         };
-        state.hintText = 'Vink eerst ‘Toestemming bewoner gecheckt (AVG)’ aan bij de bewoner — óf kies ‘Geen koppeling (gemotiveerd weigeren)’ als de bewoner geen koppeling wil.';
+        state.hintText = 'Vink eerst ‘Toestemming bewoner gecheckt (AVG)’ aan bij de bewoner — óf kies ‘Geen koppeling (weigeren)’ als de bewoner geen koppeling wil.';
         state.showHint = false;
         SW.beep('danger');
         rerender();
@@ -1589,25 +1793,27 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       }
 
       state.links[resId] = tgtId;
+      delete state.checkedMismatches[resId];
+      state.completed = false;
 
       if (r.conflictTarget && r.conflictTarget === tgtId) {
         state.mistakes++; state.stepErrors.link++;
         state.safetyBlocked = true;
         state.banner = {
           type: 'danger',
-          title: 'Veiligheids- en privacyblokkade',
-          text: `${r.conflictReason} Herstel deze koppeling voordat je verder kunt.`
+          title: 'Veiligheids- en privacyblokkade op wijkkaart',
+          text: `${r.conflictReason} Klik op ‘Route herstellen’ of kies direct een andere wijkplek.`
         };
         state.hintText = r.wrongHint;
         state.showHint = false;
         SW.beep('danger');
       } else {
-        state.safetyBlocked = state.variant.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
-        const targetObj = state.targets.find(t => t.id === tgtId);
+        recomputeSafety();
+        const targetObj = TARGETS_BASE.find(t => t.id === tgtId);
         state.banner = {
           type: 'ok',
-          title: 'Verbindingslijn geplaatst op het prikbord',
-          text: `${r.short} → ${targetObj ? targetObj.name : tgtId}.${tgtId === 'weigeren' ? ' Kies onderaan een professionele motivatie voor deze weigering.' : ''}`
+          title: 'Route gelegd op de wijkkaart',
+          text: `${r.short} → ${targetObj ? targetObj.name : tgtId}. Bekijk bereikbaarheid, beschikbaarheid en de passende terugkoppeling hieronder.${tgtId === 'weigeren' ? ' Kies ook een professionele motivatie.' : ''}`
         };
         state.hintText = ''; state.showHint = false;
         SW.beep('info');
@@ -1622,10 +1828,18 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       const hasRefusalLink = Object.values(state.links).includes('weigeren');
       const focusedRes = v.residents.find(r => r.id === state.activeResident) || v.residents[0];
       const fStage = state.consultStage[focusedRes.id] || 0;
+      const currentLinkId = state.links[focusedRes.id] || '';
+      const activeTarget = TARGETS_BASE.find(t => t.id === (state.inspectedTarget || currentLinkId || 'koffie')) || TARGETS_BASE[0];
+      const activeIsConflict = focusedRes.conflictTarget && currentLinkId === focusedRes.conflictTarget;
+      const activeIsMismatch = !!state.checkedMismatches[focusedRes.id];
 
-      const hintBtnHTML = state.hintText && !state.showHint
-        ? `<button type="button" class="btn btn-sm btn-secondary" id="g2-show-hint">Hint bekijken</button>`
-        : '';
+      const bannerActions = [];
+      if (currentLinkId && (activeIsConflict || activeIsMismatch)) {
+        bannerActions.push(`<button type="button" class="btn btn-sm" data-unlink="${focusedRes.id}" data-fk="g2-banner-unlink-${focusedRes.id}">↺ Route herstellen</button>`);
+      }
+      if (state.hintText && !state.showHint) {
+        bannerActions.push(`<button type="button" class="btn btn-sm btn-secondary" id="g2-show-hint" data-fk="g2-show-hint">Hint bekijken</button>`);
+      }
       const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
 
       const sidebar = SW.sidebarHTML({
@@ -1637,70 +1851,97 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         retryId: 'g2-retry',
         steps: [
           { label: `Bewoners spreken + doorvragen (${fullyConsulted}/3)`, done: fullyConsulted === 3, current: fullyConsulted < 3, errors: state.stepErrors.consult },
-          { label: `AVG-toestemming & koppelen/weigeren (${linkedCount}/3)`, done: linkedCount === 3 && !state.safetyBlocked, blocked: state.safetyBlocked, current: fullyConsulted === 3 && linkedCount < 3, errors: state.stepErrors.link },
+          { label: `AVG & wijkroute leggen (${linkedCount}/3)`, done: linkedCount === 3 && !state.safetyBlocked && Object.keys(state.checkedMismatches).length === 0, blocked: state.safetyBlocked, current: fullyConsulted === 3 && linkedCount < 3, errors: state.stepErrors.link },
           { label: 'Gemotiveerde weigering onderbouwen', done: hasRefusalLink && state.refusalReason === 'regie', current: hasRefusalLink && state.refusalReason !== 'regie', errors: state.stepErrors.refuse },
-          { label: 'Netwerkkeuzes controleren', done: state.completed, current: linkedCount === 3 && !state.completed, errors: 0 }
+          { label: 'Wijkroutes & terugkoppeling toetsen', done: state.completed, current: linkedCount === 3 && !state.completed, errors: 0 }
         ],
-        safetyText: 'Betrek altijd eerst de bewoner met een verdiepende vraag. Leg AVG-toestemming vast vóór externe koppeling; geen verplicht informeel traject en ruimte voor gemotiveerde weigering.',
+        safetyText: 'Betrek altijd eerst de bewoner met een verdiepende vraag. Check bereikbaarheid, beschikbaarheid en AVG-toestemming vóór externe koppeling; een verkeerde route blijft direct herstelbaar.',
         terms: [
-          ['Sociale basis', 'Netwerk van buren, vrijwilligers en wijkvoorzieningen in de leefomgeving.'],
+          ['Sociale kaart', 'Bedienbaar wijkoverzicht van formele en informele voorzieningen met bereikbaarheid en beschikbaarheid.'],
           ['Draagkracht & draaglast', 'Balans tussen wat iemand aankan en de zwaarte van de problemen.'],
-          ['Eigen regie', 'De bewoner beslist zelf mee — en mag een koppeling gemotiveerd weigeren.'],
-          ['AVG-toestemming', 'Gegevens alleen delen of aanmelden na uitdrukkelijk akkoord van de bewoner.']
+          ['Warme overdracht & terugkoppeling', 'Bewoner met toestemming introduceren, afspraak concreet meegeven en vinger aan de pols houden.'],
+          ['Eigen regie & AVG', 'De bewoner beslist mee, geeft toestemming voor delen en mag een koppeling gemotiveerd weigeren.']
         ]
       });
 
       root.innerHTML = `
         <div class="wb-shell">
           <div class="wb-main">
-            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
+            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: bannerActions.join('') })}
 
-            <section class="wb-stage" aria-label="Prikbord Sociale Kaart">
+            <section class="wb-stage" aria-label="Bedienbare wijkkaart Sociale Kaart">
               <div class="wb-stage-top">
-                <h2 class="wb-stage-title">Werkplek: Prikbord Sociale Kaart (klik direct op het bord of gebruik knoppen)</h2>
-                <span class="pill" id="g2-progress">Gekoppeld: ${linkedCount}/3</span>
+                <h2 class="wb-stage-title">Werkplek: Bedienbare Wijkkaart Sociale Kaart Noorderkade</h2>
+                <span class="pill ${linkedCount === 3 && !state.safetyBlocked ? 'pill-ok' : ''}" id="g2-progress">Routes: ${linkedCount}/3</span>
               </div>
-              <div class="svg-box">${renderBoardSVG(v, state.targets, state)}</div>
+              <div class="svg-box">${renderMapSVG(v, state)}</div>
 
-              <div class="tool-tray" aria-label="Bewonergesprek en directe koppeling">
+              <div class="tool-tray" aria-label="Bewonergesprek, wijkplek-info en routeherstel">
                 <div class="tool-tray-header">
-                  <strong>Bewoners selecteren &amp; spreken (sleep óf klik)</strong>
-                  <span style="font-size:12.5px;color:var(--text-muted);">Actief: <strong>${SW.esc(focusedRes.name)}</strong></span>
+                  <strong>1. Bewoners selecteren &amp; spreken (sleep óf klik)</strong>
+                  <span style="font-size:12.5px;color:var(--text-muted);">Actief: <strong>${SW.esc(focusedRes.name)}</strong> (${SW.esc(focusedRes.home)})</span>
                 </div>
                 <div class="tool-strip">
                   ${v.residents.map(r => {
                     const st = state.consultStage[r.id] || 0;
                     const act = state.activeResident === r.id;
-                    return `<div style="display:flex;gap:5px;align-items:center;padding:6px 8px;border-radius:8px;background:#FFFFFF;border:1.5px solid ${act ? 'var(--info)' : 'var(--border)'};" draggable="${st >= 2}" data-drag-res="${r.id}">
-                      <button type="button" class="btn btn-sm ${st >= 2 ? '' : 'btn-secondary'}" data-consult="${r.id}">${st >= 2 ? '✓' : '💬'} ${st === 0 ? 'In gesprek' : (st === 1 ? 'Doorvragen' : 'Gesproken')}: ${SW.esc(r.short)}</button>
-                      <button type="button" class="btn btn-sm" data-select-res="${r.id}" aria-pressed="${act}">${act ? 'Gekozen' : 'Kies'}</button>
+                    const hasLnk = !!state.links[r.id];
+                    return `<div style="display:flex;gap:4px;align-items:center;padding:5px 7px;border-radius:8px;background:#FFFFFF;border:1.5px solid ${act ? 'var(--info)' : 'var(--border)'};" draggable="${st >= 2}" data-drag-res="${r.id}">
+                      <button type="button" class="btn btn-sm ${st >= 2 ? '' : 'btn-secondary'}" data-consult="${r.id}" data-fk="g2-consult-${r.id}">${st >= 2 ? '✓' : '💬'} ${st === 0 ? 'In gesprek' : (st === 1 ? 'Doorvragen' : 'Gesproken')}: ${SW.esc(r.short)}</button>
+                      <button type="button" class="btn btn-sm" data-select-res="${r.id}" data-fk="g2-sel-${r.id}" aria-pressed="${act}">${act ? 'Actief' : 'Kies'}</button>
+                      ${hasLnk ? `<button type="button" class="btn btn-sm" data-unlink="${r.id}" data-fk="g2-mini-unlink-${r.id}" title="Verkeerde route loskoppelen" aria-label="Ontkoppel route van ${SW.esc(r.short)}">↺</button>` : ''}
                     </div>`;
                   }).join('')}
                 </div>
 
-                <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid var(--border);">
-                  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                    <strong>${SW.esc(focusedRes.name)}</strong>
-                    <span class="badge-tag">Draagkracht ${focusedRes.draagkracht}% · Draaglast ${focusedRes.draaglast}%</span>
+                <!-- Compact 2-column grid: left = active resident dialogue & AVG, right = wijkplek bereikbaarheid/beschikbaarheid/terugkoppeling -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px;">
+                  <div style="padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid var(--border);">
+                    <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <strong>${SW.esc(focusedRes.name)}</strong>
+                      <span class="badge-tag">Kracht ${focusedRes.draagkracht}% · Last ${focusedRes.draaglast}%</span>
+                    </div>
+                    <p style="margin:4px 0 6px;font-size:13px;color:var(--text-muted);">${SW.esc(focusedRes.summary)}</p>
+                    ${fStage >= 1 ? `<div style="font-size:13px;background:#F4F9FD;border-left:3px solid var(--info);padding:6px 9px;margin-bottom:6px;">${SW.esc(focusedRes.voice1)}</div>` : ''}
+                    ${fStage === 1 ? `<button type="button" class="btn btn-sm btn-secondary" data-followup="${focusedRes.id}" data-fk="g2-followup-${focusedRes.id}">Verdiepende vraag: ${SW.esc(focusedRes.followUpQ)}</button>` : ''}
+                    ${fStage >= 2 ? `
+                      <div style="font-size:13px;background:#ECFDF3;border-left:3px solid var(--ok);padding:6px 9px;margin-bottom:7px;">${SW.esc(focusedRes.voice2)}</div>
+                      <label style="display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:7px;background:var(--bg);font-size:12.5px;font-weight:600;cursor:pointer;">
+                        <input type="checkbox" data-consent="${focusedRes.id}" data-fk="g2-consent-${focusedRes.id}" ${state.consent[focusedRes.id] ? 'checked' : ''} style="width:16px;height:16px;">
+                        Toestemming bewoner gecheckt (AVG)
+                      </label>` : ''}
+                    ${fStage === 0 ? `<div style="font-size:12.5px;color:var(--warn);">Klik eerst op <strong>In gesprek: ${SW.esc(focusedRes.short)}</strong> om de hulpvraag te horen.</div>` : ''}
                   </div>
-                  <p style="margin:4px 0 6px;font-size:13.5px;color:var(--text-muted);">${SW.esc(focusedRes.summary)}</p>
-                  ${fStage >= 1 ? `<div style="font-size:13.5px;background:#F4F9FD;border-left:3px solid var(--info);padding:7px 10px;margin-bottom:6px;">${SW.esc(focusedRes.voice1)}</div>` : ''}
-                  ${fStage === 1 ? `<button type="button" class="btn btn-sm btn-secondary" data-followup="${focusedRes.id}">Verdiepende vraag: ${SW.esc(focusedRes.followUpQ)}</button>` : ''}
-                  ${fStage >= 2 ? `
-                    <div style="font-size:13.5px;background:#ECFDF3;border-left:3px solid var(--ok);padding:7px 10px;margin-bottom:8px;">${SW.esc(focusedRes.voice2)}</div>
-                    <label style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:7px;background:var(--bg);font-size:13px;font-weight:600;cursor:pointer;">
-                      <input type="checkbox" data-consent="${focusedRes.id}" ${state.consent[focusedRes.id] ? 'checked' : ''} style="width:17px;height:17px;">
-                      Toestemming bewoner gecheckt voor externe koppeling (AVG)
-                    </label>` : ''}
-                  ${fStage === 0 ? `<div style="font-size:13px;color:var(--warn);">Klik eerst op <strong>In gesprek: ${SW.esc(focusedRes.short)}</strong> om het eerste verhaal te horen.</div>` : ''}
+
+                  <div id="g2-place-card" style="padding:10px 12px;border-radius:8px;background:#FCFBF9;border:1.5px solid ${activeIsConflict ? 'var(--danger)' : (activeIsMismatch ? 'var(--warn-border)' : 'var(--info-border)')};">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                      <strong style="font-size:13.5px;">📍 ${SW.esc(activeTarget.name)}</strong>
+                      <span class="badge-tag ${activeTarget.kind === 'formal' ? 'badge-formal' : (activeTarget.kind === 'informal' ? 'badge-informal' : 'badge-refuse')}">${SW.esc(activeTarget.tag)}</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">${SW.esc(activeTarget.place)}</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;">
+                      <div><strong>Bereikbaarheid:</strong> ${SW.esc(activeTarget.bereikbaarheid)}</div>
+                      <div><strong>Beschikbaarheid:</strong> ${SW.esc(activeTarget.beschikbaarheid)}</div>
+                      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:6px;padding:6px 8px;">
+                        <strong>Passende terugkoppeling:</strong> ${SW.esc(activeTarget.terugkoppeling)}
+                      </div>
+                    </div>
+                    <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <span style="font-size:11.5px;color:var(--text-muted);">Bekijk info:</span>
+                      ${TARGETS_BASE.map(t => `<button type="button" class="btn btn-sm" style="min-height:28px;padding:2px 7px;font-size:11.5px;${state.inspectedTarget === t.id ? 'background:var(--info-bg);border-color:var(--info);color:var(--info);' : ''}" data-inspect-tgt="${t.id}" data-fk="g2-inspect-${t.id}" aria-pressed="${state.inspectedTarget === t.id}">${SW.esc(t.svgName)}</button>`).join('')}
+                    </div>
+                  </div>
                 </div>
 
                 <div style="margin-top:10px;">
-                  <strong style="font-size:13px;display:block;margin-bottom:6px;">Koppel ${SW.esc(focusedRes.short)} aan (klik hier of rechts op het SVG-prikbord):</strong>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+                    <strong style="font-size:13px;">2. Verbind ${SW.esc(focusedRes.short)} met een wijkplek (klik op de wijkkaart of kies hieronder):</strong>
+                    ${currentLinkId ? `<button type="button" class="btn btn-sm" data-unlink="${focusedRes.id}" data-fk="g2-unlink-${focusedRes.id}">↺ Route ${SW.esc(focusedRes.short)} herstellen / ontkoppelen</button>` : ''}
+                  </div>
                   <div class="tool-strip">
                     ${state.targets.map(t => {
                       const isPicked = state.links[focusedRes.id] === t.id;
-                      return `<button type="button" class="tool-chip ${isPicked ? 'active' : ''}" data-pick-tgt="${t.id}" data-drop-tgt="${t.id}" aria-pressed="${isPicked}">
+                      return `<button type="button" class="tool-chip ${isPicked ? 'active' : ''}" data-pick-tgt="${t.id}" data-drop-tgt="${t.id}" data-fk="g2-pick-${t.id}" aria-pressed="${isPicked}">
                         <span>${SW.esc(t.svgName)}</span>
                         <span class="badge-tag" style="background:rgba(255,255,255,0.85);color:#36404D;">${SW.esc(t.tag)}</span>
                       </button>`;
@@ -1715,7 +1956,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
                 <strong style="font-size:14.5px;">Motivatie bij ‘Geen koppeling (gemotiveerd weigeren)’:</strong>
                 <div class="option-list">
                   ${state.refusalReasons.map((m, i) => `
-                    <button type="button" class="choice-btn" data-refuse-reason="${m.id}" aria-pressed="${state.refusalReason === m.id}">
+                    <button type="button" class="choice-btn" data-refuse-reason="${m.id}" data-fk="g2-refuse-${m.id}" aria-pressed="${state.refusalReason === m.id}">
                       <span class="choice-marker">${state.refusalReason === m.id ? '✓' : i + 1}</span>
                       <span>${SW.esc(m.text)}</span>
                     </button>`).join('')}
@@ -1723,26 +1964,51 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
               </section>` : ''}
 
             <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="g2-check" ${linkedCount < 3 || state.safetyBlocked ? 'disabled' : ''}>Netwerkkeuzes controleren</button>
-              <span style="font-size:13px;color:var(--text-muted);">${state.safetyBlocked ? '⛔ Herstel eerst de geblokkeerde koppeling.' : 'Koppel of weiger alle 3 de bewoners en controleer.'}</span>
+              <button type="button" class="btn btn-primary" id="g2-check" data-fk="g2-check" ${linkedCount < 3 || state.safetyBlocked ? 'disabled' : ''}>Netwerkkeuzes controleren</button>
+              <span style="font-size:13px;color:var(--text-muted);">${state.safetyBlocked ? '⛔ Herstel eerst de geblokkeerde route op de wijkkaart.' : 'Verbind of weiger alle 3 de hulpvragen en controleer.'}</span>
             </div>
 
-            ${state.completed ? SW.feedbackHTML('ok', 'Oefening 2 afgerond!', 'Alle bewoners zijn eerst betrokken met verdiepende vragen, AVG-toestemming is geborgd, geen verplicht informeel traject opgelegd en de weigering is zorgvuldig gemotiveerd.') : ''}
+            ${state.completed ? SW.feedbackHTML('ok', 'Oefening 2 afgerond!', 'Alle drie de hulpvragen zijn passend op de wijkkaart verbonden (of gemotiveerd geweigerd), inclusief bereikbaarheid, beschikbaarheid, AVG-toestemming en passende terugkoppeling aan de bewoner.') : ''}
           </div>
 
           <aside class="wb-side" aria-label="Opdracht en voortgang">${sidebar}</aside>
         </div>
       `;
 
+      // Map resident selection
       root.querySelectorAll('[data-svg-res]').forEach(el => {
-        const act = () => { state.activeResident = el.getAttribute('data-svg-res'); rerender(); };
+        const act = () => {
+          const rid = el.getAttribute('data-svg-res');
+          state.activeResident = rid;
+          if (state.links[rid]) state.inspectedTarget = state.links[rid];
+          rerender();
+        };
         el.addEventListener('click', act);
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
       });
+
+      // Map destination click / keyboard (inspects + attempts link)
       root.querySelectorAll('[data-svg-tgt]').forEach(el => {
-        const act = () => { if (state.activeResident) assignLink(state.activeResident, el.getAttribute('data-svg-tgt')); };
+        const act = () => {
+          const tid = el.getAttribute('data-svg-tgt');
+          if (state.activeResident) assignLink(state.activeResident, tid);
+        };
         el.addEventListener('click', act);
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+
+      // Penalty-free location info inspection buttons
+      root.querySelectorAll('[data-inspect-tgt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.inspectedTarget = btn.getAttribute('data-inspect-tgt');
+          SW.beep('info');
+          rerender();
+        });
+      });
+
+      // Route recovery / unlink buttons
+      root.querySelectorAll('[data-unlink]').forEach(btn => {
+        btn.addEventListener('click', () => unlinkResident(btn.getAttribute('data-unlink')));
       });
 
       root.querySelectorAll('[data-consult]').forEach(btn => {
@@ -1752,8 +2018,8 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           state.consultStage[rid] = Math.min(2, cur + 1);
           state.activeResident = rid;
           state.banner = state.consultStage[rid] === 1
-            ? { type: 'info', title: 'Eerste reactie gehoord (1/2)', text: 'Stel nu de verdiepende vraag om de echte wens, draaglast en grens te ontdekken.' }
-            : { type: 'ok', title: 'Bewoner volledig gesproken (2/2)', text: 'Vink bij externe koppeling AVG-toestemming aan en koppel — of kies gemotiveerd weigeren.' };
+            ? { type: 'info', title: 'Eerste reactie gehoord (1/2)', text: 'Stel nu de verdiepende vraag om bereikbaarheid, draaglast en privacygrens te kennen.' }
+            : { type: 'ok', title: 'Bewoner volledig gesproken (2/2)', text: 'Vergelijk bereikbaarheid & beschikbaarheid op de wijkkaart, vink bij externe koppeling AVG-toestemming aan en leg de route.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('info');
           rerender();
@@ -1764,7 +2030,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         btn.addEventListener('click', () => {
           const rid = btn.getAttribute('data-followup');
           state.consultStage[rid] = 2;
-          state.banner = { type: 'ok', title: 'Verdiepende vraag gesteld (2/2)', text: 'Je kent nu de precieze wens en grens. Vink bij externe koppeling AVG-toestemming aan en plaats je keuze.' };
+          state.banner = { type: 'ok', title: 'Verdiepende vraag gesteld (2/2)', text: 'Je kent nu de precieze wens en bereikbaarheidseis. Vink bij externe koppeling AVG-toestemming aan en verbind op de wijkkaart.' };
           SW.beep('ok');
           rerender();
         });
@@ -1778,7 +2044,12 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       });
 
       root.querySelectorAll('[data-select-res]').forEach(btn => {
-        btn.addEventListener('click', () => { state.activeResident = btn.getAttribute('data-select-res'); rerender(); });
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-select-res');
+          state.activeResident = rid;
+          if (state.links[rid]) state.inspectedTarget = state.links[rid];
+          rerender();
+        });
       });
 
       root.querySelectorAll('[data-drag-res]').forEach(c => c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', c.getAttribute('data-drag-res'))));
@@ -1802,6 +2073,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           const mObj = REFUSAL_REASONS.find(x => x.id === mid);
           if (mObj && mObj.unsafe) {
             state.mistakes++; state.stepErrors.refuse++;
+            state.refusalReason = mid;
             state.safetyBlocked = true;
             state.banner = { type: 'danger', title: 'Veiligheids- en AVG-blokkade', text: 'Een naam toch informeel doorgeven na weigering schendt de AVG en het zelfbeschikkingsrecht. Kies een passende motivatie.' };
             state.hintText = 'Respecteer de weigering, leg de afspraak feitelijk vast en blijf laagdrempelig bereikbaar.';
@@ -1809,8 +2081,8 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
             SW.beep('danger');
           } else {
             state.refusalReason = mid;
-            state.safetyBlocked = v.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
-            state.banner = { type: 'info', title: 'Motivatie gekozen', text: 'Klik op ‘Netwerkkeuzes controleren’ zodra alle drie de bewoners zijn geplaatst.' };
+            recomputeSafety();
+            state.banner = { type: 'info', title: 'Motivatie gekozen', text: 'Klik op ‘Netwerkkeuzes controleren’ zodra alle drie de hulpvragen zijn geplaatst.' };
           }
           rerender();
         });
@@ -1821,11 +2093,19 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
 
       root.querySelector('#g2-check').addEventListener('click', () => {
         if (state.safetyBlocked) return;
-        const wrongRes = v.residents.find(r => state.links[r.id] !== r.correctTarget);
-        if (wrongRes) {
+        state.checkedMismatches = {};
+        const wrongResidents = v.residents.filter(r => state.links[r.id] !== r.correctTarget);
+        if (wrongResidents.length > 0) {
+          wrongResidents.forEach(wr => { state.checkedMismatches[wr.id] = true; });
+          const wrongRes = wrongResidents[0];
           state.mistakes++; state.stepErrors.link++;
           state.activeResident = wrongRes.id;
-          state.banner = { type: 'warn', title: `Keuze bij ${wrongRes.short} past nog niet`, text: `De lijn sluit niet aan op draagkracht/draaglast of de uitgesproken wens van ${wrongRes.name}. Pas de keuze aan.` };
+          state.inspectedTarget = state.links[wrongRes.id] || state.inspectedTarget;
+          state.banner = {
+            type: 'warn',
+            title: `Route bij ${wrongRes.short} past nog niet`,
+            text: `${wrongRes.mismatchReason} Klik op ‘Route herstellen’ of kies direct een andere plek op de wijkkaart.`
+          };
           state.hintText = wrongRes.wrongHint; state.showHint = false;
           SW.beep('warn');
         } else if (state.refusalReason !== 'regie') {
@@ -1836,7 +2116,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           SW.beep('warn');
         } else {
           state.completed = true;
-          state.banner = { type: 'ok', title: 'Sociale Kaart klopt volledig!', text: 'Alle bewoners zijn betrokken met verdiepende vragen, AVG-toestemming is geborgd en de keuzes sluiten aan.' };
+          state.banner = { type: 'ok', title: 'Wijkkaart & terugkoppeling kloppen volledig!', text: 'Alle hulpvragen zijn passend op de wijkkaart verbonden met oog voor bereikbaarheid, beschikbaarheid, AVG-toestemming en eigen regie.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('ok');
           SW.saveProgress('game2', { done: true, mistakes: state.mistakes, variant: v.id });
@@ -1858,15 +2138,15 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     return {
       help: {
         steps: [
-          'Klik bij elke bewoner op ‘In gesprek’ én stel de verdiepende vraag om de echte wens en grens te horen.',
-          'Vink bij externe koppeling expliciet AVG-toestemming aan (bij gemotiveerd weigeren is dat niet nodig).',
-          'Koppel via klikken op het prikbord of slepen, en onderbouw een gemotiveerde weigering.',
-          'Klik op ‘Netwerkkeuzes controleren’ en herstel eventuele knelpunten.'
+          'Bekijk wijkplekken op de kaart voor bereikbaarheid, beschikbaarheid en passende terugkoppeling.',
+          'Ga met elke bewoner in gesprek én stel de verdiepende vraag om de echte hulpvraag en grens te kennen.',
+          'Vink bij externe koppeling AVG-toestemming aan (bij gemotiveerd weigeren is dat niet nodig) en verbind op de kaart.',
+          'Een verkeerde route kun je direct loskoppelen (↺) of overschrijven door een andere wijkplek te kiezen.'
         ],
         terms: [
-          ['Sociale basis', 'Het netwerk van buren, vrijwilligers en wijkvoorzieningen in de leefomgeving.'],
-          ['Sociale kaart', 'Overzicht van formele en informele voorzieningen en instanties in de wijk.'],
+          ['Sociale kaart', 'Bedienbaar overzicht van formele en informele voorzieningen met bereikbaarheid en beschikbaarheid.'],
           ['Draagkracht & draaglast', 'Balans tussen wat iemand aankan en de zwaarte van de problemen.'],
+          ['Warme overdracht', 'Bewoner met toestemming introduceren en helder terugkoppelen wat de vervolgstap is.'],
           ['AVG-toestemming', 'Persoonsgegevens nooit delen of iemand aanmelden zonder uitdrukkelijk akkoord.']
         ],
         agreements: [

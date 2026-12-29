@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
   <title>Keuzemenu KD 23384 Sociaal werk | MBO College West</title>
-  
-  
-  
   <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
 :root {
   --text: #36404D;
@@ -2199,16 +2196,81 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
 })(window);
 
 
-/* Oefening 2: Sociale Kaart & Netwerkkoppeling (B1-K1-W3, KD p. 9-10) – Oefenwerkplaats v3 */
+/* Oefening 2: Sociale Kaart & Netwerkkoppeling (B1-K1-W3, KD p. 9-10) – Ronde 3 Bedienbare Wijkkaart */
 (function (global) {
   'use strict';
 
   const TARGETS_BASE = [
-    { id: 'koffie', name: 'Koffieochtend De Kade', svgName: 'Koffieochtend De Kade', kind: 'informal', tag: 'Informeel', icon: 'cup', desc: 'Laagdrempelige buurtgroep voor ontmoeting en praatje.' },
-    { id: 'schuldhulp', name: 'Schuldhulp & Budgetteam West', svgName: 'Schuldhulp & Budgetteam', kind: 'formal', tag: 'Formeel', icon: 'euro', desc: 'Professionele hulp bij schulden, beslag en achterstanden.' },
-    { id: 'wijkteam', name: 'Wijkteam Gezin & Zorg', svgName: 'Wijkteam Gezin & Zorg', kind: 'formal', tag: 'Formeel', icon: 'care', desc: 'Professionele ondersteuning bij overbelasting en opvoeding.' },
-    { id: 'maatje', name: 'Buurtmaatje / Taalmaatje', svgName: 'Buurt- / Taalmaatje', kind: 'informal', tag: 'Informeel', icon: 'book', desc: 'Vrijwillige 1-op-1 ondersteuning bij taal of boodschappen.' },
-    { id: 'weigeren', name: 'Geen koppeling (gemotiveerd weigeren)', svgName: 'Geen koppeling (weigeren)', kind: 'refuse', tag: 'Eigen regie', icon: 'shield', desc: 'Respecteer een gemotiveerde weigering en houd de deur open.' }
+    {
+      id: 'wijkteam',
+      name: 'Wijkteam Gezin & Zorg',
+      svgName: 'Wijkteam Gezin',
+      place: 'Wijkpost West · Lelieplein 14',
+      kind: 'formal',
+      tag: 'Formeel',
+      icon: 'care',
+      x: 392, y: 74,
+      bereikbaarheid: '5 min lopen vanaf Lelieplein (bushalte lijn 22) · gelijkvloers · ook huisbezoek mogelijk.',
+      beschikbaarheid: 'Ma t/m vr 08:30–17:00 · vaste gezinsprofessional binnen 3 werkdagen beschikbaar.',
+      terugkoppeling: 'Warme overdracht met toestemming: bewoner ontvangt naam contactpersoon, eerste afspraakdatum en belcheck na 1 week.',
+      desc: 'Professionele ondersteuning bij overbelasting, opvoeding en complexe gezinsvragen.'
+    },
+    {
+      id: 'maatje',
+      name: 'Buurtmaatje / Taalmaatje',
+      svgName: 'Taalpunt / Maatje',
+      place: 'Wijkbibliotheek · Marktlaan 8',
+      kind: 'informal',
+      tag: 'Informeel',
+      icon: 'book',
+      x: 604, y: 74,
+      bereikbaarheid: '6 min lopen via Marktlaan · lift aanwezig · ook 1-op-1 op rustige leesplek of dichtbij huis.',
+      beschikbaarheid: 'Flexibele dag- én avondmomenten · vrijwillig maatje beschikbaar vanaf volgende week.',
+      terugkoppeling: 'Kennismaking op proef samen inplannen; na 2 ontmoetingen korte terugkoppeling of de match prettig voelt.',
+      desc: 'Vrijwillige 1-op-1 ondersteuning bij taal oefenen, dagelijkse vragen of eropuit gaan.'
+    },
+    {
+      id: 'koffie',
+      name: 'Koffieochtend De Kade',
+      svgName: 'Buurthuis De Kade',
+      place: 'Buurthuis De Kade · Kadeweg 2',
+      kind: 'informal',
+      tag: 'Informeel',
+      icon: 'cup',
+      x: 392, y: 204,
+      bereikbaarheid: '3 min lopen vanaf de flats · rolstoeltoegankelijk · bushalte Kadebrug voor de deur.',
+      beschikbaarheid: 'Di & do 09:30–11:30 · vrije inloop, direct plek zonder wachtlijst of aanmelding vooraf.',
+      terugkoppeling: 'Laagdrempelig samen voorstellen aan de gastheer/gastvrouw; bewoner bepaalt zelf hoe lang en hoe vaak hij/zij komt.',
+      desc: 'Laagdrempelige buurtgroep voor ontmoeting, koffie en aanspraak in de eigen wijk.'
+    },
+    {
+      id: 'schuldhulp',
+      name: 'Schuldhulp & Budgetteam West',
+      svgName: 'Financieel Punt',
+      place: 'Financieel Punt · Kadeweg 48',
+      kind: 'formal',
+      tag: 'Formeel',
+      icon: 'euro',
+      x: 604, y: 204,
+      bereikbaarheid: '7 min lopen of telefonisch/spreekkamer · gesloten spreekkamer (AVG-privacy) · geen buren in wachtruimte.',
+      beschikbaarheid: 'Ma t/m vr · spoedintake bij dreigende afsluiting of beslag binnen 48 uur beschikbaar.',
+      terugkoppeling: 'Warme aanmelding met schriftelijke samenvatting voor bewoner; bevestiging intake binnen 2 werkdagen en vinger aan de pols.',
+      desc: 'Professionele vertrouwelijke hulp bij schulden, aanmaningen, beslag en betalingsregelingen.'
+    },
+    {
+      id: 'weigeren',
+      name: 'Geen koppeling (gemotiveerd weigeren)',
+      svgName: 'Geen koppeling (weigeren)',
+      place: 'Eigen regie · geen externe overdracht',
+      kind: 'refuse',
+      tag: 'Eigen regie',
+      icon: 'shield',
+      x: 500, y: 312,
+      bereikbaarheid: 'Geen locatiebezoek nodig · sociaal werker blijft laagdrempelig bereikbaar via inloop of telefoon.',
+      beschikbaarheid: 'Direct vast te leggen · bewoner kan op elk later moment zelf opnieuw contact opnemen.',
+      terugkoppeling: 'Eigen keuze expliciet bevestigen, afspraak kort en feitelijk noteren (zonder gegevens te delen) en contactkaartje achterlaten.',
+      desc: 'Respecteer een gemotiveerde weigering, bewaak eigen regie en houd de deur open.'
+    }
   ];
 
   const REFUSAL_REASONS = [
@@ -2221,31 +2283,36 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     {
       id: 'A',
       short: 'Variant A · Noorderkade',
-      briefHTML: 'Werk op het prikbord <span class="term-dotted" title="Overzicht van formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Ga eerst <strong>in gesprek</strong>, stel een verdiepende vraag, leg bij externe koppeling <strong>AVG-toestemming</strong> vast en trek een verbindingslijn (klik of sleep). Een gemotiveerde weigering is toegestaan.',
+      briefHTML: 'Verbind op de <strong>wijkkaart Noorderkade</strong> elke hulpvraag met een passende plek (of gemotiveerde weigering). Ga eerst <strong>in gesprek + doorvragen</strong>, check <strong>bereikbaarheid, beschikbaarheid &amp; AVG</strong> en herstel een verkeerde route direct.',
       residents: [
         {
-          id: 'r1', name: 'Mevr. Yilmaz (fictief)', short: 'Mevr. Yilmaz', shirt: '#7C3AED', summary: 'Stapelende aanmaningen, dreigende afsluiting energie.',
+          id: 'r1', name: 'Mevr. Yilmaz (fictief)', short: 'Mevr. Yilmaz', home: 'Flat De Lelie', x: 112, y: 78, shirt: '#7C3AED',
+          summary: 'Stapelende aanmaningen, dreigende afsluiting energie.',
           draagkracht: 25, draaglast: 90,
           voice1: '“Ik lig elke nacht wakker van alle enveloppen en aanmaningen. Het groeit mij echt boven het hoofd.”',
           followUpQ: 'Vraag door naar draaglast & privacy',
-          voice2: '“Mijn buren hoeven niet te weten hoe diep ik in de problemen zit; ik zoek vertrouwelijke, deskundige ondersteuning om overzicht te krijgen.”',
+          voice2: '“Mijn buren hoeven niet te weten hoe diep ik in de problemen zit; ik zoek binnen een paar dagen vertrouwelijke, deskundige hulp in een dichte spreekkamer.”',
           correctTarget: 'schuldhulp',
           conflictTarget: 'koffie',
           conflictReason: 'Mevr. Yilmaz wil geen geldzorgen delen in een open buurtgroep uit de eigen straat (AVG/privacy- en schaamterisico).',
-          wrongHint: 'De draaglast is veel hoger dan de draagkracht en ze vraagt vertrouwelijke deskundige hulp. Een informeel traject is niet verplicht; schakel formele schuldhulp in.'
+          mismatchReason: 'Let op beschikbaarheid en deskundigheid: bij dreigende energieafsluiting is binnen 48 uur een gesloten spreekkamer met formele schuldhulp nodig.',
+          wrongHint: 'De draaglast is veel hoger dan de draagkracht en ze vraagt spoedige, vertrouwelijke hulp in een gesloten spreekkamer (Financieel Punt).'
         },
         {
-          id: 'r2', name: 'Dhr. Hendriks (fictief)', short: 'Dhr. Hendriks', shirt: '#0F766E', summary: 'Mist aanspraak sinds buurtsuper op de hoek sloot.',
+          id: 'r2', name: 'Dhr. Hendriks (fictief)', short: 'Dhr. Hendriks', home: 'Kadeplein', x: 112, y: 184, shirt: '#0F766E',
+          summary: 'Mist aanspraak sinds de buurtsuper op de hoek sloot.',
           draagkracht: 75, draaglast: 35,
           voice1: '“Thuis red ik mij nog goed hoor, maar de middagen duren soms lang sinds ik bijna niemand meer tegenkom bij de winkel.”',
-          followUpQ: 'Vraag door naar eigen wens & energie',
-          voice2: '“Ik hoef geen hulpverlening aan huis, maar af en toe op loopafstand met buurtgenoten aan tafel zitten lijkt mij wel gezellig.”',
+          followUpQ: 'Vraag door naar bereikbaarheid & eigen wens',
+          voice2: '“Ik hoef geen hulpverlening aan huis, maar op 3 minuten lopen gelijkvloers met buurtgenoten aan tafel zitten op di/do-ochtend lijkt mij heerlijk.”',
           correctTarget: 'koffie',
           conflictTarget: null,
-          wrongHint: 'Dhr. Hendriks heeft goede draagkracht en wil laagdrempelige ontmoeting met buurtgenoten dichtbij huis.'
+          mismatchReason: 'Deze plek past niet bij zijn wens: hij zoekt laagdrempelige ontmoeting op korte loopafstand met directe inloop zonder hulpverleningstraject.',
+          wrongHint: 'Dhr. Hendriks heeft goede draagkracht en wil laagdrempelige ontmoeting dichtbij huis (Buurthuis De Kade, 3 min lopen, direct plek).'
         },
         {
-          id: 'r3', name: 'Karim B. (fictief)', short: 'Karim B.', shirt: '#B45309', summary: 'Buurman tipte hem voor extra ondersteuning bij taal.',
+          id: 'r3', name: 'Karim B. (fictief)', short: 'Karim B.', home: 'Hofstraat', x: 112, y: 290, shirt: '#B45309',
+          summary: 'Buurman tipte hem voor extra ondersteuning bij taal.',
           draagkracht: 70, draaglast: 45,
           voice1: '“Aardig dat de buurman meedenkt, maar met mijn ploegendienst is het lastig plannen.”',
           followUpQ: 'Vraag door naar eigen grens & voorkeur',
@@ -2253,38 +2320,44 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           correctTarget: 'weigeren',
           conflictTarget: 'maatje',
           conflictReason: 'Karim heeft expliciet aangegeven nu geen koppeling te willen. Toch koppelen schendt eigen regie en privacy.',
-          wrongHint: 'Karim maakt een duidelijke eigen afweging om nu geen koppeling aan te gaan. Respecteer dit als gemotiveerde weigering.'
+          mismatchReason: 'Karim wil op dit moment geen externe locatie of traject. Respecteer zijn eigen afweging.',
+          wrongHint: 'Karim maakt een duidelijke eigen afweging om nu geen koppeling aan te gaan. Kies ‘Geen koppeling (weigeren)’.'
         }
       ]
     },
     {
       id: 'B',
       short: 'Variant B · Mantelzorg & Taal',
-      briefHTML: 'Nieuwe bewoners op het prikbord <span class="term-dotted" title="Formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Voer gesprek + verdiepende vraag, borg <strong>AVG-toestemming</strong> bij externe koppeling en weeg formeel, informeel of weigeren af.',
+      briefHTML: 'Nieuwe hulpvragen op de <strong>wijkkaart Noorderkade</strong>. Voer gesprek + verdiepende vraag, check <strong>bereikbaarheid, beschikbaarheid &amp; AVG</strong> en verbind (of weiger gemotiveerd).',
       residents: [
         {
-          id: 'r1', name: 'Sanne V. (fictief)', short: 'Sanne V.', shirt: '#9333EA', summary: 'Alleenstaande ouder, kind valt uit op school, ernstige uitputting.',
+          id: 'r1', name: 'Sanne V. (fictief)', short: 'Sanne V.', home: 'Flat De Lelie', x: 112, y: 78, shirt: '#9333EA',
+          summary: 'Alleenstaande ouder, kind valt uit op school, ernstige uitputting.',
           draagkracht: 20, draaglast: 92,
           voice1: '“Ik werk drie diensten, slaap amper en de gesprekken met school stapelen zich op.”',
-          followUpQ: 'Vraag door naar draaglast & nodige steun',
-          voice2: '“Een luisterend oor van een vrijwilliger is lief, maar niet genoeg. Ik heb een vaste deskundige nodig die met school en mij meedenkt.”',
+          followUpQ: 'Vraag door naar draaglast & bereikbaarheid',
+          voice2: '“Een luisterend oor van een vrijwilliger is lief, maar niet genoeg. Ik heb snel een vaste gezinsprofessional nodig, liefst vlakbij Lelieplein of aan huis.”',
           correctTarget: 'wijkteam',
           conflictTarget: 'maatje',
           conflictReason: 'Bij ernstige gezins- en opvoedoverbelasting is een vrijwillig maatje onveilig en ontoereikend.',
-          wrongHint: 'Hier is professionele gezinsondersteuning nodig (Wijkteam). Een informeel traject mag nooit worden opgelegd.'
+          mismatchReason: 'Controleer type hulp en beschikbaarheid: Sanne heeft binnen enkele werkdagen professionele gezinsondersteuning (evt. huisbezoek) nodig.',
+          wrongHint: 'Koppel Sanne aan Wijkpost West (Wijkteam Gezin & Zorg: 5 min lopen of huisbezoek, binnen 3 werkdagen).'
         },
         {
-          id: 'r2', name: 'Fatima A. (fictief)', short: 'Fatima A.', shirt: '#0F766E', summary: 'Wil graag zekerder worden in Nederlands spreken.',
+          id: 'r2', name: 'Fatima A. (fictief)', short: 'Fatima A.', home: 'Kadeplein', x: 112, y: 184, shirt: '#0F766E',
+          summary: 'Wil graag zekerder worden in Nederlands spreken.',
           draagkracht: 80, draaglast: 30,
           voice1: '“Ik begrijp bijna alles al goed, maar in een grote groep klap ik snel dicht als ik moet spreken.”',
-          followUpQ: 'Vraag door naar passende vorm',
-          voice2: '“Rustig 1-op-1 oefenen met iemand uit de buurt past goed bij mijn werktijden en helpt mij richting vrijwilligerswerk.”',
+          followUpQ: 'Vraag door naar passende vorm & tijden',
+          voice2: '“Rustig 1-op-1 oefenen op een flexibel avondmoment in de wijkbibliotheek past goed bij mijn werktijden.”',
           correctTarget: 'maatje',
           conflictTarget: null,
-          wrongHint: 'Fatima vraagt zelf gericht om laagdrempelige 1-op-1 oefening en heeft voldoende draagkracht.'
+          mismatchReason: 'Kijk naar vorm en beschikbaarheid: een drukke ochtendgroep of formeel loket sluit niet aan bij haar wens voor rustig 1-op-1 oefenen in de avond.',
+          wrongHint: 'Fatima zoekt 1-op-1 taaloefening met flexibele avondmomenten (Taalpunt / Buurt- & Taalmaatje aan de Marktlaan).'
         },
         {
-          id: 'r3', name: 'Dhr. De Vries (fictief)', short: 'Dhr. De Vries', shirt: '#475569', summary: 'Woont rustig alleen; buren vinden hem erg stil.',
+          id: 'r3', name: 'Dhr. De Vries (fictief)', short: 'Dhr. De Vries', home: 'Hofstraat', x: 112, y: 290, shirt: '#475569',
+          summary: 'Woont rustig alleen; buren vinden hem erg stil.',
           draagkracht: 78, draaglast: 25,
           voice1: '“De buren bedoelen het goed, maar ik vind mijn rust in de straat eigenlijk wel prettig.”',
           followUpQ: 'Vraag door naar eigen netwerk & grens',
@@ -2292,17 +2365,19 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           correctTarget: 'weigeren',
           conflictTarget: 'koffie',
           conflictReason: 'Dhr. De Vries wijst een koppeling gemotiveerd af; toch aanmelden schendt zijn eigen regie.',
-          wrongHint: 'Geen ondersteuningsvraag en heldere eigen grens: kies ‘Geen koppeling (gemotiveerd weigeren)’.'
+          mismatchReason: 'Dhr. De Vries heeft geen ondersteuningsvraag en geeft duidelijk zijn eigen grens aan.',
+          wrongHint: 'Geen ondersteuningsvraag en heldere eigen grens: kies ‘Geen koppeling (weigeren)’.'
         }
       ]
     },
     {
       id: 'C',
-      short: 'Variant C · Burenconflict',
-      briefHTML: 'Nieuwe bewoners op het prikbord <span class="term-dotted" title="Formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Voer gesprek + verdiepende vraag, borg <strong>AVG-toestemming</strong> en let scherp op conflictrisico en draaglast.',
+      short: 'Variant C · Burenconflict & Mobiliteit',
+      briefHTML: 'Nieuwe hulpvragen op de <strong>wijkkaart Noorderkade</strong>. Voer gesprek + verdiepende vraag, let op <strong>bereikbaarheid, conflictrisico &amp; AVG</strong> en maak elke route herstelbaar.',
       residents: [
         {
-          id: 'r1', name: 'Mevr. Koster (fictief)', short: 'Mevr. Koster', shirt: '#BE185D', summary: 'Spanning in het portiek met twee directe buren.',
+          id: 'r1', name: 'Mevr. Koster (fictief)', short: 'Mevr. Koster', home: 'Flat De Lelie', x: 112, y: 78, shirt: '#BE185D',
+          summary: 'Spanning in het portiek met twee directe buren.',
           draagkracht: 65, draaglast: 55,
           voice1: '“Het is op de gang al maanden ongemakkelijk met de bovenburen, dus ik blijf liever op mijzelf.”',
           followUpQ: 'Vraag door naar veiligheid & grens',
@@ -2310,123 +2385,224 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           correctTarget: 'weigeren',
           conflictTarget: 'koffie',
           conflictReason: 'VEILIGHEIDS-/CONFLICTRISICO: Koppelen aan een groep met een actief burenconflict is onveilig en tegen de uitdrukkelijke wens van de bewoner.',
-          wrongHint: 'Door het actieve conflict en haar duidelijke grens is een gemotiveerde weigering (‘Geen koppeling’) de juiste beroepskeuze.'
+          mismatchReason: 'Mevr. Koster kiest er bewust voor nu geen koppeling aan te gaan. Respecteer haar grens.',
+          wrongHint: 'Door het actieve conflict en haar duidelijke grens is ‘Geen koppeling (weigeren)’ de juiste beroepskeuze.'
         },
         {
-          id: 'r2', name: 'Jeroen T. (fictief)', short: 'Jeroen T.', shirt: '#1D4ED8', summary: 'Verloor baan, loonbeslag dreigt, post blijft dicht.',
+          id: 'r2', name: 'Jeroen T. (fictief)', short: 'Jeroen T.', home: 'Kadeplein', x: 112, y: 184, shirt: '#1D4ED8',
+          summary: 'Verloor baan, loonbeslag dreigt, post blijft dicht.',
           draagkracht: 30, draaglast: 88,
           voice1: '“Sinds mijn contract stopte stapelen de rekeningen op en heb ik brieven van de deurwaarder ontvangen.”',
-          followUpQ: 'Vraag door naar draaglast & gewenste hulp',
-          voice2: '“Ik kom er met tips alleen niet meer uit; ik wil graag professionele hulp om met schuldeisers afspraken te maken.”',
+          followUpQ: 'Vraag door naar urgentie & gewenste hulp',
+          voice2: '“Ik kom er met tips alleen niet meer uit; ik heb binnen 48 uur professionele hulp nodig om met schuldeisers afspraken te maken.”',
           correctTarget: 'schuldhulp',
           conflictTarget: null,
-          wrongHint: 'Bij dreigend beslag is professionele schuldhulp nodig (geen verplicht informeel traject).'
+          mismatchReason: 'Bij dreigend loonbeslag is spoedige formele schuldhulp nodig (Financieel Punt, spoedintake binnen 48 uur).',
+          wrongHint: 'Bij dreigend beslag past Financieel Punt Noord (Schuldhulp & Budgetteam, spoedintake binnen 48 uur).'
         },
         {
-          id: 'r3', name: 'Oma Noor (fictief)', short: 'Oma Noor', shirt: '#0F766E', summary: 'Nieuw in de flat, zoekt contact op loopafstand.',
+          id: 'r3', name: 'Oma Noor (fictief)', short: 'Oma Noor', home: 'Hofstraat', x: 112, y: 290, shirt: '#0F766E',
+          summary: 'Nieuw in de flat, slecht ter been, zoekt contact om de hoek.',
           draagkracht: 76, draaglast: 30,
           voice1: '“Ik woon hier pas twee maanden en ken behalve de bezorger nog bijna niemand in de straat.”',
           followUpQ: 'Vraag door naar mobiliteit & voorkeur',
-          voice2: '“Ver lopen gaat niet meer zo goed, maar even samen koffie drinken om de hoek in het buurthuis zou ik erg fijn vinden.”',
+          voice2: '“Ver lopen gaat niet meer met mijn rollator, maar op 3 minuten lopen gelijkvloers koffie drinken in het buurthuis zou ik erg fijn vinden.”',
           correctTarget: 'koffie',
           conflictTarget: null,
-          wrongHint: 'Oma Noor kiest zelf voor laagdrempelig buurtcontact dichtbij huis.'
+          mismatchReason: 'Let op bereikbaarheid met rollator: Oma Noor zoekt gelijkvloerse, laagdrempelige ontmoeting om de hoek zonder wachtlijst.',
+          wrongHint: 'Oma Noor kiest zelf voor laagdrempelig buurtcontact op korte, gelijkvloerse loopafstand (Buurthuis De Kade).'
         }
       ]
     }
   ];
 
   function targetIconSVG(icon) {
-    if (icon === 'cup') return `<rect x="-8" y="-6" width="14" height="12" rx="2" fill="#0E6BA8"/><path d="M6 -4 Q11 -4 11 0 Q11 4 6 4" fill="none" stroke="#0E6BA8" stroke-width="2"/><path d="M-4 -10 Q-2 -13 0 -10 M2 -10 Q4 -13 6 -10" fill="none" stroke="#64748B" stroke-width="1.4"/>`;
-    if (icon === 'euro') return `<circle cx="0" cy="0" r="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#3730A3">€</text>`;
-    if (icon === 'care') return `<path d="M0 8 C-10 1 -11 -7 -5 -8 C-2 -9 0 -6 0 -4 C0 -6 2 -9 5 -8 C11 -7 10 1 0 8 Z" fill="#4F46E5"/>`;
-    if (icon === 'book') return `<rect x="-9" y="-8" width="18" height="16" rx="2" fill="#0F766E"/><line x1="0" y1="-8" x2="0" y2="8" stroke="#FFFFFF" stroke-width="1.8"/><line x1="-6" y1="-2" x2="-2" y2="-2" stroke="#CCFBF1" stroke-width="1.4"/><line x1="2" y1="-2" x2="6" y2="-2" stroke="#CCFBF1" stroke-width="1.4"/>`;
-    return `<path d="M0 -10 L9 -6 V1 C9 6 5 10 0 11 C-5 10 -9 6 -9 1 V-6 Z" fill="#475569"/><path d="M-4 1 L-1 4 L5 -3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`;
+    if (icon === 'cup') return `<rect x="-7" y="-5" width="12" height="10" rx="2" fill="#0E6BA8"/><path d="M5 -3 Q9 -3 9 0 Q9 3 5 3" fill="none" stroke="#0E6BA8" stroke-width="1.8"/><path d="M-3 -9 Q-1 -12 1 -9 M2 -9 Q4 -12 6 -9" fill="none" stroke="#64748B" stroke-width="1.3"/>`;
+    if (icon === 'euro') return `<circle cx="0" cy="0" r="9.5" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/><text x="0" y="3.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730A3">€</text>`;
+    if (icon === 'care') return `<path d="M0 7 C-9 1 -10 -6 -4.5 -7.5 C-2 -8 0 -5.5 0 -3.5 C0 -5.5 2 -8 4.5 -7.5 C10 -6 9 1 0 7 Z" fill="#4F46E5"/>`;
+    if (icon === 'book') return `<rect x="-8" y="-7" width="16" height="14" rx="2" fill="#0F766E"/><line x1="0" y1="-7" x2="0" y2="7" stroke="#FFFFFF" stroke-width="1.6"/><line x1="-5" y1="-2" x2="-2" y2="-2" stroke="#CCFBF1" stroke-width="1.3"/><line x1="2" y1="-2" x2="5" y2="-2" stroke="#CCFBF1" stroke-width="1.3"/>`;
+    return `<path d="M0 -9 L8 -5.5 V1 C8 5.5 4.5 9 0 10 C-4.5 9 -8 5.5 -8 1 V-5.5 Z" fill="#475569"/><path d="M-3.5 1 L-1 3.5 L4.5 -2.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>`;
   }
 
-  function renderBoardSVG(v, targets, state) {
-    const resY = [88, 198, 308];
-    const tgtY = [64, 130, 196, 262, 328];
-
-    const cords = v.residents.map((r, ri) => {
+  function renderMapSVG(v, state) {
+    // Route paths following the Noorderkade street network (never occluded by buildings!)
+    const routes = v.residents.map((r, ri) => {
       const tid = state.links[r.id];
       if (!tid) return '';
-      const ti = targets.findIndex(t => t.id === tid);
-      if (ti < 0) return '';
-      const x1 = 270, y1 = resY[ri];
-      const x2 = 456, y2 = tgtY[ti];
+      const t = TARGETS_BASE.find(x => x.id === tid);
+      if (!t) return '';
+      const x1 = r.x + 96, y1 = r.y;
+      const x2 = tid === 'weigeren' ? t.x - 122 : t.x - 84;
+      const y2 = t.y;
       const isConflict = r.conflictTarget === tid;
+      const isMismatch = !!state.checkedMismatches[r.id];
       const isRefuse = tid === 'weigeren';
-      const targetObj = targets[ti];
-      const stroke = isConflict ? '#991B1B' : (isRefuse ? '#475569' : (targetObj.kind === 'formal' ? '#3730A3' : '#0E6BA8'));
-      const dash = (isRefuse || isConflict) ? 'stroke-dasharray="7 5"' : '';
-      return `<path class="svg-cord" d="M${x1} ${y1} C352 ${y1}, 374 ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="3.6" stroke-linecap="round" ${dash}/>
-              <circle cx="${x1}" cy="${y1}" r="5.5" fill="#D97706" stroke="#78350F" stroke-width="1.2"/>
-              <circle cx="${x2}" cy="${y2}" r="5.5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      const stroke = isConflict ? '#991B1B' : (isMismatch ? '#B45309' : (isRefuse ? '#475569' : (t.kind === 'formal' ? '#3730A3' : '#0F766E')));
+      const dash = (isConflict || isMismatch || isRefuse) ? 'stroke-dasharray="7 5"' : '';
+      const midTag = isConflict ? '⛔ Conflict' : (isMismatch ? '⚠ Herstel' : (isRefuse ? 'Regie' : '✓ Route'));
+
+      let d, mx, my;
+      if (t.x > 500) {
+        // East column (Taalpunt / Financieel Punt): follow Marktlaan/Kadeweg central street corridor!
+        const laneY = 135 + ri * 5;
+        d = `M${x1} ${y1} C${x1 + 32} ${y1}, 236 ${laneY}, 268 ${laneY} L486 ${laneY} C506 ${laneY}, 504 ${y2}, ${x2} ${y2}`;
+        mx = 496;
+        my = laneY;
+      } else if (isRefuse) {
+        d = `M${x1} ${y1} C${x1 + 48} ${y1}, ${x2 - 48} ${y2}, ${x2} ${y2}`;
+        mx = 294;
+        my = Math.round((y1 + y2) / 2);
+      } else {
+        // West column (Wijkteam / Buurthuis De Kade)
+        d = `M${x1} ${y1} C${x1 + 42} ${y1}, ${x2 - 42} ${y2}, ${x2} ${y2}`;
+        mx = 258;
+        my = Math.round((y1 + y2) / 2);
+      }
+
+      return `
+        <g pointer-events="none">
+          <path class="svg-cord" d="${d}" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" opacity="0.88"/>
+          <path class="svg-cord" d="${d}" fill="none" stroke="${stroke}" stroke-width="3.6" stroke-linecap="round" ${dash}/>
+          <circle cx="${x1}" cy="${y1}" r="5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="${x2}" cy="${y2}" r="5.5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.6"/>
+          <rect x="${mx - 29}" y="${my - 9.5}" width="58" height="18" rx="9" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.5"/>
+          <text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${stroke}">${midTag}</text>
+        </g>`;
     }).join('');
 
-    const leftCards = v.residents.map((r, i) => {
-      const y = resY[i];
-      const stage = state.consultStage[r.id] || 0; // 0=none, 1=initial, 2=follow-up done
+    // Resident home cards on west side of neighborhood map
+    const resPins = v.residents.map(r => {
+      const stage = state.consultStage[r.id] || 0;
       const consent = !!state.consent[r.id];
       const linked = state.links[r.id];
       const active = state.activeResident === r.id;
-      const isBad = r.conflictTarget && linked === r.conflictTarget;
-      const stroke = isBad ? '#991B1B' : (active ? '#0E6BA8' : (linked ? '#166534' : '#B8C2CF'));
+      const isBad = (r.conflictTarget && linked === r.conflictTarget) || !!state.checkedMismatches[r.id];
+      const stroke = isBad ? '#991B1B' : (active ? '#0E6BA8' : (linked ? '#166534' : '#94A3B8'));
       const fill = isBad ? '#FEF2F2' : (active ? '#EBF5FB' : '#FFFFFF');
-      const mouth = isBad ? 'M-5 6 Q0 2 5 6' : (stage >= 2 ? 'M-5 4 Q0 8 5 4' : 'M-4 5 L4 5');
-      const tilt = Math.max(-14, Math.min(14, Math.round((r.draaglast - r.draagkracht) / 5)));
+      const mouth = isBad ? 'M-4.5 5 Q0 1.5 4.5 5' : (stage >= 2 ? 'M-4.5 3.5 Q0 7 4.5 3.5' : 'M-3.5 4.5 L3.5 4.5');
+      const tilt = Math.max(-12, Math.min(12, Math.round((r.draaglast - r.draagkracht) / 6)));
+      const statusText = isBad
+        ? '⛔ Route herstellen'
+        : (stage >= 2 ? (consent ? '✓ Gesproken · AVG ✓' : '✓ Gesproken (2/2)') : (stage === 1 ? '▸ Stel vervolgvraag' : '⚠ Eerst spreken'));
+      const statusCol = isBad ? '#991B1B' : (stage >= 2 ? '#166534' : '#92400E');
 
       return `
-        <g class="svg-hit" data-svg-res="${r.id}" tabindex="0" role="button"
-           aria-label="${SW.esc(r.name)}" aria-pressed="${active}">
-          <rect x="20" y="${y - 44}" width="250" height="88" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.8 : 1.6}"/>
-          <circle cx="145" cy="${y - 36}" r="4.5" fill="${active ? '#0E6BA8' : '#E4002B'}"/>
-          <g transform="translate(52, ${y - 4})">
-            <circle cx="0" cy="0" r="22" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <path d="M-14 18 Q-14 5 0 5 Q14 5 14 18 Z" fill="${r.shirt}"/>
-            <circle cx="0" cy="-6" r="9.5" fill="#F3CBA4"/>
-            <circle cx="-3.5" cy="-7" r="1.2" fill="#36404D"/><circle cx="3.5" cy="-7" r="1.2" fill="#36404D"/>
-            <path d="${mouth}" fill="none" stroke="#36404D" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="svg-hit" data-svg-res="${r.id}" data-fk="g2-svg-res-${r.id}" tabindex="0" role="button"
+           aria-label="Bewoner ${SW.esc(r.name)}, ${SW.esc(r.home)}" aria-pressed="${active}">
+          <rect x="16" y="${r.y - 42}" width="192" height="84" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.8 : 1.6}"/>
+          <g transform="translate(42, ${r.y - 4})">
+            <circle cx="0" cy="0" r="19" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <path d="M-12 15 Q-12 4 0 4 Q12 4 12 15 Z" fill="${r.shirt}"/>
+            <circle cx="0" cy="-5" r="8" fill="#F3CBA4"/>
+            <circle cx="-3" cy="-6" r="1.1" fill="#36404D"/><circle cx="3" cy="-6" r="1.1" fill="#36404D"/>
+            <path d="${mouth}" fill="none" stroke="#36404D" stroke-width="1.3" stroke-linecap="round"/>
           </g>
-          <text x="84" y="${y - 16}" font-size="12.5" font-weight="700" fill="#36404D">${SW.esc(r.short)}</text>
-          <text x="84" y="${y}" font-size="10" font-weight="600" fill="${stage >= 2 ? '#166534' : '#92400E'}">
-            ${stage >= 2 ? (consent ? '✓ Gesproken · AVG akkoord' : '✓ Gesproken (2/2)') : (stage === 1 ? '▸ Stel vervolgvraag (1/2)' : '⚠ Eerst in gesprek gaan')}
-          </text>
-          <text x="84" y="${y + 18}" font-size="9.5" font-weight="700" fill="#166534">Kracht ${r.draagkracht}%</text>
-          <text x="144" y="${y + 18}" font-size="9.5" font-weight="700" fill="#92400E">Last ${r.draaglast}%</text>
-          <g transform="translate(132, ${y + 30})">
-            <line x1="-22" y1="0" x2="22" y2="0" stroke="#64748B" stroke-width="2" transform="rotate(${Math.round(tilt * 0.65)})"/>
-            <polygon points="-3.5,8 3.5,8 0,0" fill="#64748B"/>
+          <text x="68" y="${r.y - 21}" font-size="11.5" font-weight="700" fill="#36404D">${SW.esc(r.short)}</text>
+          <text x="68" y="${r.y - 8}" font-size="9" font-weight="600" fill="#5A6675">📍 ${SW.esc(r.home)}</text>
+          <text x="68" y="${r.y + 6}" font-size="9.5" font-weight="700" fill="${statusCol}">${statusText}</text>
+          <text x="68" y="${r.y + 21}" font-size="8.8" font-weight="700" fill="#166534">Kracht ${r.draagkracht}%</text>
+          <text x="122" y="${r.y + 21}" font-size="8.8" font-weight="700" fill="#92400E">Last ${r.draaglast}%</text>
+          <g transform="translate(116, ${r.y + 31})">
+            <line x1="-18" y1="0" x2="18" y2="0" stroke="#64748B" stroke-width="1.8" transform="rotate(${Math.round(tilt * 0.65)})"/>
+            <polygon points="-3,6.5 3,6.5 0,0" fill="#64748B"/>
           </g>
-          ${linked === 'weigeren' ? `<rect x="176" y="${y + 12}" width="84" height="19" rx="4" fill="#F3F4F6" stroke="#475569" stroke-dasharray="3 2"/><text x="218" y="${y + 25}" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">REGIE BEWAAKT</text>` : ''}
+          ${linked === 'weigeren' ? `<rect x="148" y="${r.y + 21}" width="54" height="15" rx="4" fill="#F3F4F6" stroke="#475569"/><text x="175" y="${r.y + 31.5}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#374151">REGIE</text>` : ''}
         </g>`;
     }).join('');
 
-    const rightCards = targets.map((t, i) => {
-      const y = tgtY[i];
+    // Map destination buildings + Eigen regie zone
+    const placePins = TARGETS_BASE.map(t => {
+      const isInspected = state.inspectedTarget === t.id;
+      const isLinkedToActive = state.activeResident && state.links[state.activeResident] === t.id;
       const badgeColor = t.kind === 'formal' ? '#3730A3' : (t.kind === 'informal' ? '#0F766E' : '#374151');
-      const ready = !!state.activeResident;
+      const bgFill = isLinkedToActive ? '#EBF5FB' : (isInspected ? '#FFFBEB' : '#FFFFFF');
+      const borderCol = isLinkedToActive ? '#0E6BA8' : (isInspected ? '#D97706' : badgeColor);
+
+      if (t.id === 'weigeren') {
+        return `
+          <g class="svg-hit" data-svg-tgt="${t.id}" data-fk="g2-svg-tgt-${t.id}" tabindex="0" role="button"
+             aria-label="Kies ${SW.esc(t.name)} (${SW.esc(t.tag)})" aria-pressed="${isLinkedToActive}">
+            <rect x="${t.x - 122}" y="${t.y - 26}" width="244" height="52" rx="10" fill="${bgFill}" stroke="${borderCol}" stroke-width="${isLinkedToActive || isInspected ? 2.5 : 1.6}" stroke-dasharray="6 4"/>
+            <g transform="translate(${t.x - 98}, ${t.y})">${targetIconSVG(t.icon)}</g>
+            <text x="${t.x - 76}" y="${t.y - 4}" font-size="11.5" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
+            <text x="${t.x - 76}" y="${t.y + 12}" font-size="9.5" font-weight="600" fill="#475569">Eigen regie · geen externe overdracht</text>
+          </g>`;
+      }
+
+      const shortMeta = t.id === 'koffie' ? '3 min · Di/Do · direct plek'
+        : t.id === 'schuldhulp' ? '7 min · AVG-kamer · 48u'
+        : t.id === 'wijkteam' ? '5 min/huis · binnen 3 dgn'
+        : '6 min · avond 1-op-1';
+
       return `
-        <g class="svg-hit" data-svg-tgt="${t.id}" tabindex="0" role="button" aria-label="Koppel aan ${SW.esc(t.name)} (${SW.esc(t.tag)})">
-          <rect x="456" y="${y - 26}" width="264" height="52" rx="9" fill="${ready ? '#F6FBFF' : '#FFFFFF'}"
-                stroke="${ready ? '#0E6BA8' : '#B8C2CF'}" stroke-width="${ready ? 2 : 1.5}" ${ready ? 'stroke-dasharray="5 3"' : ''}/>
-          <g transform="translate(480, ${y})">${targetIconSVG(t.icon)}</g>
-          <text x="502" y="${y - 4}" font-size="12" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
-          <text x="502" y="${y + 13}" font-size="10.5" font-weight="700" fill="${badgeColor}">${SW.esc(t.tag)}</text>
+        <g class="svg-hit" data-svg-tgt="${t.id}" data-fk="g2-svg-tgt-${t.id}" tabindex="0" role="button"
+           aria-label="Wijkplek ${SW.esc(t.name)} (${SW.esc(t.tag)}): ${SW.esc(shortMeta)}" aria-pressed="${isLinkedToActive}">
+          <!-- Gebouwsilhouet achter locatiekaart -->
+          <rect x="${t.x - 84}" y="${t.y - 36}" width="168" height="72" rx="10" fill="${bgFill}" stroke="${borderCol}" stroke-width="${isLinkedToActive || isInspected ? 2.6 : 1.7}"/>
+          <rect x="${t.x - 84}" y="${t.y - 36}" width="168" height="17" rx="9" fill="${badgeColor}"/>
+          <rect x="${t.x - 84}" y="${t.y - 25}" width="168" height="6" fill="${badgeColor}"/>
+          <text x="${t.x - 74}" y="${t.y - 24}" font-size="9" font-weight="700" fill="#FFFFFF">${SW.esc(t.tag.toUpperCase())}</text>
+          <text x="${t.x + 74}" y="${t.y - 24}" text-anchor="end" font-size="8.5" font-weight="600" fill="#E2E8F0">Klik = koppel</text>
+          <g transform="translate(${t.x - 62}, ${t.y + 8})">${targetIconSVG(t.icon)}</g>
+          <text x="${t.x - 42}" y="${t.y + 2}" font-size="11.2" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
+          <text x="${t.x - 42}" y="${t.y + 17}" font-size="9.3" font-weight="600" fill="#5A6675">${SW.esc(shortMeta)}</text>
         </g>`;
     }).join('');
 
-    return `<svg viewBox="0 0 740 374" role="img" aria-label="Interactief prikbord Sociale Kaart Noorderkade">
-      <defs><linearGradient id="g2Cork" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E7D8C3"/><stop offset="100%" stop-color="#D9C5A8"/></linearGradient></defs>
-      <rect x="0" y="0" width="740" height="374" fill="#9A724C"/>
-      <rect x="8" y="8" width="724" height="358" rx="8" fill="url(#g2Cork)"/>
-      <text x="22" y="29" font-size="11.5" font-weight="700" fill="#36404D">BEWONERS (klik om te kiezen)</text>
-      <text x="456" y="29" font-size="11.5" font-weight="700" fill="#36404D">SOCIALE KAART &amp; KEUZERUIMTE</text>
-      <rect x="294" y="14" width="142" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-      <text x="365" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.regieScore >= 85 ? '#166534' : '#92400E'}">Eigen regie: ${state.regieScore}%</text>
-      ${cords}${leftCards}${rightCards}
+    return `<svg viewBox="0 0 740 364" role="img" aria-label="Bedienbare wijkkaart Sociale Kaart Noorderkade met bewoners, wijkvoorzieningen, straten en routes">
+      <defs>
+        <linearGradient id="g2MapBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EEF4EC"/><stop offset="100%" stop-color="#E4EFE8"/></linearGradient>
+        <linearGradient id="g2Water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient>
+      </defs>
+      <!-- Wijkondergrond -->
+      <rect x="0" y="0" width="740" height="364" rx="10" fill="url(#g2MapBg)"/>
+      <!-- Noorderpark groenstrook -->
+      <rect x="260" y="18" width="456" height="236" rx="14" fill="#DCEBD8" opacity="0.65"/>
+      <circle cx="498" cy="140" r="18" fill="#A7D7A9" opacity="0.7"/>
+      <circle cx="516" cy="148" r="13" fill="#86C78A" opacity="0.7"/>
+      <circle cx="288" cy="240" r="14" fill="#A7D7A9" opacity="0.7"/>
+      <!-- Wegennet Noorderkade -->
+      <path d="M214 0 L214 364" stroke="#FFFFFF" stroke-width="18"/>
+      <path d="M214 0 L214 364" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <path d="M214 140 L740 140" stroke="#FFFFFF" stroke-width="16"/>
+      <path d="M214 140 L740 140" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 6"/>
+      <path d="M498 18 L498 268" stroke="#FFFFFF" stroke-width="14"/>
+      <path d="M498 18 L498 268" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 5"/>
+      <!-- Gracht Noorderkade (zuidrand) -->
+      <path d="M224 268 Q450 258 740 268 L740 282 Q450 272 224 282 Z" fill="url(#g2Water)"/>
+      <rect x="376" y="258" width="32" height="26" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+      <!-- Straatnamen & Bushalte -->
+      <text x="294" y="144" font-size="9" font-weight="700" fill="#64748B" letter-spacing="0.06em">MARKTLAAN</text>
+      <text x="580" y="144" font-size="9" font-weight="700" fill="#64748B" letter-spacing="0.06em">KADEWEG</text>
+      <rect x="228" y="244" width="76" height="17" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+      <text x="266" y="255.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400E">🚌 Lijn 22</text>
+      <!-- Woonstrook links -->
+      <rect x="8" y="8" width="208" height="348" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="20" y="26" font-size="10.5" font-weight="700" fill="#36404D">BEWONERS · HULPVRAGEN</text>
+      <!-- Titelbalk rechtsboven & Eigen regie meter -->
+      <rect x="230" y="10" width="234" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="240" y="24.5" font-size="10" font-weight="700" fill="#36404D">WIJKKAART NOORDERKADE (N ↑ · 200 m)</text>
+      <rect x="576" y="10" width="148" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="650" y="24.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="${state.regieScore >= 85 ? '#166534' : '#92400E'}">Eigen regie: ${state.regieScore}%</text>
+      ${resPins}
+      ${placePins}
+      ${routes}
     </svg>`;
+  }
+
+  function preserveFocusExact(root, renderFn) {
+    const active = document.activeElement;
+    let sel = null;
+    if (active && root.contains(active)) {
+      const fk = active.getAttribute('data-fk');
+      if (fk) sel = `[data-fk="${CSS.escape(fk)}"]`;
+      else if (active.id) sel = '#' + CSS.escape(active.id);
+    }
+    renderFn();
+    if (sel) {
+      const next = root.querySelector(sel);
+      if (next && !next.disabled) next.focus({ preventScroll: true });
+    }
   }
 
   global.mountGame2 = function mountGame2(root, opts) {
@@ -2443,13 +2619,15 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         consultStage: {}, // 0, 1, 2
         consent: {},      // explicit AVG consent for external link
         activeResident: v.residents[0].id,
+        inspectedTarget: 'koffie',
         links: {},
+        checkedMismatches: {}, // tracks mismatched routes after checking so student sees & recovers them
         refusalReason: '',
         safetyBlocked: false,
         regieScore: 100,
         mistakes: 0,
         stepErrors: { consult: 0, link: 0, refuse: 0 },
-        banner: { type: 'info', title: 'Betrek eerst elke bewoner (gesprek + vervolgvraag)', text: 'Klik op ‘In gesprek’, stel de verdiepende vraag, vink bij externe koppeling AVG-toestemming aan en koppel daarna op het prikbord.' },
+        banner: { type: 'info', title: 'Verken de wijkkaart & spreek elke bewoner (2 stappen)', text: 'Klik op een wijkplek om bereikbaarheid en beschikbaarheid te bekijken, ga met elke bewoner in gesprek (+ doorvraag), check AVG-toestemming en trek de juiste route.' },
         hintText: '',
         showHint: false,
         completed: false
@@ -2457,12 +2635,39 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     }
 
     function rerender() {
-      SW.preserveFocus(root, render);
+      preserveFocusExact(root, render);
+    }
+
+    function recomputeSafety() {
+      const conflictActive = state.variant.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
+      const unsafeRefuse = state.refusalReason === 'toch_melden';
+      state.safetyBlocked = conflictActive || unsafeRefuse;
+    }
+
+    function unlinkResident(resId) {
+      const r = state.variant.residents.find(x => x.id === resId);
+      if (!r || !state.links[resId]) return;
+      delete state.links[resId];
+      delete state.checkedMismatches[resId];
+      if (!Object.values(state.links).includes('weigeren')) {
+        state.refusalReason = '';
+      }
+      recomputeSafety();
+      state.completed = false;
+      state.banner = {
+        type: 'info',
+        title: `Route bij ${r.short} losgekoppeld`,
+        text: `Kies nu op de wijkkaart een andere passende plek (of ‘Geen koppeling’) voor ${r.name}.`
+      };
+      state.hintText = ''; state.showHint = false;
+      SW.beep('info');
+      rerender();
     }
 
     function assignLink(resId, tgtId) {
       const r = state.variant.residents.find(x => x.id === resId);
       if (!r) return;
+      state.inspectedTarget = tgtId;
       const stage = state.consultStage[resId] || 0;
       if (stage < 2) {
         state.mistakes++; state.stepErrors.consult++;
@@ -2472,22 +2677,21 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           title: 'Bewoner nog niet volledig betrokken',
           text: `${r.name} trekt zich terug: je koppelde voordat je het gesprek én de verdiepende vraag had afgerond.`
         };
-        state.hintText = 'Rond eerst ‘In gesprek’ én de verdiepende vraag af om de echte wens, privacygrens en draaglast te kennen (B1-K1-W3, KD p. 9).';
+        state.hintText = 'Rond eerst ‘In gesprek’ én de verdiepende vraag af om de echte wens, privacygrens en bereikbaarheidseis te kennen (B1-K1-W3, KD p. 9).';
         state.showHint = false;
         SW.beep('warn');
         rerender();
         return;
       }
 
-      // Explicit AVG consent check when linking to an external facility (NOT required for 'weigeren')
       if (tgtId !== 'weigeren' && !state.consent[resId]) {
         state.mistakes++; state.stepErrors.link++;
         state.banner = {
           type: 'danger',
           title: 'AVG-blokkade: toestemming ontbreekt',
-          text: `Je mag ${r.short} niet aan een externe voorziening koppelen zonder eerst expliciet AVG-toestemming te checken.`
+          text: `Je mag ${r.short} niet aan een externe voorziening op de wijkkaart koppelen zonder eerst expliciet AVG-toestemming te checken.`
         };
-        state.hintText = 'Vink eerst ‘Toestemming bewoner gecheckt (AVG)’ aan bij de bewoner — óf kies ‘Geen koppeling (gemotiveerd weigeren)’ als de bewoner geen koppeling wil.';
+        state.hintText = 'Vink eerst ‘Toestemming bewoner gecheckt (AVG)’ aan bij de bewoner — óf kies ‘Geen koppeling (weigeren)’ als de bewoner geen koppeling wil.';
         state.showHint = false;
         SW.beep('danger');
         rerender();
@@ -2495,25 +2699,27 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       }
 
       state.links[resId] = tgtId;
+      delete state.checkedMismatches[resId];
+      state.completed = false;
 
       if (r.conflictTarget && r.conflictTarget === tgtId) {
         state.mistakes++; state.stepErrors.link++;
         state.safetyBlocked = true;
         state.banner = {
           type: 'danger',
-          title: 'Veiligheids- en privacyblokkade',
-          text: `${r.conflictReason} Herstel deze koppeling voordat je verder kunt.`
+          title: 'Veiligheids- en privacyblokkade op wijkkaart',
+          text: `${r.conflictReason} Klik op ‘Route herstellen’ of kies direct een andere wijkplek.`
         };
         state.hintText = r.wrongHint;
         state.showHint = false;
         SW.beep('danger');
       } else {
-        state.safetyBlocked = state.variant.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
-        const targetObj = state.targets.find(t => t.id === tgtId);
+        recomputeSafety();
+        const targetObj = TARGETS_BASE.find(t => t.id === tgtId);
         state.banner = {
           type: 'ok',
-          title: 'Verbindingslijn geplaatst op het prikbord',
-          text: `${r.short} → ${targetObj ? targetObj.name : tgtId}.${tgtId === 'weigeren' ? ' Kies onderaan een professionele motivatie voor deze weigering.' : ''}`
+          title: 'Route gelegd op de wijkkaart',
+          text: `${r.short} → ${targetObj ? targetObj.name : tgtId}. Bekijk bereikbaarheid, beschikbaarheid en de passende terugkoppeling hieronder.${tgtId === 'weigeren' ? ' Kies ook een professionele motivatie.' : ''}`
         };
         state.hintText = ''; state.showHint = false;
         SW.beep('info');
@@ -2528,10 +2734,18 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       const hasRefusalLink = Object.values(state.links).includes('weigeren');
       const focusedRes = v.residents.find(r => r.id === state.activeResident) || v.residents[0];
       const fStage = state.consultStage[focusedRes.id] || 0;
+      const currentLinkId = state.links[focusedRes.id] || '';
+      const activeTarget = TARGETS_BASE.find(t => t.id === (state.inspectedTarget || currentLinkId || 'koffie')) || TARGETS_BASE[0];
+      const activeIsConflict = focusedRes.conflictTarget && currentLinkId === focusedRes.conflictTarget;
+      const activeIsMismatch = !!state.checkedMismatches[focusedRes.id];
 
-      const hintBtnHTML = state.hintText && !state.showHint
-        ? `<button type="button" class="btn btn-sm btn-secondary" id="g2-show-hint">Hint bekijken</button>`
-        : '';
+      const bannerActions = [];
+      if (currentLinkId && (activeIsConflict || activeIsMismatch)) {
+        bannerActions.push(`<button type="button" class="btn btn-sm" data-unlink="${focusedRes.id}" data-fk="g2-banner-unlink-${focusedRes.id}">↺ Route herstellen</button>`);
+      }
+      if (state.hintText && !state.showHint) {
+        bannerActions.push(`<button type="button" class="btn btn-sm btn-secondary" id="g2-show-hint" data-fk="g2-show-hint">Hint bekijken</button>`);
+      }
       const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
 
       const sidebar = SW.sidebarHTML({
@@ -2543,70 +2757,97 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         retryId: 'g2-retry',
         steps: [
           { label: `Bewoners spreken + doorvragen (${fullyConsulted}/3)`, done: fullyConsulted === 3, current: fullyConsulted < 3, errors: state.stepErrors.consult },
-          { label: `AVG-toestemming & koppelen/weigeren (${linkedCount}/3)`, done: linkedCount === 3 && !state.safetyBlocked, blocked: state.safetyBlocked, current: fullyConsulted === 3 && linkedCount < 3, errors: state.stepErrors.link },
+          { label: `AVG & wijkroute leggen (${linkedCount}/3)`, done: linkedCount === 3 && !state.safetyBlocked && Object.keys(state.checkedMismatches).length === 0, blocked: state.safetyBlocked, current: fullyConsulted === 3 && linkedCount < 3, errors: state.stepErrors.link },
           { label: 'Gemotiveerde weigering onderbouwen', done: hasRefusalLink && state.refusalReason === 'regie', current: hasRefusalLink && state.refusalReason !== 'regie', errors: state.stepErrors.refuse },
-          { label: 'Netwerkkeuzes controleren', done: state.completed, current: linkedCount === 3 && !state.completed, errors: 0 }
+          { label: 'Wijkroutes & terugkoppeling toetsen', done: state.completed, current: linkedCount === 3 && !state.completed, errors: 0 }
         ],
-        safetyText: 'Betrek altijd eerst de bewoner met een verdiepende vraag. Leg AVG-toestemming vast vóór externe koppeling; geen verplicht informeel traject en ruimte voor gemotiveerde weigering.',
+        safetyText: 'Betrek altijd eerst de bewoner met een verdiepende vraag. Check bereikbaarheid, beschikbaarheid en AVG-toestemming vóór externe koppeling; een verkeerde route blijft direct herstelbaar.',
         terms: [
-          ['Sociale basis', 'Netwerk van buren, vrijwilligers en wijkvoorzieningen in de leefomgeving.'],
+          ['Sociale kaart', 'Bedienbaar wijkoverzicht van formele en informele voorzieningen met bereikbaarheid en beschikbaarheid.'],
           ['Draagkracht & draaglast', 'Balans tussen wat iemand aankan en de zwaarte van de problemen.'],
-          ['Eigen regie', 'De bewoner beslist zelf mee — en mag een koppeling gemotiveerd weigeren.'],
-          ['AVG-toestemming', 'Gegevens alleen delen of aanmelden na uitdrukkelijk akkoord van de bewoner.']
+          ['Warme overdracht & terugkoppeling', 'Bewoner met toestemming introduceren, afspraak concreet meegeven en vinger aan de pols houden.'],
+          ['Eigen regie & AVG', 'De bewoner beslist mee, geeft toestemming voor delen en mag een koppeling gemotiveerd weigeren.']
         ]
       });
 
       root.innerHTML = `
         <div class="wb-shell">
           <div class="wb-main">
-            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
+            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: bannerActions.join('') })}
 
-            <section class="wb-stage" aria-label="Prikbord Sociale Kaart">
+            <section class="wb-stage" aria-label="Bedienbare wijkkaart Sociale Kaart">
               <div class="wb-stage-top">
-                <h2 class="wb-stage-title">Werkplek: Prikbord Sociale Kaart (klik direct op het bord of gebruik knoppen)</h2>
-                <span class="pill" id="g2-progress">Gekoppeld: ${linkedCount}/3</span>
+                <h2 class="wb-stage-title">Werkplek: Bedienbare Wijkkaart Sociale Kaart Noorderkade</h2>
+                <span class="pill ${linkedCount === 3 && !state.safetyBlocked ? 'pill-ok' : ''}" id="g2-progress">Routes: ${linkedCount}/3</span>
               </div>
-              <div class="svg-box">${renderBoardSVG(v, state.targets, state)}</div>
+              <div class="svg-box">${renderMapSVG(v, state)}</div>
 
-              <div class="tool-tray" aria-label="Bewonergesprek en directe koppeling">
+              <div class="tool-tray" aria-label="Bewonergesprek, wijkplek-info en routeherstel">
                 <div class="tool-tray-header">
-                  <strong>Bewoners selecteren &amp; spreken (sleep óf klik)</strong>
-                  <span style="font-size:12.5px;color:var(--text-muted);">Actief: <strong>${SW.esc(focusedRes.name)}</strong></span>
+                  <strong>1. Bewoners selecteren &amp; spreken (sleep óf klik)</strong>
+                  <span style="font-size:12.5px;color:var(--text-muted);">Actief: <strong>${SW.esc(focusedRes.name)}</strong> (${SW.esc(focusedRes.home)})</span>
                 </div>
                 <div class="tool-strip">
                   ${v.residents.map(r => {
                     const st = state.consultStage[r.id] || 0;
                     const act = state.activeResident === r.id;
-                    return `<div style="display:flex;gap:5px;align-items:center;padding:6px 8px;border-radius:8px;background:#FFFFFF;border:1.5px solid ${act ? 'var(--info)' : 'var(--border)'};" draggable="${st >= 2}" data-drag-res="${r.id}">
-                      <button type="button" class="btn btn-sm ${st >= 2 ? '' : 'btn-secondary'}" data-consult="${r.id}">${st >= 2 ? '✓' : '💬'} ${st === 0 ? 'In gesprek' : (st === 1 ? 'Doorvragen' : 'Gesproken')}: ${SW.esc(r.short)}</button>
-                      <button type="button" class="btn btn-sm" data-select-res="${r.id}" aria-pressed="${act}">${act ? 'Gekozen' : 'Kies'}</button>
+                    const hasLnk = !!state.links[r.id];
+                    return `<div style="display:flex;gap:4px;align-items:center;padding:5px 7px;border-radius:8px;background:#FFFFFF;border:1.5px solid ${act ? 'var(--info)' : 'var(--border)'};" draggable="${st >= 2}" data-drag-res="${r.id}">
+                      <button type="button" class="btn btn-sm ${st >= 2 ? '' : 'btn-secondary'}" data-consult="${r.id}" data-fk="g2-consult-${r.id}">${st >= 2 ? '✓' : '💬'} ${st === 0 ? 'In gesprek' : (st === 1 ? 'Doorvragen' : 'Gesproken')}: ${SW.esc(r.short)}</button>
+                      <button type="button" class="btn btn-sm" data-select-res="${r.id}" data-fk="g2-sel-${r.id}" aria-pressed="${act}">${act ? 'Actief' : 'Kies'}</button>
+                      ${hasLnk ? `<button type="button" class="btn btn-sm" data-unlink="${r.id}" data-fk="g2-mini-unlink-${r.id}" title="Verkeerde route loskoppelen" aria-label="Ontkoppel route van ${SW.esc(r.short)}">↺</button>` : ''}
                     </div>`;
                   }).join('')}
                 </div>
 
-                <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid var(--border);">
-                  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                    <strong>${SW.esc(focusedRes.name)}</strong>
-                    <span class="badge-tag">Draagkracht ${focusedRes.draagkracht}% · Draaglast ${focusedRes.draaglast}%</span>
+                <!-- Compact 2-column grid: left = active resident dialogue & AVG, right = wijkplek bereikbaarheid/beschikbaarheid/terugkoppeling -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px;">
+                  <div style="padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid var(--border);">
+                    <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <strong>${SW.esc(focusedRes.name)}</strong>
+                      <span class="badge-tag">Kracht ${focusedRes.draagkracht}% · Last ${focusedRes.draaglast}%</span>
+                    </div>
+                    <p style="margin:4px 0 6px;font-size:13px;color:var(--text-muted);">${SW.esc(focusedRes.summary)}</p>
+                    ${fStage >= 1 ? `<div style="font-size:13px;background:#F4F9FD;border-left:3px solid var(--info);padding:6px 9px;margin-bottom:6px;">${SW.esc(focusedRes.voice1)}</div>` : ''}
+                    ${fStage === 1 ? `<button type="button" class="btn btn-sm btn-secondary" data-followup="${focusedRes.id}" data-fk="g2-followup-${focusedRes.id}">Verdiepende vraag: ${SW.esc(focusedRes.followUpQ)}</button>` : ''}
+                    ${fStage >= 2 ? `
+                      <div style="font-size:13px;background:#ECFDF3;border-left:3px solid var(--ok);padding:6px 9px;margin-bottom:7px;">${SW.esc(focusedRes.voice2)}</div>
+                      <label style="display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:7px;background:var(--bg);font-size:12.5px;font-weight:600;cursor:pointer;">
+                        <input type="checkbox" data-consent="${focusedRes.id}" data-fk="g2-consent-${focusedRes.id}" ${state.consent[focusedRes.id] ? 'checked' : ''} style="width:16px;height:16px;">
+                        Toestemming bewoner gecheckt (AVG)
+                      </label>` : ''}
+                    ${fStage === 0 ? `<div style="font-size:12.5px;color:var(--warn);">Klik eerst op <strong>In gesprek: ${SW.esc(focusedRes.short)}</strong> om de hulpvraag te horen.</div>` : ''}
                   </div>
-                  <p style="margin:4px 0 6px;font-size:13.5px;color:var(--text-muted);">${SW.esc(focusedRes.summary)}</p>
-                  ${fStage >= 1 ? `<div style="font-size:13.5px;background:#F4F9FD;border-left:3px solid var(--info);padding:7px 10px;margin-bottom:6px;">${SW.esc(focusedRes.voice1)}</div>` : ''}
-                  ${fStage === 1 ? `<button type="button" class="btn btn-sm btn-secondary" data-followup="${focusedRes.id}">Verdiepende vraag: ${SW.esc(focusedRes.followUpQ)}</button>` : ''}
-                  ${fStage >= 2 ? `
-                    <div style="font-size:13.5px;background:#ECFDF3;border-left:3px solid var(--ok);padding:7px 10px;margin-bottom:8px;">${SW.esc(focusedRes.voice2)}</div>
-                    <label style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:7px;background:var(--bg);font-size:13px;font-weight:600;cursor:pointer;">
-                      <input type="checkbox" data-consent="${focusedRes.id}" ${state.consent[focusedRes.id] ? 'checked' : ''} style="width:17px;height:17px;">
-                      Toestemming bewoner gecheckt voor externe koppeling (AVG)
-                    </label>` : ''}
-                  ${fStage === 0 ? `<div style="font-size:13px;color:var(--warn);">Klik eerst op <strong>In gesprek: ${SW.esc(focusedRes.short)}</strong> om het eerste verhaal te horen.</div>` : ''}
+
+                  <div id="g2-place-card" style="padding:10px 12px;border-radius:8px;background:#FCFBF9;border:1.5px solid ${activeIsConflict ? 'var(--danger)' : (activeIsMismatch ? 'var(--warn-border)' : 'var(--info-border)')};">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                      <strong style="font-size:13.5px;">📍 ${SW.esc(activeTarget.name)}</strong>
+                      <span class="badge-tag ${activeTarget.kind === 'formal' ? 'badge-formal' : (activeTarget.kind === 'informal' ? 'badge-informal' : 'badge-refuse')}">${SW.esc(activeTarget.tag)}</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">${SW.esc(activeTarget.place)}</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;">
+                      <div><strong>Bereikbaarheid:</strong> ${SW.esc(activeTarget.bereikbaarheid)}</div>
+                      <div><strong>Beschikbaarheid:</strong> ${SW.esc(activeTarget.beschikbaarheid)}</div>
+                      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:6px;padding:6px 8px;">
+                        <strong>Passende terugkoppeling:</strong> ${SW.esc(activeTarget.terugkoppeling)}
+                      </div>
+                    </div>
+                    <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <span style="font-size:11.5px;color:var(--text-muted);">Bekijk info:</span>
+                      ${TARGETS_BASE.map(t => `<button type="button" class="btn btn-sm" style="min-height:28px;padding:2px 7px;font-size:11.5px;${state.inspectedTarget === t.id ? 'background:var(--info-bg);border-color:var(--info);color:var(--info);' : ''}" data-inspect-tgt="${t.id}" data-fk="g2-inspect-${t.id}" aria-pressed="${state.inspectedTarget === t.id}">${SW.esc(t.svgName)}</button>`).join('')}
+                    </div>
+                  </div>
                 </div>
 
                 <div style="margin-top:10px;">
-                  <strong style="font-size:13px;display:block;margin-bottom:6px;">Koppel ${SW.esc(focusedRes.short)} aan (klik hier of rechts op het SVG-prikbord):</strong>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+                    <strong style="font-size:13px;">2. Verbind ${SW.esc(focusedRes.short)} met een wijkplek (klik op de wijkkaart of kies hieronder):</strong>
+                    ${currentLinkId ? `<button type="button" class="btn btn-sm" data-unlink="${focusedRes.id}" data-fk="g2-unlink-${focusedRes.id}">↺ Route ${SW.esc(focusedRes.short)} herstellen / ontkoppelen</button>` : ''}
+                  </div>
                   <div class="tool-strip">
                     ${state.targets.map(t => {
                       const isPicked = state.links[focusedRes.id] === t.id;
-                      return `<button type="button" class="tool-chip ${isPicked ? 'active' : ''}" data-pick-tgt="${t.id}" data-drop-tgt="${t.id}" aria-pressed="${isPicked}">
+                      return `<button type="button" class="tool-chip ${isPicked ? 'active' : ''}" data-pick-tgt="${t.id}" data-drop-tgt="${t.id}" data-fk="g2-pick-${t.id}" aria-pressed="${isPicked}">
                         <span>${SW.esc(t.svgName)}</span>
                         <span class="badge-tag" style="background:rgba(255,255,255,0.85);color:#36404D;">${SW.esc(t.tag)}</span>
                       </button>`;
@@ -2621,7 +2862,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
                 <strong style="font-size:14.5px;">Motivatie bij ‘Geen koppeling (gemotiveerd weigeren)’:</strong>
                 <div class="option-list">
                   ${state.refusalReasons.map((m, i) => `
-                    <button type="button" class="choice-btn" data-refuse-reason="${m.id}" aria-pressed="${state.refusalReason === m.id}">
+                    <button type="button" class="choice-btn" data-refuse-reason="${m.id}" data-fk="g2-refuse-${m.id}" aria-pressed="${state.refusalReason === m.id}">
                       <span class="choice-marker">${state.refusalReason === m.id ? '✓' : i + 1}</span>
                       <span>${SW.esc(m.text)}</span>
                     </button>`).join('')}
@@ -2629,26 +2870,51 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
               </section>` : ''}
 
             <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="g2-check" ${linkedCount < 3 || state.safetyBlocked ? 'disabled' : ''}>Netwerkkeuzes controleren</button>
-              <span style="font-size:13px;color:var(--text-muted);">${state.safetyBlocked ? '⛔ Herstel eerst de geblokkeerde koppeling.' : 'Koppel of weiger alle 3 de bewoners en controleer.'}</span>
+              <button type="button" class="btn btn-primary" id="g2-check" data-fk="g2-check" ${linkedCount < 3 || state.safetyBlocked ? 'disabled' : ''}>Netwerkkeuzes controleren</button>
+              <span style="font-size:13px;color:var(--text-muted);">${state.safetyBlocked ? '⛔ Herstel eerst de geblokkeerde route op de wijkkaart.' : 'Verbind of weiger alle 3 de hulpvragen en controleer.'}</span>
             </div>
 
-            ${state.completed ? SW.feedbackHTML('ok', 'Oefening 2 afgerond!', 'Alle bewoners zijn eerst betrokken met verdiepende vragen, AVG-toestemming is geborgd, geen verplicht informeel traject opgelegd en de weigering is zorgvuldig gemotiveerd.') : ''}
+            ${state.completed ? SW.feedbackHTML('ok', 'Oefening 2 afgerond!', 'Alle drie de hulpvragen zijn passend op de wijkkaart verbonden (of gemotiveerd geweigerd), inclusief bereikbaarheid, beschikbaarheid, AVG-toestemming en passende terugkoppeling aan de bewoner.') : ''}
           </div>
 
           <aside class="wb-side" aria-label="Opdracht en voortgang">${sidebar}</aside>
         </div>
       `;
 
+      // Map resident selection
       root.querySelectorAll('[data-svg-res]').forEach(el => {
-        const act = () => { state.activeResident = el.getAttribute('data-svg-res'); rerender(); };
+        const act = () => {
+          const rid = el.getAttribute('data-svg-res');
+          state.activeResident = rid;
+          if (state.links[rid]) state.inspectedTarget = state.links[rid];
+          rerender();
+        };
         el.addEventListener('click', act);
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
       });
+
+      // Map destination click / keyboard (inspects + attempts link)
       root.querySelectorAll('[data-svg-tgt]').forEach(el => {
-        const act = () => { if (state.activeResident) assignLink(state.activeResident, el.getAttribute('data-svg-tgt')); };
+        const act = () => {
+          const tid = el.getAttribute('data-svg-tgt');
+          if (state.activeResident) assignLink(state.activeResident, tid);
+        };
         el.addEventListener('click', act);
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+
+      // Penalty-free location info inspection buttons
+      root.querySelectorAll('[data-inspect-tgt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.inspectedTarget = btn.getAttribute('data-inspect-tgt');
+          SW.beep('info');
+          rerender();
+        });
+      });
+
+      // Route recovery / unlink buttons
+      root.querySelectorAll('[data-unlink]').forEach(btn => {
+        btn.addEventListener('click', () => unlinkResident(btn.getAttribute('data-unlink')));
       });
 
       root.querySelectorAll('[data-consult]').forEach(btn => {
@@ -2658,8 +2924,8 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           state.consultStage[rid] = Math.min(2, cur + 1);
           state.activeResident = rid;
           state.banner = state.consultStage[rid] === 1
-            ? { type: 'info', title: 'Eerste reactie gehoord (1/2)', text: 'Stel nu de verdiepende vraag om de echte wens, draaglast en grens te ontdekken.' }
-            : { type: 'ok', title: 'Bewoner volledig gesproken (2/2)', text: 'Vink bij externe koppeling AVG-toestemming aan en koppel — of kies gemotiveerd weigeren.' };
+            ? { type: 'info', title: 'Eerste reactie gehoord (1/2)', text: 'Stel nu de verdiepende vraag om bereikbaarheid, draaglast en privacygrens te kennen.' }
+            : { type: 'ok', title: 'Bewoner volledig gesproken (2/2)', text: 'Vergelijk bereikbaarheid & beschikbaarheid op de wijkkaart, vink bij externe koppeling AVG-toestemming aan en leg de route.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('info');
           rerender();
@@ -2670,7 +2936,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         btn.addEventListener('click', () => {
           const rid = btn.getAttribute('data-followup');
           state.consultStage[rid] = 2;
-          state.banner = { type: 'ok', title: 'Verdiepende vraag gesteld (2/2)', text: 'Je kent nu de precieze wens en grens. Vink bij externe koppeling AVG-toestemming aan en plaats je keuze.' };
+          state.banner = { type: 'ok', title: 'Verdiepende vraag gesteld (2/2)', text: 'Je kent nu de precieze wens en bereikbaarheidseis. Vink bij externe koppeling AVG-toestemming aan en verbind op de wijkkaart.' };
           SW.beep('ok');
           rerender();
         });
@@ -2684,7 +2950,12 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       });
 
       root.querySelectorAll('[data-select-res]').forEach(btn => {
-        btn.addEventListener('click', () => { state.activeResident = btn.getAttribute('data-select-res'); rerender(); });
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-select-res');
+          state.activeResident = rid;
+          if (state.links[rid]) state.inspectedTarget = state.links[rid];
+          rerender();
+        });
       });
 
       root.querySelectorAll('[data-drag-res]').forEach(c => c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', c.getAttribute('data-drag-res'))));
@@ -2708,6 +2979,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           const mObj = REFUSAL_REASONS.find(x => x.id === mid);
           if (mObj && mObj.unsafe) {
             state.mistakes++; state.stepErrors.refuse++;
+            state.refusalReason = mid;
             state.safetyBlocked = true;
             state.banner = { type: 'danger', title: 'Veiligheids- en AVG-blokkade', text: 'Een naam toch informeel doorgeven na weigering schendt de AVG en het zelfbeschikkingsrecht. Kies een passende motivatie.' };
             state.hintText = 'Respecteer de weigering, leg de afspraak feitelijk vast en blijf laagdrempelig bereikbaar.';
@@ -2715,8 +2987,8 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
             SW.beep('danger');
           } else {
             state.refusalReason = mid;
-            state.safetyBlocked = v.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
-            state.banner = { type: 'info', title: 'Motivatie gekozen', text: 'Klik op ‘Netwerkkeuzes controleren’ zodra alle drie de bewoners zijn geplaatst.' };
+            recomputeSafety();
+            state.banner = { type: 'info', title: 'Motivatie gekozen', text: 'Klik op ‘Netwerkkeuzes controleren’ zodra alle drie de hulpvragen zijn geplaatst.' };
           }
           rerender();
         });
@@ -2727,11 +2999,19 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
 
       root.querySelector('#g2-check').addEventListener('click', () => {
         if (state.safetyBlocked) return;
-        const wrongRes = v.residents.find(r => state.links[r.id] !== r.correctTarget);
-        if (wrongRes) {
+        state.checkedMismatches = {};
+        const wrongResidents = v.residents.filter(r => state.links[r.id] !== r.correctTarget);
+        if (wrongResidents.length > 0) {
+          wrongResidents.forEach(wr => { state.checkedMismatches[wr.id] = true; });
+          const wrongRes = wrongResidents[0];
           state.mistakes++; state.stepErrors.link++;
           state.activeResident = wrongRes.id;
-          state.banner = { type: 'warn', title: `Keuze bij ${wrongRes.short} past nog niet`, text: `De lijn sluit niet aan op draagkracht/draaglast of de uitgesproken wens van ${wrongRes.name}. Pas de keuze aan.` };
+          state.inspectedTarget = state.links[wrongRes.id] || state.inspectedTarget;
+          state.banner = {
+            type: 'warn',
+            title: `Route bij ${wrongRes.short} past nog niet`,
+            text: `${wrongRes.mismatchReason} Klik op ‘Route herstellen’ of kies direct een andere plek op de wijkkaart.`
+          };
           state.hintText = wrongRes.wrongHint; state.showHint = false;
           SW.beep('warn');
         } else if (state.refusalReason !== 'regie') {
@@ -2742,7 +3022,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           SW.beep('warn');
         } else {
           state.completed = true;
-          state.banner = { type: 'ok', title: 'Sociale Kaart klopt volledig!', text: 'Alle bewoners zijn betrokken met verdiepende vragen, AVG-toestemming is geborgd en de keuzes sluiten aan.' };
+          state.banner = { type: 'ok', title: 'Wijkkaart & terugkoppeling kloppen volledig!', text: 'Alle hulpvragen zijn passend op de wijkkaart verbonden met oog voor bereikbaarheid, beschikbaarheid, AVG-toestemming en eigen regie.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('ok');
           SW.saveProgress('game2', { done: true, mistakes: state.mistakes, variant: v.id });
@@ -2764,15 +3044,15 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     return {
       help: {
         steps: [
-          'Klik bij elke bewoner op ‘In gesprek’ én stel de verdiepende vraag om de echte wens en grens te horen.',
-          'Vink bij externe koppeling expliciet AVG-toestemming aan (bij gemotiveerd weigeren is dat niet nodig).',
-          'Koppel via klikken op het prikbord of slepen, en onderbouw een gemotiveerde weigering.',
-          'Klik op ‘Netwerkkeuzes controleren’ en herstel eventuele knelpunten.'
+          'Bekijk wijkplekken op de kaart voor bereikbaarheid, beschikbaarheid en passende terugkoppeling.',
+          'Ga met elke bewoner in gesprek én stel de verdiepende vraag om de echte hulpvraag en grens te kennen.',
+          'Vink bij externe koppeling AVG-toestemming aan (bij gemotiveerd weigeren is dat niet nodig) en verbind op de kaart.',
+          'Een verkeerde route kun je direct loskoppelen (↺) of overschrijven door een andere wijkplek te kiezen.'
         ],
         terms: [
-          ['Sociale basis', 'Het netwerk van buren, vrijwilligers en wijkvoorzieningen in de leefomgeving.'],
-          ['Sociale kaart', 'Overzicht van formele en informele voorzieningen en instanties in de wijk.'],
+          ['Sociale kaart', 'Bedienbaar overzicht van formele en informele voorzieningen met bereikbaarheid en beschikbaarheid.'],
           ['Draagkracht & draaglast', 'Balans tussen wat iemand aankan en de zwaarte van de problemen.'],
+          ['Warme overdracht', 'Bewoner met toestemming introduceren en helder terugkoppelen wat de vervolgstap is.'],
           ['AVG-toestemming', 'Persoonsgegevens nooit delen of iemand aanmelden zonder uitdrukkelijk akkoord.']
         ],
         agreements: [
@@ -3297,7 +3577,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
 })(window);
 
 
-/* Oefening 4: Effect-evaluatie Noorderkade (B1-K1-W7, KD p. 12) – Oefenwerkplaats v3 */
+/* Oefening 4: Effect-evaluatie Noorderkade (B1-K1-W7, KD p. 12) – Ronde 3 Tijdlijn, Weekvergelijker & Focusbehoud */
 (function (global) {
   'use strict';
 
@@ -3305,22 +3585,31 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     {
       id: 'A',
       short: 'Variant A · Gezinnen haken af',
-      briefHTML: 'Het buurtplan draait 6 weken in Noorderkade. Inspecteer de weekstaven, <strong>markeer de omslagweek</strong> op de monitor, sorteer betrouwbare <span class="term-dotted" title="Gegevens uit meerdere bronnen wegen op betrouwbaarheid">evaluatiebronnen</span> en stel het plan zelf bij via de 3 bijstelregelaars.',
+      briefHTML: 'Het buurtplan draait 6 weken in Noorderkade. Lees <strong>bezoekers én ervaringen</strong> op één tijdlijn (of in teksttabel), <strong>vergelijk twee weken</strong>, onderzoek het <strong>afwijkende signaal</strong> en stel de actie bij via de 3 regelaars.',
       weeks: [18, 16, 13, 9, 7, 5],
       scores: [7.8, 8.0, 8.2, 8.4, 8.5, 8.6],
+      expTags: ['Open', 'Fijn', 'Drempel', 'Smalle kern', 'Rustig', 'Vaste 5'],
       turningWeek: 2, // W3 (0-indexed)
-      turningHint: 'Bekijk W2, W3 en W4 in het logboek: in welke week ontstond de eerste duidelijke drempel waardoor ouders wegliepen?',
+      turningHint: 'Vergelijk W1/W2 met W3/W4: in welke week ontstond voor het eerst een concrete drempel waardoor ouders wegliepen terwijl het cijfer doorsteeg?',
       weekNotes: [
-        'Startavond: 18 bezoekers, veel jonge gezinnen nieuwsgierig.',
-        'Kinderhoek was open; sfeer goed (8,0), 16 aanwezigen.',
-        'Omslag: kinderhoek ging 20 min te laat open; 2 ouders liepen weg en opkomst daalde naar 13.',
-        'Ouders noemen 17.00 uur lastig i.v.m. etenstijd; opkomst zakt verder naar 9.',
-        'Vooral vaste bezoekers zonder jonge kinderen blijven komen (8,5).',
-        'Slechts 5 vaste bezoekers (8,6); nieuwe gezinnen blijven weg.'
+        'Startavond: 18 bezoekers, veel jonge gezinnen nieuwsgierig; open sfeer (7,8).',
+        'Kinderhoek was op tijd open; 16 aanwezigen, prettige ervaring (8,0).',
+        'Afwijkend signaal: kinderhoek ging 20 min te laat open; 2 ouders liepen weg (13 pers.), blijvers geven 8,2.',
+        'Ouders noemen 17.00 uur lastig rond etenstijd; opkomst zakt naar 9, vaste groep geeft 8,4.',
+        'Vooral vaste bezoekers zonder jonge kinderen blijven komen (7 pers., ervaring 8,5).',
+        'Nog 5 vaste bezoekers (8,6); nieuwe gezinnen blijven volledig weg.'
       ],
       forecastGood: [11, 14, 16, 18],
       forecastMid: [7, 9, 10, 10],
       forecastBad: [4, 3, 2, 1],
+      forecastScoresGood: [8.3, 8.5, 8.6, 8.7],
+      forecastScoresMid: [8.1, 7.9, 7.8, 7.7],
+      forecastScoresBad: [7.6, 7.0, 6.4, 5.8],
+      evalConsequence: {
+        good: 'Herijkt buurtplan geborgd: gezinnen keren terug naar 18 pers. én waardering blijft hoog (8,7). Na 3 weken volgt een korte tussenevaluatie met zowel vaste als nieuwe ouders.',
+        mid: 'Gedeeltelijk herstel: één drempel blijft bestaan. Opkomst stokt rond 10 pers. en de vervolgevaluatie toont nog steeds ondervertegenwoordiging van jonge gezinnen.',
+        bad: 'Ongewenst evaluatie-effect: de oorzaak wordt niet aangepakt. De groep krimpt verder richting 1 bezoeker en het buurtplan dreigt voortijdig te stoppen.'
+      },
       sources: [
         { id: 'e_log', reliable: true, title: 'Opkomstregistratie De Kade (6 weken)', tag: 'Kwantitatief', text: 'Totaal daalde van 18 naar 5 bezoekers; ouders met jonge kinderen haakten na week 2 af. Vaste groep (5 pers.) scoort 8,6/10.' },
         { id: 'e_ouders', reliable: true, title: '3 korte nagesprekken met afgehaakte ouders', tag: 'Kwalitatief', text: 'Alle drie noemen het aanvangstijdstip (17.00 uur etenstijd) en dat de Nederlandstalige flyer niet duidelijk was over de kinderhoek.' },
@@ -3362,27 +3651,36 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         { id: 'eigen_rol', correct: true, text: 'Ik heb te laat getoetst bij afgehaakte deelnemers; voortaan plan ik na week 2 een korte check en deel dit objectief met het team.' },
         { id: 'schuld_bewoner', correct: false, text: 'De voorbereiding was op tijd klaar, maar ouders bleken zelf te druk rond etenstijd; ik richt mij eerst op het behouden van de vaste groep.' }
       ],
-      hint: 'Combineer de dalende opkomst met de 3 oudergesprekken en de beheernotitie (niet de mail van 1 vaste bezoeker). Stel alle 3 de bijstelregelaars af op tijdstip, kinderhoek en meertalige uitnodiging.'
+      hint: 'Vergelijk eerst twee weken (bijv. W1 en W3/W6), markeer W3 als afwijkend signaal, kies minstens 2 betrouwbare bronnen (niet de mail van 1 bezoeker) en stel alle 3 de bijstelregelaars gericht af.'
     },
     {
       id: 'B',
       short: 'Variant B · Spanning & drukte',
-      briefHTML: 'Nieuwe evaluatie in Noorderkade: bezoekersaantallen stijgen, maar de sfeerscore zakt sterk weg. <strong>Markeer de omslagweek</strong>, sorteer betrouwbare bronnen en gebruik de 3 bijstelregelaars.',
+      briefHTML: 'Nieuwe evaluatie in Noorderkade: bezoekersaantallen stijgen, maar de ervaring zakt weg. <strong>Vergelijk twee weken</strong>, onderzoek het <strong>afwijkende signaal</strong> en stel de actie bij via de 3 regelaars.',
       weeks: [12, 16, 22, 26, 28, 30],
       scores: [8.4, 8.1, 7.5, 6.4, 5.6, 5.1],
+      expTags: ['Rustig', 'Prettig', 'Drukker', 'Spanning', 'Uitval', 'Onveilig'],
       turningWeek: 3, // W4
-      turningHint: 'Inspecteer W3, W4 en W5 in het weeklogboek: in welke week zakte de sfeer scherp door oplopende discussies zonder huisregels?',
+      turningHint: 'Vergelijk W1/W2 met W4/W6: in welke week zakte de sfeerscore scherp door oplopende discussies zonder zichtbare huisregels?',
       weekNotes: [
-        'Rustige start met 12 bezoekers en duidelijke kennismaking (8,4).',
-        'Groep groeit naar 16; sfeer blijft prettig (8,1).',
+        'Rustige start met 12 bezoekers en duidelijke kennismaking (ervaring 8,4).',
+        'Groep groeit naar 16; sfeer blijft prettig en veilig (8,1).',
         '22 deelnemers; het wordt drukker, eerste opmerkingen over geluid (7,5).',
-        'Omslag: 26 bezoekers; discussies lopen hoog op zonder zichtbare huisregels (6,4).',
-        '28 bezoekers; twee bewoners vertrekken voortijdig door spanning (5,6).',
+        'Afwijkend signaal: 26 bezoekers; discussies lopen hoog op zonder zichtbare huisregels (6,4).',
+        '28 bezoekers; twee bewoners vertrekken voortijdig door verbale spanning (5,6).',
         '30 bezoekers (bijna zaallimiet); veiligheidservaring zakt naar 5,1.'
       ],
-      forecastGood: [26, 25, 26, 27],
+      forecastGood: [24, 24, 25, 26],
       forecastMid: [22, 20, 19, 18],
       forecastBad: [18, 12, 8, 5],
+      forecastScoresGood: [7.2, 7.8, 8.2, 8.4],
+      forecastScoresMid: [6.2, 6.5, 6.7, 6.8],
+      forecastScoresBad: [4.9, 4.7, 4.5, 4.4],
+      evalConsequence: {
+        good: 'Sociale veiligheid herstelt naar 8,4 bij een gezonde groepsgrootte (26 pers. verdeeld over 2 dagdelen). Huisregels en begeleiding zijn vastgelegd in de teamevaluatie.',
+        mid: 'Gedeeltelijk effect: de druk neemt iets af, maar zonder alle 3 maatregelen blijft de sfeerscore steken onder de 7,0.',
+        bad: 'Ongewenst evaluatie-effect: onrust blijft bestaan, deelnemers haken alsnog af (5 pers.) en de sfeer zakt naar 4,4.'
+      },
       sources: [
         { id: 'e_log', reliable: true, title: 'Bezoekers- & sfeerkaartjes (week 1–6)', tag: 'Kwantitatief', text: 'Opkomst steeg naar 30 (zaallimiet bijna bereikt), maar de gemiddelde sfeerbeoordeling zakte van 8,4 naar 5,1.' },
         { id: 'e_deeln', reliable: true, title: '4 bewonersreacties na afloop', tag: 'Kwalitatief', text: 'Meerdere bezoekers vinden het te druk en ervaren verbale spanning omdat niet duidelijk is wie gesprekken begeleidt en welke huisregels gelden.' },
@@ -3424,27 +3722,36 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         { id: 'eigen_rol', correct: true, text: 'Ik stuurde te veel op bezoekersaantallen en te weinig op groepsdynamica en veiligheid; ik bespreek dit met het team en stel bij.' },
         { id: 'schuld_bewoner', correct: false, text: 'De hoge opkomst toont aan dat de opzet sterk is; ik laat de groep eerst zelf ervaren hoe ze de sfeer rustig kunnen houden.' }
       ],
-      hint: 'Gebruik actuele bronnen (niet het oude archief van vorig jaar). Begrens de groep, herbevestig samen huisregels en zet extra gespreksbegeleiding in.'
+      hint: 'Vergelijk twee weken, markeer W4 als afwijkend signaal, kies actuele bronnen (niet het oude archief) en stel alle 3 de bijstelregelaars af op groepsgrootte, huisregels en begeleiding.'
     },
     {
       id: 'C',
       short: 'Variant C · Overbelasting trekkers',
-      briefHTML: 'Nieuwe evaluatie in Noorderkade: cijfers blijven stabiel, maar onder de oppervlakte dreigt uitval van de twee kartrekkers. <strong>Markeer de omslagweek</strong>, sorteer bronnen en stel bij met de 3 regelaars.',
+      briefHTML: 'Nieuwe evaluatie in Noorderkade: cijfers ogen stabiel, maar onder de oppervlakte dreigt uitval van de kartrekkers. <strong>Vergelijk twee weken</strong>, onderzoek het <strong>afwijkende signaal</strong> en stel bij.',
       weeks: [15, 16, 15, 17, 16, 15],
-      scores: [8.0, 8.1, 8.2, 8.0, 8.1, 8.1],
+      scores: [8.0, 8.1, 8.2, 8.0, 7.2, 6.7],
+      expTags: ['Enthousiast', 'Zwaar', 'Koffietip', 'Overuren', 'Overbelast', 'Stopdreiging'],
       turningWeek: 4, // W5
-      turningHint: 'Inspecteer W4, W5 en W6 in het logboek: in welke week gaf een kartrekker voor het eerst oververmoeidheid aan?',
+      turningHint: 'Vergelijk W1/W2 met W5/W6: in welke week gaven de kartrekkers voor het eerst oververmoeidheid aan en daalde de ervaring merkbaar?',
       weekNotes: [
-        '15 bezoekers; twee enthousiaste bewoners regelen koffie en inkoop.',
-        '16 bezoekers; dezelfde twee doen opnieuw alle opbouw en afwas.',
-        '15 bezoekers; één bezoeker merkt op dat de filterkoffie iets sterk is.',
-        '17 bezoekers; kartrekkers blijven een uur langer om alleen op te ruimen.',
-        'Omslag: 16 bezoekers; een kartrekker geeft aan oververmoeid te raken van alle uren.',
-        '15 bezoekers (8,1); beide trekkers overwegen te stoppen zonder hulp.'
+        '15 bezoekers; twee enthousiaste bewoners regelen koffie en inkoop (8,0).',
+        '16 bezoekers; dezelfde twee doen opnieuw alle opbouw en afwas (8,1).',
+        '15 bezoekers; één bezoeker vindt de filterkoffie iets sterk (8,2).',
+        '17 bezoekers; kartrekkers blijven een uur langer om alleen op te ruimen (8,0).',
+        'Afwijkend signaal: 16 bezoekers; kartrekker meldt oververmoeidheid en druk (ervaring zakt naar 7,2).',
+        '15 bezoekers; beide trekkers overwegen te stoppen zonder verdeling (ervaring 6,7).'
       ],
       forecastGood: [16, 17, 16, 18],
       forecastMid: [13, 12, 11, 10],
       forecastBad: [10, 6, 3, 0],
+      forecastScoresGood: [7.9, 8.2, 8.4, 8.5],
+      forecastScoresMid: [7.1, 6.9, 6.7, 6.6],
+      forecastScoresBad: [6.0, 5.4, 4.8, 4.2],
+      evalConsequence: {
+        good: 'Duurzaamheid geborgd: met roulatieschema, beheerhulp en maandelijkse draaglastcheck groeit de opkomst naar 18 pers. en herstelt de ervaring naar 8,5.',
+        mid: 'Gedeeltelijk herstel: de druk zakt iets, maar zonder volledige borging blijft de continuïteit kwetsbaar (10 pers., 6,6).',
+        bad: 'Ongewenst evaluatie-effect: beide kartrekkers vallen uit, waardoor de bijeenkomst in week 10 stilvalt (0 pers.).'
+      },
       sources: [
         { id: 'e_trekkers', reliable: true, title: 'Gesprek met 2 trekkende bewoners', tag: 'Kwalitatief', text: 'Beiden geven aan elke week 8 uur kwijt te zijn aan boodschappen en opruimen en overwegen te stoppen door overbelasting.' },
         { id: 'e_rooster', reliable: true, title: 'Takenrooster week 1–6', tag: 'Registratie', text: 'Van de 24 uitvoeringstaken stonden er 20 op naam van dezelfde twee bewoners; andere bezoekers zijn nooit gevraagd.' },
@@ -3454,7 +3761,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       causes: [
         { id: 'overbelasting', correct: true, text: 'De duurzaamheid staat onder druk doordat vrijwel alle uitvoering bij twee bewoners ligt, terwijl andere bezoekers willen meehelpen.' },
         { id: 'koffie', correct: false, text: 'Door kleine kwaliteitsklachten zoals de koffie neemt de motivatie van de kartrekkers af om extra tijd te investeren.' },
-        { id: 'geen_probleem', correct: false, text: 'De stabiele opkomst en waardering van 8,1 laten zien dat de bijeenkomst goed draait en slechts een klein bedankje vraagt.' }
+        { id: 'geen_probleem', correct: false, text: 'De stabiele opkomst rond 15 bezoekers laat zien dat de bijeenkomst goed draait en slechts een klein bedankje vraagt.' }
       ],
       levers: [
         {
@@ -3486,93 +3793,222 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         { id: 'eigen_rol', correct: true, text: 'Ik heb de draaglast van de kartrekkers te laat gemonitord; voortaan plan ik vaste evaluatiemomenten en deel leerpunten met collega’s.' },
         { id: 'schuld_bewoner', correct: false, text: 'Vrijwilligers pakten het enthousiast op en hadden eerder kunnen aangeven dat het veel werd; mijn eigen ondersteuning was op orde.' }
       ],
-      hint: 'Combineer het takenrooster met de gesprekken met kartrekkers en de bezoekerspeiling. Stel alle 3 de bijstelregelaars af op roulatie, beheerhulp en draaglast-check.'
+      hint: 'Vergelijk twee weken, markeer W5 als afwijkend signaal, combineer takenrooster + gesprekken + peiling en stel alle 3 de bijstelregelaars af.'
     }
   ];
+
+  function preserveFocusExact(root, renderFn) {
+    const active = document.activeElement;
+    let sel = null;
+    if (active && root.contains(active)) {
+      const fk = active.getAttribute('data-fk');
+      if (fk) sel = `[data-fk="${CSS.escape(fk)}"]`;
+      else if (active.id) sel = '#' + CSS.escape(active.id);
+    }
+    renderFn();
+    if (sel) {
+      const next = root.querySelector(sel);
+      if (next && !next.disabled) next.focus({ preventScroll: true });
+    }
+  }
+
+  function wrapLines(text, maxChars) {
+    const lines = [];
+    let cur = '';
+    text.split(' ').forEach(w => {
+      if ((cur + ' ' + w).trim().length > maxChars) {
+        if (cur) lines.push(cur.trim());
+        cur = w;
+      } else {
+        cur = (cur + ' ' + w).trim();
+      }
+    });
+    if (cur) lines.push(cur.trim());
+    return lines;
+  }
+
+  function fmtDelta(num, decimals) {
+    const sign = num > 0 ? '+' : '';
+    return decimals ? (sign + num.toFixed(decimals).replace('.', ',')) : (sign + String(num));
+  }
+
+  function compareSummaryText(v, a, b) {
+    const dw = v.weeks[b] - v.weeks[a];
+    const ds = Number((v.scores[b] - v.scores[a]).toFixed(1));
+    if (dw < -3 && ds > 0.2) return 'Uiteenlopend: bezoekers dalen, terwijl ervaring van blijvers stijgt!';
+    if (dw > 3 && ds < -0.5) return 'Uiteenlopend: bezoekers stijgen, maar ervaring/veiligheid zakt scherp!';
+    if (Math.abs(dw) <= 2 && ds < -0.5) return 'Verborgen signaal: opkomst stabiel, maar ervaring daalt merkbaar!';
+    return 'Klein verschil tussen deze weken — vergelijk ook met een eerdere of latere week.';
+  }
+
+  function compareShortText(v, a, b) {
+    const dw = v.weeks[b] - v.weeks[a];
+    const ds = Number((v.scores[b] - v.scores[a]).toFixed(1));
+    if (dw < -3 && ds > 0.2) return 'Opkomst daalt, ervaring stijgt!';
+    if (dw > 3 && ds < -0.5) return 'Opkomst stijgt, ervaring zakt!';
+    if (Math.abs(dw) <= 2 && ds < -0.5) return 'Opkomst gelijk, ervaring zakt!';
+    return 'Klein verschil — kies andere week';
+  }
 
   function renderMonitorSVG(v, state) {
     const maxW = 32;
     const barW = 28;
     const gap = 14;
     const startX = 36;
-    const baseY = 232;
-    const chartH = 142;
+    // Shared timeline geometry: Top band = Ervaringen (4..10), Bottom band = Bezoekers (0..32)
+    const expTop = 62;
+    const expBot = 118;
+    const barTop = 152;
+    const barBot = 250;
+    const barHMax = barBot - barTop;
 
-    const bars = v.weeks.map((val, i) => {
+    const scoreY = sc => {
+      const clamped = Math.max(4, Math.min(10, sc));
+      return Math.round(expBot - ((clamped - 4) / 6) * (expBot - expTop));
+    };
+
+    const weekCols = v.weeks.map((val, i) => {
       const x = startX + i * (barW + gap);
-      const h = Math.round((val / maxW) * chartH);
-      const y = baseY - h;
+      const cx = x + barW / 2;
+      const h = Math.max(6, Math.round((val / maxW) * barHMax));
+      const y = barBot - h;
       const sel = state.inspectedWeek === i;
       const isMarked = state.markedWeek === i;
+      const isA = state.compareA === i;
+      const isB = state.compareB === i;
+      const strokeCol = isMarked ? '#FCD34D' : (isA ? '#38BDF8' : (isB ? '#A78BFA' : (sel ? '#93C5FD' : 'none')));
+      const barFill = isMarked ? '#F59E0B' : (sel ? '#38BDF8' : '#0EA5E9');
+      const badges = [];
+      if (isA) badges.push('A');
+      if (isB) badges.push('B');
+      if (isMarked) badges.push('★');
+      const badgeStr = badges.join('');
+
       return `
-        <g class="svg-hit" data-week-col="${i}" tabindex="0" role="button" aria-label="Week ${i + 1}: ${val} bezoekers, sfeer ${v.scores[i].toFixed(1)}" aria-pressed="${sel}">
-          <rect x="${x - 3}" y="80" width="${barW + 6}" height="${chartH + 28}" rx="5" fill="${sel ? 'rgba(137,194,230,0.2)' : 'transparent'}" stroke="${isMarked ? '#FCD34D' : (sel ? '#89C2E6' : 'none')}" stroke-width="${isMarked ? 2.2 : 1.5}"/>
-          <rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${isMarked ? '#F59E0B' : (sel ? '#38BDF8' : '#0EA5E9')}"/>
-          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F8FAFC">${val}</text>
-          <text x="${x + barW / 2}" y="${baseY + 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isMarked ? '#FDE68A' : (sel ? '#7DD3FC' : '#CBD5E1')}">W${i + 1}${isMarked ? '★' : ''}</text>
+        <g class="svg-hit" data-week-col="${i}" data-fk="g4-week-${i}" tabindex="0" role="button"
+           aria-label="Week ${i + 1}: ${val} bezoekers, ervaring ${v.scores[i].toFixed(1).replace('.', ',')} (${SW.esc(v.expTags[i])})${isA ? ', Week A' : ''}${isB ? ', Week B' : ''}${isMarked ? ', afwijkend signaal' : ''}"
+           aria-pressed="${sel}">
+          <rect x="${x - 4}" y="52" width="${barW + 8}" height="222" rx="6"
+                fill="${sel ? 'rgba(137,194,230,0.16)' : (isA || isB ? 'rgba(167,139,250,0.10)' : 'transparent')}"
+                stroke="${strokeCol}" stroke-width="${isMarked || isA || isB ? 2 : 1.3}"/>
+          <rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${barFill}"/>
+          <text x="${cx}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#F8FAFC">${val}</text>
+          <text x="${cx}" y="${barBot + 15}" text-anchor="middle" font-size="10.2" font-weight="700" fill="${isMarked ? '#FDE68A' : (sel ? '#7DD3FC' : '#CBD5E1')}">W${i + 1}</text>
+          ${badgeStr ? `<rect x="${cx - 12}" y="${barBot + 20}" width="24" height="13" rx="6" fill="${isMarked ? '#F59E0B' : (isA ? '#0284C7' : '#7C3AED')}"/><text x="${cx}" y="${barBot + 29.5}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">${badgeStr}</text>` : ''}
         </g>`;
     }).join('');
 
-    const pts = v.scores.map((sc, i) => [startX + i * (barW + gap) + barW / 2, baseY - Math.round((sc / 10) * chartH), sc]);
+    const expPts = v.scores.map((sc, i) => [startX + i * (barW + gap) + barW / 2, scoreY(sc), sc, v.expTags[i]]);
 
     let forecastSVG = '';
     if (state.forecastMode) {
-      const arr = state.forecastMode === 'good' ? v.forecastGood : (state.forecastMode === 'mid' ? v.forecastMid : v.forecastBad);
+      const arrW = state.forecastMode === 'good' ? v.forecastGood : (state.forecastMode === 'mid' ? v.forecastMid : v.forecastBad);
+      const arrS = state.forecastMode === 'good' ? v.forecastScoresGood : (state.forecastMode === 'mid' ? v.forecastScoresMid : v.forecastScoresBad);
       const col = state.forecastMode === 'good' ? '#4ADE80' : (state.forecastMode === 'mid' ? '#FBBF24' : '#F87171');
-      forecastSVG = arr.map((val, i) => {
-        const x = startX + (6 + i) * (barW + gap) + 8;
-        const h = Math.max(5, Math.round((val / maxW) * chartH));
-        const y = baseY - h;
-        return `<rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW - 2}" height="${h}" rx="4" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <text x="${x + (barW - 2) / 2}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col}">${val}</text>
-          <text x="${x + (barW - 2) / 2}" y="${baseY + 17}" text-anchor="middle" font-size="10" fill="${col}">W${7 + i}</text>`;
-      }).join('');
+      const fPts = arrS.map((sc, i) => [startX + (6 + i) * (barW + gap) + 10 + (barW - 2) / 2, scoreY(sc), sc]);
+      const bridge = `${expPts[5][0]},${expPts[5][1]} ` + fPts.map(p => `${p[0]},${p[1]}`).join(' ');
+      forecastSVG = `
+        <polyline points="${bridge}" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="5 3"/>
+        ${fPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col}" stroke="#1E2F42" stroke-width="1.3"/><text x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${p[2].toFixed(1).replace('.', ',')}</text>`).join('')}
+        ${arrW.map((val, i) => {
+          const x = startX + (6 + i) * (barW + gap) + 10;
+          const h = Math.max(5, Math.round((val / maxW) * barHMax));
+          const y = barBot - h;
+          return `<rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW - 2}" height="${h}" rx="4" fill="${col}" fill-opacity="0.30" stroke="${col}" stroke-width="1.7" stroke-dasharray="4 3"/>
+            <text x="${x + (barW - 2) / 2}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${val}</text>
+            <text x="${x + (barW - 2) / 2}" y="${barBot + 15}" text-anchor="middle" font-size="9.8" font-weight="700" fill="${col}">W${7 + i}</text>`;
+        }).join('')}`;
     } else {
-      forecastSVG = `<rect x="296" y="96" width="170" height="128" rx="8" fill="rgba(255,255,255,0.05)" stroke="#64748B" stroke-dasharray="5 4"/>
-        <text x="381" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Prognose W7–W10</text>
-        <text x="381" y="170" text-anchor="middle" font-size="10" fill="#94A3B8">Reageert op je 3 regelaars</text>`;
+      forecastSVG = `
+        <rect x="298" y="64" width="170" height="184" rx="8" fill="rgba(255,255,255,0.04)" stroke="#64748B" stroke-dasharray="5 4"/>
+        <text x="383" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Evaluatieprognose</text>
+        <text x="383" y="164" text-anchor="middle" font-size="10" fill="#94A3B8">Bezoekers + ervaring (W7–W10)</text>
+        <text x="383" y="182" text-anchor="middle" font-size="9.5" fill="#7DD3FC">Stel de 3 regelaars in</text>`;
     }
 
     const wi = state.inspectedWeek;
-    const noteLines = [];
-    let curLine = '';
-    v.weekNotes[wi].split(' ').forEach(w => {
-      if ((curLine + ' ' + w).trim().length > 27) { noteLines.push(curLine.trim()); curLine = w; }
-      else curLine = (curLine + ' ' + w).trim();
-    });
-    if (curLine) noteLines.push(curLine);
+    const noteLines = wrapLines(v.weekNotes[wi], 34).slice(0, 5);
+    const hasCompare = state.compareA !== null && state.compareB !== null && state.compareA !== state.compareB;
 
-    return `<svg viewBox="0 0 740 310" role="img" aria-label="Interactieve buurtmonitor week 1 tot en met 6 met klikbaar weeklogboek">
-      <rect x="0" y="0" width="484" height="310" rx="10" fill="#1E2F42"/>
-      <text x="20" y="28" font-size="12" font-weight="700" fill="#E2E8F0">BUURTMONITOR NOORDERKADE — INSPECTEER &amp; MARKEER OMSLAGWEEK</text>
-      <line x1="28" y1="90" x2="468" y2="90" stroke="#334E68" stroke-width="1"/>
-      <line x1="28" y1="160" x2="468" y2="160" stroke="#334E68" stroke-width="1"/>
-      <line x1="28" y1="${baseY}" x2="468" y2="${baseY}" stroke="#64748B" stroke-width="1.5"/>
-      <line x1="288" y1="54" x2="288" y2="244" stroke="#64748B" stroke-dasharray="4 4"/>
-      <text x="155" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#93C5FD">Gemeten (W1–W6)</text>
-      <text x="380" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#CBD5E1">Effect bijstelpaneel</text>
-      ${bars}
-      <polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#4ADE80" stroke-width="2.5"/>
-      ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#4ADE80" stroke="#1E2F42" stroke-width="1.5"/><text x="${p[0]}" y="${p[1] - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#86EFAC">${p[2].toFixed(1)}</text>`).join('')}
+    return `<svg viewBox="0 0 740 326" role="img" aria-label="Tijdlijn met bezoekersaantallen en ervaringen van week 1 tot en met 6 en prognose week 7 tot en met 10">
+      <!-- Linker monitorpaneel -->
+      <rect x="0" y="0" width="484" height="326" rx="10" fill="#1E2F42"/>
+      <text x="18" y="24" font-size="11.5" font-weight="700" fill="#E2E8F0">TIJDLIJN: BEZOEKERS &amp; ERVARINGEN (W1–W6 · PROGNOSE W7–W10)</text>
+
+      <!-- Bandlabels op dezelfde tijdlijn -->
+      <text x="18" y="45" font-size="9.5" font-weight="700" fill="#86EFAC">ERVARING (1–10)</text>
+      <text x="298" y="45" font-size="9.5" font-weight="700" fill="#CBD5E1">CONSEQUENTIE BIJSTELLING</text>
+
+      <!-- Hulplijnen ervaring & bezoekers -->
+      <line x1="28" y1="${expTop}" x2="470" y2="${expTop}" stroke="#2D4A63" stroke-width="1"/>
+      <line x1="28" y1="${expBot}" x2="470" y2="${expBot}" stroke="#334E68" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="28" y1="${barTop + 34}" x2="470" y2="${barTop + 34}" stroke="#2D4A63" stroke-width="1"/>
+      <line x1="28" y1="${barBot}" x2="470" y2="${barBot}" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="290" y1="36" x2="290" y2="274" stroke="#64748B" stroke-dasharray="4 4"/>
+
+      <!-- Klikbare weekkolommen -->
+      ${weekCols}
+
+      <!-- Bandlabel bezoekers boven op kolommen met donkere pil zodat niets overlapt -->
+      <rect x="14" y="126" width="114" height="16" rx="4" fill="#1E2F42" fill-opacity="0.92"/>
+      <text x="20" y="137.5" font-size="9.5" font-weight="700" fill="#7DD3FC">BEZOEKERS (aantal)</text>
+
+      <!-- Ervaringslijn boven op dezelfde weekkolommen -->
+      <polyline points="${expPts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#4ADE80" stroke-width="2.5"/>
+      ${expPts.map(p => `
+        <circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#4ADE80" stroke="#1E2F42" stroke-width="1.5"/>
+        <text x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#86EFAC">${p[2].toFixed(1).replace('.', ',')}</text>`).join('')}
+
       ${forecastSVG}
-      <rect x="28" y="276" width="12" height="10" rx="2" fill="#0EA5E9"/>
-      <text x="46" y="285" font-size="10.5" fill="#CBD5E1">Opkomst (aantal)</text>
-      <circle cx="176" cy="281" r="4.5" fill="#4ADE80"/>
-      <text x="186" y="285" font-size="10.5" fill="#CBD5E1">Sfeer/waardering (1–10)</text>
 
-      <rect x="484" y="0" width="256" height="310" fill="#E8EEF3"/>
-      <rect x="498" y="14" width="228" height="282" rx="10" fill="#FCFBF8" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="514" y="38" font-size="12" font-weight="700" fill="#36404D">WEEKLOGBOEK</text>
-      <rect x="514" y="48" width="196" height="44" rx="7" fill="#162634"/>
-      <rect x="519" y="53" width="186" height="34" rx="4" fill="#CBE0C0"/>
-      <text x="612" y="75" text-anchor="middle" font-size="15" font-weight="700" font-family="Consolas,monospace" fill="#1E3329">W${wi + 1}: ${v.weeks[wi]} pers · ${v.scores[wi].toFixed(1)}</text>
-      <text x="514" y="114" font-size="10.5" font-weight="700" fill="#0E6BA8">Observatie in week ${wi + 1}:</text>
-      ${noteLines.map((ln, idx) => `<text x="514" y="${132 + idx * 17}" font-size="11.5" fill="#36404D">${SW.esc(ln)}</text>`).join('')}
+      <!-- Compacte legenda onderaan -->
+      <rect x="20" y="297" width="11" height="9" rx="2" fill="#0EA5E9"/>
+      <text x="36" y="305" font-size="9.8" fill="#CBD5E1">Bezoekers</text>
+      <circle cx="110" cy="301.5" r="4" fill="#4ADE80"/>
+      <text x="119" y="305" font-size="9.8" fill="#CBD5E1">Ervaring (1–10)</text>
+      <rect x="214" y="295" width="16" height="12" rx="6" fill="#0284C7"/>
+      <text x="222" y="304" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">A/B</text>
+      <text x="235" y="305" font-size="9.8" fill="#CBD5E1">Vergelijk</text>
+      <rect x="304" y="295" width="14" height="12" rx="6" fill="#F59E0B"/>
+      <text x="311" y="304" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">★</text>
+      <text x="323" y="305" font-size="9.8" fill="#CBD5E1">Afwijkend signaal</text>
 
-      <rect x="514" y="220" width="196" height="60" rx="7" fill="#F1F5F9" stroke="#CBD5E1"/>
-      <text x="524" y="240" font-size="10.5" font-weight="700" fill="#36404D">Omslagweek: ${state.markedWeek !== null ? 'W' + (state.markedWeek + 1) : 'Nog markeren'}</text>
-      <text x="524" y="258" font-size="10.5" font-weight="700" fill="${state.forecastMode === 'good' ? '#166534' : (state.forecastMode === 'mid' ? '#92400E' : (state.forecastMode === 'bad' ? '#991B1B' : '#5A6675'))}">
-        ${state.forecastMode === 'good' ? '✓ Herstel zichtbaar (W7–10)' : (state.forecastMode === 'mid' ? '⚠ Gedeeltelijk herstel' : (state.forecastMode === 'bad' ? '⚠ Ongewenst effect' : 'Stel 3 regelaars in'))}
+      <!-- Rechter paneel: Weeklogboek + Live Weekvergelijker -->
+      <rect x="484" y="0" width="256" height="326" fill="#E8EEF3"/>
+      <rect x="496" y="12" width="232" height="302" rx="10" fill="#FCFBF8" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="510" y="33" font-size="11.5" font-weight="700" fill="#36404D">WEEKLOGBOEK &amp; VERGELIJKER</text>
+
+      <rect x="510" y="42" width="204" height="36" rx="6" fill="#162634"/>
+      <rect x="514" y="46" width="196" height="28" rx="4" fill="#CBE0C0"/>
+      <text x="612" y="65" text-anchor="middle" font-size="14" font-weight="700" font-family="Consolas,monospace" fill="#1E3329">W${wi + 1}: ${v.weeks[wi]} pers · ${v.scores[wi].toFixed(1).replace('.', ',')}</text>
+
+      <text x="510" y="95" font-size="10" font-weight="700" fill="#0E6BA8">Ervaring W${wi + 1} (${SW.esc(v.expTags[wi])}):</text>
+      ${noteLines.map((ln, idx) => `<text x="510" y="${110 + idx * 13.5}" font-size="10" fill="#36404D">${SW.esc(ln)}</text>`).join('')}
+
+      <!-- Live Weekvergelijker box -->
+      <rect x="510" y="182" width="204" height="74" rx="7" fill="${hasCompare ? '#EFF6FF' : '#F8FAFC'}" stroke="${hasCompare ? '#60A5FA' : '#CBD5E1'}"/>
+      <text x="520" y="198" font-size="10.2" font-weight="700" fill="#1E3A8A">
+        ${hasCompare ? `Vergelijking: W${state.compareA + 1} ↔ W${state.compareB + 1}` : `Week A: W${state.compareA + 1} · Kies Week B`}
+      </text>
+      ${hasCompare ? `
+        <text x="520" y="215" font-size="10.4" font-weight="700" fill="#36404D">
+          Bezoekers: ${v.weeks[state.compareA]} → ${v.weeks[state.compareB]} (${fmtDelta(v.weeks[state.compareB] - v.weeks[state.compareA], 0)})
+        </text>
+        <text x="520" y="231" font-size="10.4" font-weight="700" fill="#166534">
+          Ervaring: ${v.scores[state.compareA].toFixed(1).replace('.', ',')} → ${v.scores[state.compareB].toFixed(1).replace('.', ',')} (${fmtDelta(v.scores[state.compareB] - v.scores[state.compareA], 1)})
+        </text>
+        <text x="520" y="247" font-size="9.6" font-weight="600" fill="#1E3A8A">${SW.esc(compareShortText(v, state.compareA, state.compareB))}</text>
+      ` : `
+        <text x="520" y="216" font-size="10" fill="#5A6675">Klik een andere weekstaaf en</text>
+        <text x="520" y="232" font-size="10" fill="#5A6675">kies ‘Vergelijk als Week B’ om</text>
+        <text x="520" y="247" font-size="10" fill="#5A6675">het verschil direct te zien.</text>
+      `}
+
+      <!-- Statusbox onderaan -->
+      <rect x="510" y="264" width="204" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <text x="520" y="280" font-size="10" font-weight="700" fill="#36404D">Afwijkend signaal: ${state.markedWeek !== null ? 'W' + (state.markedWeek + 1) + (state.turningOk ? ' ✓' : ' ⚠') : 'Nog kiezen'}</text>
+      <text x="520" y="295" font-size="10" font-weight="700" fill="${state.forecastMode === 'good' ? '#166534' : (state.forecastMode === 'mid' ? '#92400E' : (state.forecastMode === 'bad' ? '#991B1B' : '#5A6675'))}">
+        ${state.forecastMode === 'good' ? '✓ Evaluatie: herstel geborgd' : (state.forecastMode === 'mid' ? '⚠ Evaluatie: half herstel' : (state.forecastMode === 'bad' ? '⛔ Evaluatie: uitval dreigt' : 'Stel 3 bijstelregelaars in'))}
       </text>
     </svg>`;
   }
@@ -3588,8 +4024,11 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         variant: v,
         inspectedWeek: 0,
         inspectedSet: { 0: true },
+        compareA: 0,        // W1 default as reference A
+        compareB: null,     // student actively picks a second week to compare!
         markedWeek: null,
         turningOk: false,
+        showTextTable: false,
         sources: SW.shuffle(v.sources, seed),
         causes: SW.shuffle(v.causes, seed + 11),
         levers: v.levers.map((lv, idx) => ({ id: lv.id, label: lv.label, options: SW.shuffle(lv.options, seed + 23 + idx * 13) })),
@@ -3600,8 +4039,8 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         selectedReflection: '',
         forecastMode: null,
         mistakes: 0,
-        stepErrors: { week: 0, sources: 0, plan: 0 },
-        banner: { type: 'info', title: 'Inspecteer eerst de weekstaven (W1–W6)', text: 'Klik op meerdere weekstaven op de monitor om het logboek te lezen en markeer de omslagweek.' },
+        stepErrors: { compare: 0, week: 0, sources: 0, plan: 0 },
+        banner: { type: 'info', title: 'Vergelijk twee weken & onderzoek het afwijkende signaal', text: 'Selecteer een tweede week op de tijdlijn (muis of ←/→ + Enter), vergelijk bezoekers én ervaringen, en markeer de omslagweek.' },
         hintText: '',
         showHint: false,
         completed: false
@@ -3609,16 +4048,63 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     }
 
     function rerender() {
-      SW.preserveFocus(root, render);
+      preserveFocusExact(root, render);
+    }
+
+    function renderTextTable(v, state) {
+      const fW = state.forecastMode === 'good' ? v.forecastGood : (state.forecastMode === 'mid' ? v.forecastMid : (state.forecastMode === 'bad' ? v.forecastBad : null));
+      const fS = state.forecastMode === 'good' ? v.forecastScoresGood : (state.forecastMode === 'mid' ? v.forecastScoresMid : (state.forecastMode === 'bad' ? v.forecastScoresBad : null));
+      const rows = v.weeks.map((cnt, i) => {
+        const flags = [];
+        if (state.compareA === i) flags.push('Week A');
+        if (state.compareB === i) flags.push('Week B');
+        if (state.markedWeek === i) flags.push('★ Afwijkend signaal');
+        return `<tr style="${state.inspectedWeek === i ? 'background:#EFF6FF;' : ''}">
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-weight:700;">W${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${cnt} pers.</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${v.scores[i].toFixed(1).replace('.', ',')} (${SW.esc(v.expTags[i])})</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12.5px;">${SW.esc(v.weekNotes[i])}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;">${flags.join(' · ') || 'Gemeten'}</td>
+        </tr>`;
+      }).join('');
+
+      const fRows = fW ? fW.map((cnt, i) => `
+        <tr style="background:${state.forecastMode === 'good' ? '#ECFDF3' : (state.forecastMode === 'mid' ? '#FFFBEB' : '#FEF2F2')};">
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-weight:700;">W${7 + i} (prognose)</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${cnt} pers.</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${fS[i].toFixed(1).replace('.', ',')}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12.5px;">Verwacht effect van gekozen bijstelregelaars.</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;">${state.forecastMode === 'good' ? 'Herstel' : (state.forecastMode === 'mid' ? 'Half herstel' : 'Risico')}</td>
+        </tr>`).join('') : '';
+
+      return `<div id="g4-text-table" style="margin-top:8px;overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:#FFFFFF;" ${state.showTextTable ? '' : 'hidden'}>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+          <caption style="padding:7px 10px;font-weight:700;text-align:left;background:#F8FAFC;border-bottom:1px solid var(--border);">Tekstalternatief tijdlijn Noorderkade (bezoekersaantallen én ervaringen per week)</caption>
+          <thead>
+            <tr style="background:#F1F5F9;">
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Week</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Bezoekers</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Ervaring</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Observatie</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Markering</th>
+            </tr>
+          </thead>
+          <tbody>${rows}${fRows}</tbody>
+        </table>
+      </div>`;
     }
 
     function render() {
       const v = state.variant;
       const hintBtnHTML = state.hintText && !state.showHint
-        ? `<button type="button" class="btn btn-sm btn-secondary" id="g4-show-hint">Hint bekijken</button>`
+        ? `<button type="button" class="btn btn-sm btn-secondary" id="g4-show-hint" data-fk="g4-show-hint">Hint bekijken</button>`
         : '';
       const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
+      const hasCompare = state.compareA !== null && state.compareB !== null && state.compareA !== state.compareB;
       const allLeversPicked = state.levers.every(lv => !!state.leverChoices[lv.id]);
+
+      const fLastW = state.forecastMode === 'good' ? v.forecastGood[3] : (state.forecastMode === 'mid' ? v.forecastMid[3] : (state.forecastMode === 'bad' ? v.forecastBad[3] : null));
+      const fLastS = state.forecastMode === 'good' ? v.forecastScoresGood[3] : (state.forecastMode === 'mid' ? v.forecastScoresMid[3] : (state.forecastMode === 'bad' ? v.forecastScoresBad[3] : null));
 
       const sidebar = SW.sidebarHTML({
         kd: 'B1-K1-W7 · KD p. 12',
@@ -3628,16 +4114,16 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         mistakesId: 'g4-mistakes',
         retryId: 'g4-retry',
         steps: [
-          { label: `Omslagweek op monitor markeren (${Object.keys(state.inspectedSet).length}/6 bekeken)`, done: state.turningOk, current: !state.turningOk, errors: state.stepErrors.week },
+          { label: hasCompare ? `2 weken vergeleken (W${state.compareA + 1} ↔ W${state.compareB + 1})` : 'Twee weken vergelijken op tijdlijn', done: hasCompare, current: !hasCompare, errors: state.stepErrors.compare },
+          { label: `Afwijkend signaal onderzoeken (${Object.keys(state.inspectedSet).length}/6)`, done: state.turningOk, current: hasCompare && !state.turningOk, errors: state.stepErrors.week },
           { label: `Betrouwbare bronnen wegen (${state.selectedSources.length})`, done: state.selectedSources.length >= 2, current: state.turningOk && state.selectedSources.length < 2, errors: state.stepErrors.sources },
-          { label: 'Oorzaak, 3 bijstelregelaars & reflectie', done: !!state.selectedCause && allLeversPicked && !!state.selectedReflection, current: state.turningOk && state.selectedSources.length >= 2 && !state.completed, errors: state.stepErrors.plan },
-          { label: 'Bijstelling doorvoeren', done: state.completed, current: false, errors: 0 }
+          { label: 'Oorzaak, 3 bijstelregelaars & reflectie', done: state.completed, current: state.turningOk && state.selectedSources.length >= 2 && !state.completed, errors: state.stepErrors.plan }
         ],
-        safetyText: 'Toets bronnen op betrouwbaarheid, actualiteit en volledigheid. Baseer bijstelling niet op één enkele stem of verouderd archief, en deel leerpunten objectief met het team.',
+        safetyText: 'Combineer bezoekersaantallen met ervaringen op betrouwbaarheid, actualiteit en volledigheid. Baseer bijstelling niet op één stem of oud archief en deel leerpunten objectief met het team.',
         terms: [
-          ['Bronnentriangulatie', 'Verschillende soorten gegevens (cijfers, gesprekken, observaties) combineren (KD p. 12).'],
-          ['Omslagpunt', 'Het moment in de monitor waarop opkomst en reacties zichtbaar uit elkaar gaan lopen.'],
-          ['Objectief rapporteren', 'Feitelijk, volledig en nauwkeurig delen met collega’s en team.']
+          ['Bronnentriangulatie', 'Cijfers, ervaringen en observaties uit meerdere bronnen combineren (KD p. 12).'],
+          ['Afwijkend signaal', 'Het omslagpunt waarop bezoekersaantallen en ervaringen uiteen gaan lopen.'],
+          ['Tussentijds bijstellen', 'Gerichte aanpassingen doorvoeren en het verwachte effect toetsen voor de vervolgevaluatie.']
         ]
       });
 
@@ -3646,69 +4132,102 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           <div class="wb-main">
             ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
 
-            <section class="wb-stage" aria-label="Buurtmonitor en weeklogboek">
+            <section class="wb-stage" aria-label="Tijdlijn bezoekersaantallen en ervaringen met weekvergelijker">
               <div class="wb-stage-top">
-                <h2 class="wb-stage-title">Werkplek: Buurtmonitor &amp; Weeklogboek</h2>
+                <h2 class="wb-stage-title">Werkplek: Buurtmonitor Tijdlijn &amp; Weekvergelijker</h2>
                 <span class="pill ${state.forecastMode === 'good' ? 'pill-ok' : (state.forecastMode ? 'pill-warn' : '')}" id="g4-sources-pill">
-                  ${state.forecastMode === 'good' ? '✓ Herstel zichtbaar' : (state.forecastMode === 'mid' ? '⚠ Gedeeltelijk effect' : (state.forecastMode === 'bad' ? '⚠ Ongewenst effect' : 'Bekeken: ' + Object.keys(state.inspectedSet).length + '/6 weken'))}
+                  ${state.forecastMode === 'good' ? '✓ Herstel zichtbaar' : (state.forecastMode === 'mid' ? '⚠ Gedeeltelijk effect' : (state.forecastMode === 'bad' ? '⚠ Ongewenst effect' : (hasCompare ? `Vergeleken: W${state.compareA + 1} ↔ W${state.compareB + 1}` : 'Bekeken: ' + Object.keys(state.inspectedSet).length + '/6 weken')))}
                 </span>
               </div>
+              <span class="sr-only">Tijdlijn week 1 tot en met 6: ${v.weeks.map((w, i) => `Week ${i + 1}: ${w} bezoekers, ervaring ${v.scores[i].toFixed(1)}`).join('; ')}. Gebruik de knop Tekstalternatief tijdlijn voor de volledige tabel.</span>
               <div class="svg-box">${renderMonitorSVG(v, state)}</div>
-              <div class="tool-tray" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-                <span style="font-size:13.5px;">Geselecteerde staaf: <strong>Week ${state.inspectedWeek + 1}</strong> (${v.weeks[state.inspectedWeek]} pers., sfeer ${v.scores[state.inspectedWeek].toFixed(1)})</span>
-                <button type="button" class="btn btn-sm btn-secondary" id="g4-mark-week">
-                  ${state.markedWeek === state.inspectedWeek ? '★ Gemarkeerd als omslagweek' : `Markeer W${state.inspectedWeek + 1} als omslagweek`}
-                </button>
+
+              <div class="tool-tray" style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:13px;">Geselecteerd: <strong>Week ${state.inspectedWeek + 1}</strong> (${v.weeks[state.inspectedWeek]} pers. · ervaring ${v.scores[state.inspectedWeek].toFixed(1).replace('.', ',')} · ${SW.esc(v.expTags[state.inspectedWeek])})</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" id="g4-set-wa" data-fk="g4-set-wa" aria-pressed="${state.compareA === state.inspectedWeek}">Zet W${state.inspectedWeek + 1} als A</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="g4-set-wb" data-fk="g4-set-wb" aria-pressed="${state.compareB === state.inspectedWeek}">Vergelijk W${state.inspectedWeek + 1} als B</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="g4-mark-week" data-fk="g4-mark-week">
+                      ${state.markedWeek === state.inspectedWeek ? '★ Gemarkeerd als signaal' : `★ Onderzoek W${state.inspectedWeek + 1} als signaal`}
+                    </button>
+                    <button type="button" class="btn btn-sm" id="g4-toggle-table" data-fk="g4-toggle-table" aria-expanded="${state.showTextTable}" aria-controls="g4-text-table">
+                      ${state.showTextTable ? '✕ Verberg teksttabel' : '☰ Tekstalternatief tijdlijn'}
+                    </button>
+                  </div>
+                </div>
+
+                ${hasCompare ? `
+                  <div id="g4-compare-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:8px 10px;border-radius:8px;background:#FFFFFF;border:1px solid var(--info-border);font-size:12.5px;">
+                    <div><strong>Week A (W${state.compareA + 1}):</strong> ${v.weeks[state.compareA]} pers. · ervaring ${v.scores[state.compareA].toFixed(1).replace('.', ',')}<br><span style="color:var(--text-muted);">${SW.esc(v.weekNotes[state.compareA])}</span></div>
+                    <div><strong>Week B (W${state.compareB + 1}):</strong> ${v.weeks[state.compareB]} pers. · ervaring ${v.scores[state.compareB].toFixed(1).replace('.', ',')}<br><span style="color:var(--text-muted);">${SW.esc(v.weekNotes[state.compareB])}</span></div>
+                    <div style="background:#EFF6FF;border-radius:6px;padding:6px 8px;">
+                      <strong>Verschil (W${state.compareA + 1} → W${state.compareB + 1}):</strong><br>
+                      Bezoekers: <strong>${fmtDelta(v.weeks[state.compareB] - v.weeks[state.compareA], 0)} pers.</strong> · Ervaring: <strong>${fmtDelta(v.scores[state.compareB] - v.scores[state.compareA], 1)}</strong><br>
+                      <span>${SW.esc(compareSummaryText(v, state.compareA, state.compareB))}</span>
+                    </div>
+                  </div>` : ''}
+
+                ${state.forecastMode ? `
+                  <div id="g4-eval-impact" style="padding:9px 11px;border-radius:8px;background:${state.forecastMode === 'good' ? 'var(--ok-bg)' : (state.forecastMode === 'mid' ? 'var(--warn-bg)' : 'var(--danger-bg)')};border:1.5px solid ${state.forecastMode === 'good' ? 'var(--ok-border)' : (state.forecastMode === 'mid' ? 'var(--warn-border)' : 'var(--danger-border)')};font-size:13px;">
+                    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                      <strong>Consequentie voor de evaluatie (prognose W10)</strong>
+                      <span class="badge-tag">W10: ${fLastW} pers. · ervaring ${fLastS.toFixed(1).replace('.', ',')}</span>
+                    </div>
+                    <div>${SW.esc(v.evalConsequence[state.forecastMode])}</div>
+                  </div>` : ''}
+
+                ${renderTextTable(v, state)}
               </div>
             </section>
 
-            <section class="card" aria-label="Bronnen wegen en bijstelpaneel">
-              <h3 style="margin:0 0 4px;font-size:15px;">1. Sorteer de bronkaartjes: klik aan wat je meeneemt in je hoofdanalyse (min. 2)</h3>
+            <section class="card" aria-label="Signaal onderzoeken, bronnen wegen en actie bijstellen">
+              <h3 style="margin:0 0 4px;font-size:15px;">1. Onderzoek het signaal: kies betrouwbare evaluatiebronnen (min. 2)</h3>
               <p style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">Weeg betrouwbaarheid, representativiteit en actualiteit van elke bron.</p>
               <div class="sort-grid">
                 ${state.sources.map(s => {
                   const sel = state.selectedSources.includes(s.id);
-                  return `<button type="button" class="choice-btn" data-esrc="${s.id}" aria-pressed="${sel}">
+                  return `<button type="button" class="choice-btn" data-esrc="${s.id}" data-fk="g4-src-${s.id}" aria-pressed="${sel}">
                     <span class="choice-marker">${sel ? '✓' : '+'}</span>
                     <span><strong>${SW.esc(s.title)}</strong> <span class="badge-tag">${SW.esc(s.tag)}</span><br><span style="font-size:12.5px;color:var(--text-muted);">${SW.esc(s.text)}</span></span>
                   </button>`;
                 }).join('')}
               </div>
 
-              <h3 style="margin:14px 0 5px;font-size:15px;">2. Oorzaak van het uiteenlopen van opkomst en reacties:</h3>
+              <h3 style="margin:13px 0 5px;font-size:15px;">2. Oorzaak van het afwijkende signaal op de tijdlijn:</h3>
               <div class="option-list">
                 ${state.causes.map((c, i) => `
-                  <button type="button" class="choice-btn" data-ecause="${c.id}" aria-pressed="${state.selectedCause === c.id}">
+                  <button type="button" class="choice-btn" data-ecause="${c.id}" data-fk="g4-cause-${c.id}" aria-pressed="${state.selectedCause === c.id}">
                     <span class="choice-marker">${state.selectedCause === c.id ? '✓' : i + 1}</span>
                     <span>${SW.esc(c.text)}</span>
                   </button>`).join('')}
               </div>
 
-              <h3 style="margin:14px 0 5px;font-size:15px;">3. Interactief Bijstelpaneel — stel zelf de 3 planregelaars in:</h3>
+              <h3 style="margin:13px 0 5px;font-size:15px;">3. Stel de actie bij — 3 planregelaars (zichtbaar effect in W7–W10):</h3>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
                 ${state.levers.map(lv => `
-                  <div style="padding:9px 11px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);">
-                    <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">${SW.esc(lv.label)}</div>
+                  <div style="padding:8px 10px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:13.5px;margin-bottom:5px;">${SW.esc(lv.label)}</div>
                     <div class="seg-group" role="group" aria-label="${SW.esc(lv.label)}">
-                      ${lv.options.map(o => `<button type="button" class="seg-btn" data-lever="${lv.id}" data-lopt="${o.id}" aria-pressed="${state.leverChoices[lv.id] === o.id}">${SW.esc(o.label)}</button>`).join('')}
+                      ${lv.options.map(o => `<button type="button" class="seg-btn" data-lever="${lv.id}" data-lopt="${o.id}" data-fk="g4-lv-${lv.id}-${o.id}" aria-pressed="${state.leverChoices[lv.id] === o.id}">${SW.esc(o.label)}</button>`).join('')}
                     </div>
                   </div>`).join('')}
               </div>
 
-              <h3 style="margin:14px 0 5px;font-size:15px;">4. Reflectie op eigen handelen &amp; teamterugkoppeling:</h3>
+              <h3 style="margin:13px 0 5px;font-size:15px;">4. Reflectie op eigen handelen &amp; teamterugkoppeling:</h3>
               <div class="option-list">
                 ${state.reflections.map((r, i) => `
-                  <button type="button" class="choice-btn" data-eref="${r.id}" aria-pressed="${state.selectedReflection === r.id}">
+                  <button type="button" class="choice-btn" data-eref="${r.id}" data-fk="g4-ref-${r.id}" aria-pressed="${state.selectedReflection === r.id}">
                     <span class="choice-marker">${state.selectedReflection === r.id ? '✓' : i + 1}</span>
                     <span>${SW.esc(r.text)}</span>
                   </button>`).join('')}
               </div>
 
               <div style="margin-top:14px;">
-                <button type="button" class="btn btn-primary" id="g4-check">Evaluatie &amp; bijstelpaneel doorvoeren</button>
+                <button type="button" class="btn btn-primary" id="g4-check" data-fk="g4-check">Evaluatie &amp; bijstelpaneel doorvoeren</button>
               </div>
 
-              ${state.completed ? SW.feedbackHTML('ok', 'Oefening 4 afgerond!', 'Je hebt de omslagweek gevonden, betrouwbare bronnen gewogen, alle 3 de bijstelregelaars gericht ingesteld en kritisch gereflecteerd op je eigen rol.') : ''}
+              ${state.completed ? SW.feedbackHTML('ok', 'Oefening 4 afgerond!', 'Je hebt twee weken vergeleken, het afwijkende signaal onderzocht, betrouwbare bronnen gewogen en de actie gericht bijgesteld met aantoonbaar herstel in de vervolgevaluatie.') : ''}
             </section>
           </div>
 
@@ -3716,29 +4235,87 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         </div>
       `;
 
+      // Week bars: click + Enter/Space + ArrowLeft/ArrowRight with focus retention!
       root.querySelectorAll('[data-week-col]').forEach(el => {
-        const act = () => {
-          const idx = Number(el.getAttribute('data-week-col'));
+        const selectWeek = (idx, moveFocusToWeek) => {
           state.inspectedWeek = idx;
           state.inspectedSet[idx] = true;
           SW.beep('info');
-          rerender();
+          if (moveFocusToWeek) {
+            render();
+            const target = root.querySelector(`[data-fk="g4-week-${idx}"]`);
+            if (target) target.focus({ preventScroll: true });
+          } else {
+            rerender();
+          }
         };
-        el.addEventListener('click', act);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+        el.addEventListener('click', () => selectWeek(Number(el.getAttribute('data-week-col')), false));
+        el.addEventListener('keydown', e => {
+          const cur = Number(el.getAttribute('data-week-col'));
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectWeek(cur, false);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectWeek(Math.min(v.weeks.length - 1, cur + 1), true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectWeek(Math.max(0, cur - 1), true);
+          }
+        });
+      });
+
+      root.querySelector('#g4-set-wa').addEventListener('click', () => {
+        state.compareA = state.inspectedWeek;
+        if (state.compareB === state.compareA) state.compareB = null;
+        state.banner = {
+          type: 'info',
+          title: `Week A ingesteld op W${state.compareA + 1}`,
+          text: state.compareB !== null
+            ? `Je vergelijkt nu W${state.compareA + 1} met W${state.compareB + 1}. Bekijk het verschil in bezoekers én ervaringen.`
+            : 'Selecteer een tweede week op de tijdlijn en klik op ‘Vergelijk als B’.'
+        };
+        SW.beep('info');
+        rerender();
+      });
+
+      root.querySelector('#g4-set-wb').addEventListener('click', () => {
+        if (state.inspectedWeek === state.compareA) {
+          state.banner = {
+            type: 'warn',
+            title: 'Kies twee verschillende weken',
+            text: `W${state.inspectedWeek + 1} staat al als Week A. Kies een andere weekstaaf (bijv. W3 of W6) om te vergelijken.`
+          };
+          SW.beep('warn');
+        } else {
+          state.compareB = state.inspectedWeek;
+          state.banner = {
+            type: 'ok',
+            title: `Twee weken vergeleken: W${state.compareA + 1} ↔ W${state.compareB + 1}`,
+            text: `${compareSummaryText(v, state.compareA, state.compareB)} Markeer nu het afwijkende signaal op de tijdlijn.`
+          };
+          SW.beep('ok');
+        }
+        rerender();
+      });
+
+      root.querySelector('#g4-toggle-table').addEventListener('click', () => {
+        state.showTextTable = !state.showTextTable;
+        SW.beep('info');
+        rerender();
       });
 
       root.querySelector('#g4-mark-week').addEventListener('click', () => {
         state.markedWeek = state.inspectedWeek;
         if (state.markedWeek === v.turningWeek) {
           state.turningOk = true;
-          state.banner = { type: 'ok', title: `Omslagweek W${state.markedWeek + 1} gevonden!`, text: 'Sterk geobserveerd in het logboek. Weeg nu de bronnen en stel het bijstelpaneel in.' };
+          state.banner = { type: 'ok', title: `Afwijkend signaal W${state.markedWeek + 1} gevonden!`, text: 'Sterk geobserveerd op de tijdlijn. Weeg nu de evaluatiebronnen en stel het bijstelpaneel in.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('ok');
         } else {
           state.turningOk = false;
           state.mistakes++; state.stepErrors.week++;
-          state.banner = { type: 'warn', title: `W${state.markedWeek + 1} is nog niet het omslagpunt`, text: 'Kijk nog eens naar de logboeknotities: in welke week ontstaat het knelpunt voor het eerst duidelijk?' };
+          state.banner = { type: 'warn', title: `W${state.markedWeek + 1} is nog niet het omslagpunt`, text: 'Vergelijk bezoekers en ervaringen in het logboek: in welke week ontstaat het afwijkende signaal voor het eerst duidelijk?' };
           state.hintText = v.turningHint; state.showHint = false;
           SW.beep('warn');
         }
@@ -3769,10 +4346,16 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         const issues = [];
         let srcErr = false;
         let planErr = false;
+        const comparedOk = state.compareA !== null && state.compareB !== null && state.compareA !== state.compareB;
+
+        if (!comparedOk) {
+          state.stepErrors.compare++;
+          issues.push('Vergelijk eerst twee verschillende weken op de tijdlijn (Week A ↔ Week B).');
+        }
 
         if (!state.turningOk) {
           state.stepErrors.week++;
-          issues.push('Markeer eerst de juiste omslagweek op de buurtmonitor.');
+          issues.push('Markeer eerst het juiste afwijkende signaal (omslagweek) op de buurtmonitor.');
         }
 
         const pickedObjs = state.selectedSources.map(id => v.sources.find(s => s.id === id)).filter(Boolean);
@@ -3783,7 +4366,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         if (unreliablePicked.length > 0) { srcErr = true; issues.push(`Bron ‘${unreliablePicked[0].title}’ is eenzijdig of verouderd als hoofdbasis.`); }
 
         const causeObj = v.causes.find(c => c.id === state.selectedCause);
-        if (!causeObj || !causeObj.correct) { planErr = true; issues.push('De gekozen oorzaak verklaart het verschil tussen opkomst en reacties niet.'); }
+        if (!causeObj || !causeObj.correct) { planErr = true; issues.push('De gekozen oorzaak verklaart het verschil tussen bezoekers en ervaringen niet.'); }
 
         const goodLevers = state.levers.filter(lv => {
           const picked = lv.options.find(o => o.id === state.leverChoices[lv.id]);
@@ -3803,7 +4386,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         if (issues.length === 0) {
           state.forecastMode = 'good';
           state.completed = true;
-          state.banner = { type: 'ok', title: 'Plan effectief bijgesteld — herstel zichtbaar!', text: 'Alle 3 de bijstelregelaars sluiten aan op de bronnen; in W7–W10 zie je direct het herstel.' };
+          state.banner = { type: 'ok', title: 'Plan effectief bijgesteld — herstel zichtbaar in evaluatie!', text: 'Bezoekers én ervaringen herstellen in W7–W10; bekijk de consequentie voor de vervolgevaluatie onder de monitor.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('ok');
           SW.saveProgress('game4', { done: true, mistakes: state.mistakes, variant: v.id });
@@ -3813,7 +4396,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           state.forecastMode = goodLevers === 2 ? 'mid' : 'bad';
           state.banner = {
             type: 'warn',
-            title: goodLevers === 2 ? 'Gedeeltelijk effect in prognose (W7–W10)' : 'Ongewenst effect in prognose (W7–W10)',
+            title: goodLevers === 2 ? 'Gedeeltelijk effect in evaluatie (W7–W10)' : 'Ongewenst effect in evaluatie (W7–W10)',
             text: issues.join(' ')
           };
           state.hintText = v.hint; state.showHint = false;
@@ -3835,18 +4418,18 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     return {
       help: {
         steps: [
-          'Klik op de weekstaven (W1–W6) om het logboek te lezen en markeer de omslagweek.',
-          'Kies minstens 2 actuele, betrouwbare bronnen en laat eenzijdige of verouderde bronnen weg.',
-          'Kies de oorzaak, stel alle 3 de bijstelregelaars gericht in en kies een kritische reflectie.',
-          'Bekijk direct het effect in de prognose (W7–W10) en stuur bij waar nodig.'
+          'Bekijk bezoekers én ervaringen op de tijdlijn (of klik op ‘Tekstalternatief tijdlijn’ voor de tabel). Gebruik muis of ←/→ + Enter.',
+          'Vergelijk twee verschillende weken (Week A ↔ Week B) om het uiteenlopen van cijfers en ervaringen te zien.',
+          'Markeer de omslagweek als afwijkend signaal en weeg minstens 2 betrouwbare bronnen.',
+          'Kies oorzaak, stel alle 3 de bijstelregelaars in en bekijk de consequentie voor de evaluatie in W7–W10.'
         ],
         terms: [
-          ['Bronnentriangulatie', 'Verschillende soorten gegevens (cijfers, gesprekken, observaties) combineren (KD p. 12).'],
-          ['Tussentijds evalueren', 'Tijdens het proces meten of de aanpak nog aansluit en tijdig bijstellen.'],
-          ['Objectief rapporteren', 'Feitelijk, volledig en nauwkeurig delen met collega’s en team.']
+          ['Bronnentriangulatie', 'Bezoekerscijfers, ervaringen en observaties uit meerdere bronnen combineren (KD p. 12).'],
+          ['Afwijkend signaal', 'Het omslagpunt waarop opkomst en ervaringen zichtbaar uit elkaar gaan lopen.'],
+          ['Tussentijds bijstellen', 'Gerichte aanpassingen doorvoeren en direct het effect voor de vervolgevaluatie toetsen.']
         ],
         agreements: [
-          'Fictieve teamafspraak Noorderkade: deel tussentijdse evaluatiecijfers en verbeterpunten binnen 1 week in het wijkoverleg.'
+          'Fictieve teamafspraak Noorderkade: deel tussentijdse evaluatiecijfers, ervaringen en verbeterpunten binnen 1 week in het wijkoverleg.'
         ]
       }
     };
@@ -4846,7 +5429,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     (function () {
       SW.initEmbed();
       SW.initSoundToggle(document.getElementById('btn-sound'));
-      const GAMES = [{"id": "game1", "mount": "mountGame1", "title": "Oefening 1: Wijkscan Noorderkade", "short": "01 · Wijkscan", "kd": "B1-K1-W1 (KD p. 8)", "time": "Richttijd: 5–10 min", "summary": "Verken de geïllustreerde wijkkaart met loep en veldnotitieboek, handel de Meldcode veilig af en speld twee onafhankelijke bronnen op je dossier.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#E8F1F8'/><rect x='4' y='5' width='18' height='14' rx='2' fill='#CBD5E1'/><rect x='26' y='5' width='16' height='14' rx='2' fill='#EBD7C0'/><circle cx='13' cy='12' r='4' fill='#166534'/><circle cx='34' cy='12' r='4' fill='#0E6BA8'/><rect x='46' y='4' width='16' height='30' rx='2' fill='#FCFBF8' stroke='#8C6B4A'/></svg>"}, {"id": "game2", "mount": "mountGame2", "title": "Oefening 2: Sociale Kaart & Netwerkkoppeling", "short": "02 · Sociale Kaart", "kd": "B1-K1-W3 (KD p. 9–10)", "time": "Richttijd: 5–10 min", "summary": "Werk op het prikbord Sociale Kaart: ga eerst in gesprek, weeg draagkracht/draaglast af en koppel (of weiger gemotiveerd) via klikken of slepen.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#E7D8C3'/><rect x='4' y='5' width='18' height='8' rx='2' fill='#FFF'/><rect x='4' y='16' width='18' height='8' rx='2' fill='#FFF'/><rect x='4' y='27' width='18' height='7' rx='2' fill='#FFF'/><rect x='42' y='6' width='20' height='7' rx='2' fill='#FFF'/><rect x='42' y='16' width='20' height='7' rx='2' fill='#FFF'/><rect x='42' y='26' width='20' height='7' rx='2' fill='#FFF'/><path d='M22 9 C32 9 32 19 42 19' stroke='#0E6BA8' stroke-width='2' fill='none'/><path d='M22 20 C32 20 32 9 42 9' stroke='#3730A3' stroke-width='2' fill='none'/></svg>"}, {"id": "game3", "mount": "mountGame3", "title": "Oefening 3: Buurtplan-tafel Noorderkade", "short": "03 · Buurtplan", "kd": "B1-K1-W2 (p. 8–9) & W5 (p. 11)", "time": "Richttijd: 5–10 min", "summary": "Richt zaal De Kade in: leg taakfiches op tafel voor sterke eigen regie, klik de afsprakenstempel, reken het budget door en borg veiligheid aan de wand.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#F2E7D8'/><rect x='8' y='13' width='32' height='14' rx='3' fill='#C69C6D'/><circle cx='16' cy='9' r='3' fill='#0E6BA8'/><circle cx='28' cy='9' r='3' fill='#166534'/><rect x='44' y='5' width='18' height='28' rx='2' fill='#FFF' stroke='#475569'/><rect x='47' y='11' width='12' height='4' rx='1' fill='#166534'/></svg>"}, {"id": "game4", "mount": "mountGame4", "title": "Oefening 4: Effect-evaluatie Noorderkade", "short": "04 · Evaluatie", "kd": "B1-K1-W7 (KD p. 12)", "time": "Richttijd: 5–10 min", "summary": "Inspecteer weekstaven op de buurtmonitor en lees het weeklogboek, sorteer betrouwbare bronnen en zie het effect van je bijstelling in week 7–10.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#1E2F42'/><rect x='7' y='12' width='7' height='20' rx='1' fill='#0EA5E9'/><rect x='17' y='17' width='7' height='15' rx='1' fill='#0EA5E9'/><rect x='27' y='23' width='7' height='9' rx='1' fill='#0EA5E9'/><rect x='40' y='15' width='7' height='17' rx='1' fill='#4ADE80' fill-opacity='0.6'/><rect x='50' y='10' width='7' height='22' rx='1' fill='#4ADE80' fill-opacity='0.6'/></svg>"}, {"id": "game5", "mount": "mountGame5", "title": "Praktijkproef: Wijk Kroonpark", "short": "Proef · Kroonpark", "kd": "B1-K1-W1/W2/W3/W5/W7 (p. 8–12) & B1-K2-W2 (p. 14)", "time": "Richttijd: 15–20 min", "summary": "Zelfstandige eindopdracht met vier geïllustreerde Kroonpark-werkbladen, optionele niet-meetellende proefcheck, AVG-rapportblad en certificaat vanaf 80%.", "isExam": true, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#EBF3EE'/><rect x='4' y='5' width='26' height='28' rx='3' fill='#FFF' stroke='#166534'/><rect x='34' y='5' width='28' height='28' rx='3' fill='#FFF' stroke='#E4002B'/><rect x='38' y='10' width='20' height='4' rx='1' fill='#E4002B'/><rect x='38' y='18' width='16' height='3' rx='1' fill='#36404D'/><rect x='38' y='24' width='12' height='3' rx='1' fill='#166534'/></svg>"}];
+      const GAMES = [{"id": "game1", "mount": "mountGame1", "title": "Oefening 1: Wijkscan Noorderkade", "short": "01 · Wijkscan", "kd": "B1-K1-W1 (KD p. 8)", "time": "Richttijd: 5–10 min", "summary": "Verken de geïllustreerde wijkkaart met loep en veldnotitieboek, handel de Meldcode veilig af en speld twee onafhankelijke bronnen op je dossier.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#E8F1F8'/><rect x='4' y='5' width='18' height='14' rx='2' fill='#CBD5E1'/><rect x='26' y='5' width='16' height='14' rx='2' fill='#EBD7C0'/><circle cx='13' cy='12' r='4' fill='#166534'/><circle cx='34' cy='12' r='4' fill='#0E6BA8'/><rect x='46' y='4' width='16' height='30' rx='2' fill='#FCFBF8' stroke='#8C6B4A'/></svg>"}, {"id": "game2", "mount": "mountGame2", "title": "Oefening 2: Sociale Kaart & Netwerkkoppeling", "short": "02 · Sociale Kaart", "kd": "B1-K1-W3 (KD p. 9–10)", "time": "Richttijd: 5–10 min", "summary": "Werk op de bedienbare wijkkaart Sociale Kaart: ga in gesprek, check bereikbaarheid, beschikbaarheid en AVG, verbind hulpvragen met passende terugkoppeling en herstel verkeerde routes.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#E8F1E8'/><path d='M22 0 L22 38 M22 19 L66 19' stroke='#FFF' stroke-width='3'/><rect x='4' y='5' width='15' height='8' rx='2' fill='#FFF' stroke='#0E6BA8'/><rect x='4' y='25' width='15' height='8' rx='2' fill='#FFF' stroke='#166534'/><rect x='30' y='5' width='14' height='10' rx='2' fill='#FFF' stroke='#3730A3'/><rect x='49' y='22' width='14' height='10' rx='2' fill='#FFF' stroke='#0F766E'/><path d='M19 9 C24 9 25 10 30 10' stroke='#3730A3' stroke-width='2' fill='none'/><path d='M19 29 C32 29 38 27 49 27' stroke='#0F766E' stroke-width='2' fill='none'/></svg>"}, {"id": "game3", "mount": "mountGame3", "title": "Oefening 3: Buurtplan-tafel Noorderkade", "short": "03 · Buurtplan", "kd": "B1-K1-W2 (p. 8–9) & W5 (p. 11)", "time": "Richttijd: 5–10 min", "summary": "Richt zaal De Kade in: leg taakfiches op tafel voor sterke eigen regie, klik de afsprakenstempel, reken het budget door en borg veiligheid aan de wand.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#F2E7D8'/><rect x='8' y='13' width='32' height='14' rx='3' fill='#C69C6D'/><circle cx='16' cy='9' r='3' fill='#0E6BA8'/><circle cx='28' cy='9' r='3' fill='#166534'/><rect x='44' y='5' width='18' height='28' rx='2' fill='#FFF' stroke='#475569'/><rect x='47' y='11' width='12' height='4' rx='1' fill='#166534'/></svg>"}, {"id": "game4", "mount": "mountGame4", "title": "Oefening 4: Effect-evaluatie Noorderkade", "short": "04 · Evaluatie", "kd": "B1-K1-W7 (KD p. 12)", "time": "Richttijd: 5–10 min", "summary": "Lees bezoekersaantallen én ervaringen op één tijdlijn (ook in teksttabel), vergelijk twee weken, onderzoek het afwijkende signaal en zie het evaluatie-effect in week 7–10.", "isExam": false, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#1E2F42'/><polyline points='10,12 20,10 30,8 44,9 54,6' fill='none' stroke='#4ADE80' stroke-width='1.8'/><rect x='7' y='18' width='7' height='15' rx='1' fill='#0EA5E9'/><rect x='17' y='21' width='7' height='12' rx='1' fill='#0EA5E9'/><rect x='27' y='25' width='7' height='8' rx='1' fill='#F59E0B'/><rect x='40' y='20' width='7' height='13' rx='1' fill='#4ADE80' fill-opacity='0.6'/><rect x='50' y='16' width='7' height='17' rx='1' fill='#4ADE80' fill-opacity='0.6'/></svg>"}, {"id": "game5", "mount": "mountGame5", "title": "Praktijkproef: Wijk Kroonpark", "short": "Proef · Kroonpark", "kd": "B1-K1-W1/W2/W3/W5/W7 (p. 8–12) & B1-K2-W2 (p. 14)", "time": "Richttijd: 15–20 min", "summary": "Zelfstandige eindopdracht met vier geïllustreerde Kroonpark-werkbladen, optionele niet-meetellende proefcheck, AVG-rapportblad en certificaat vanaf 80%.", "isExam": true, "miniSvg": "<svg viewBox='0 0 66 38'><rect width='66' height='38' rx='4' fill='#EBF3EE'/><rect x='4' y='5' width='26' height='28' rx='3' fill='#FFF' stroke='#166534'/><rect x='34' y='5' width='28' height='28' rx='3' fill='#FFF' stroke='#E4002B'/><rect x='38' y='10' width='20' height='4' rx='1' fill='#E4002B'/><rect x='38' y='18' width='16' height='3' rx='1' fill='#36404D'/><rect x='38' y='24' width='12' height='3' rx='1' fill='#166534'/></svg>"}];
       const HERO_SVG = "<svg viewBox=\"0 0 460 220\" role=\"img\" aria-label=\"Ge\u00efllustreerd buurtcentrum waar sociaal werker en bewoners rond de wijkkaart overleggen\">\n  <defs>\n    <linearGradient id=\"hBg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#DCEBF5\"/><stop offset=\"100%\" stop-color=\"#F6EDE2\"/></linearGradient>\n    <linearGradient id=\"hDesk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#C89B6E\"/><stop offset=\"100%\" stop-color=\"#A6784C\"/></linearGradient>\n  </defs>\n  <rect width=\"460\" height=\"220\" rx=\"10\" fill=\"url(#hBg)\"/>\n  <!-- Raam met Amsterdamse/wijkgevels op achtergrond -->\n  <rect x=\"20\" y=\"14\" width=\"248\" height=\"102\" rx=\"6\" fill=\"#BFE0F5\" stroke=\"#64748B\" stroke-width=\"2\"/>\n  <rect x=\"34\" y=\"48\" width=\"46\" height=\"66\" fill=\"#C97A57\"/><rect x=\"84\" y=\"34\" width=\"52\" height=\"80\" fill=\"#B5654D\"/>\n  <rect x=\"142\" y=\"52\" width=\"48\" height=\"62\" fill=\"#8EA2B5\"/><rect x=\"196\" y=\"42\" width=\"58\" height=\"72\" fill=\"#C9A27A\"/>\n  <g fill=\"#F8FAFC\" opacity=\"0.85\">\n    <rect x=\"42\" y=\"60\" width=\"10\" height=\"12\"/><rect x=\"60\" y=\"60\" width=\"10\" height=\"12\"/>\n    <rect x=\"94\" y=\"48\" width=\"11\" height=\"14\"/><rect x=\"114\" y=\"48\" width=\"11\" height=\"14\"/>\n    <rect x=\"152\" y=\"64\" width=\"10\" height=\"12\"/><rect x=\"170\" y=\"64\" width=\"10\" height=\"12\"/>\n    <rect x=\"208\" y=\"56\" width=\"12\" height=\"14\"/><rect x=\"230\" y=\"56\" width=\"12\" height=\"14\"/>\n  </g>\n  <line x1=\"144\" y1=\"14\" x2=\"144\" y2=\"116\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>\n  <!-- Prikbord Sociale Kaart aan de wand rechts -->\n  <rect x=\"284\" y=\"16\" width=\"156\" height=\"96\" rx=\"7\" fill=\"#E3D2BC\" stroke=\"#8C6239\" stroke-width=\"2.5\"/>\n  <rect x=\"294\" y=\"28\" width=\"42\" height=\"22\" rx=\"3\" fill=\"#FFF\"/><rect x=\"294\" y=\"58\" width=\"42\" height=\"22\" rx=\"3\" fill=\"#FFF\"/>\n  <rect x=\"382\" y=\"28\" width=\"46\" height=\"22\" rx=\"3\" fill=\"#EBF5FB\"/><rect x=\"382\" y=\"58\" width=\"46\" height=\"22\" rx=\"3\" fill=\"#ECFDF3\"/>\n  <path d=\"M336 39 C356 39 362 69 382 69\" stroke=\"#0E6BA8\" stroke-width=\"2\" fill=\"none\"/>\n  <path d=\"M336 69 C356 69 362 39 382 39\" stroke=\"#E4002B\" stroke-width=\"2\" fill=\"none\"/>\n  <text x=\"362\" y=\"102\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#36404D\">SOCIALE KAART &amp; PLAN</text>\n  <!-- Drie personages aan overlegtafel -->\n  <g transform=\"translate(106, 134)\">\n    <path d=\"M-26 42 Q-26 10 0 10 Q26 10 26 42 Z\" fill=\"#0F766E\"/>\n    <circle cx=\"0\" cy=\"-8\" r=\"17\" fill=\"#E9BE94\"/>\n    <path d=\"M-16 -12 Q0 -30 16 -12\" fill=\"#36404D\"/>\n    <circle cx=\"-5\" cy=\"-9\" r=\"1.8\" fill=\"#36404D\"/><circle cx=\"5\" cy=\"-9\" r=\"1.8\" fill=\"#36404D\"/>\n    <path d=\"M-6 -2 Q0 3 6 -2\" fill=\"none\" stroke=\"#36404D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  </g>\n  <g transform=\"translate(228, 126)\">\n    <path d=\"M-30 48 Q-30 12 0 12 Q30 12 30 48 Z\" fill=\"#2A4A63\"/>\n    <circle cx=\"0\" cy=\"-9\" r=\"18\" fill=\"#F2C89E\"/>\n    <path d=\"M-18 -12 Q-2 -34 18 -10 Q14 -20 -18 -12 Z\" fill=\"#4A2E1B\"/>\n    <circle cx=\"-6\" cy=\"-10\" r=\"1.8\" fill=\"#36404D\"/><circle cx=\"6\" cy=\"-10\" r=\"1.8\" fill=\"#36404D\"/>\n    <path d=\"M-6 -2 Q0 4 6 -2\" fill=\"none\" stroke=\"#36404D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  </g>\n  <g transform=\"translate(348, 134)\">\n    <path d=\"M-26 42 Q-26 10 0 10 Q26 10 26 42 Z\" fill=\"#B45309\"/>\n    <circle cx=\"0\" cy=\"-8\" r=\"17\" fill=\"#D9A87E\"/>\n    <path d=\"M-17 -6 Q-17 -26 0 -26 Q17 -26 17 -6 L14 8 L-14 8 Z\" fill=\"#7C3AED\" opacity=\"0.88\"/>\n    <circle cx=\"0\" cy=\"-7\" r=\"12\" fill=\"#D9A87E\"/>\n    <circle cx=\"-4\" cy=\"-8\" r=\"1.6\" fill=\"#36404D\"/><circle cx=\"4\" cy=\"-8\" r=\"1.6\" fill=\"#36404D\"/>\n    <path d=\"M-5 -2 Q0 2 5 -2\" fill=\"none\" stroke=\"#36404D\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  </g>\n  <!-- Houten overlegtafel met wijkkaart & notitieboek -->\n  <path d=\"M18 172 L442 172 L460 220 L0 220 Z\" fill=\"url(#hDesk)\"/>\n  <polygon points=\"140,178 318,178 336,210 122,210\" fill=\"#FFFFFF\" stroke=\"#94A3B8\" stroke-width=\"1.4\"/>\n  <path d=\"M148 194 L318 194 M228 180 L228 208\" stroke=\"#CBD5E1\" stroke-width=\"4\"/>\n  <circle cx=\"186\" cy=\"189\" r=\"5\" fill=\"#166534\"/><circle cx=\"268\" cy=\"198\" r=\"5\" fill=\"#E4002B\"/>\n  <rect x=\"352\" y=\"182\" width=\"52\" height=\"28\" rx=\"4\" fill=\"#FCFBF8\" stroke=\"#64748B\"/>\n  <circle cx=\"88\" cy=\"195\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.4\"/>\n</svg>";
       const hubRoot = document.getElementById('hub-root');
       const hubTitle = document.getElementById('hub-title');
@@ -4875,7 +5458,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
                 <div class="menu-hero-kicker">Oefenwerkplaats · 25958 Sociaal werker (mbo-4)</div>
                 <h2 style="margin-top:6px;">In de wijk aan de slag</h2>
                 <p style="margin-top:6px;">
-                  Werk direct met wijkkaart, veldnotitieboek, prikbord Sociale Kaart, buurtplan-tafel en buurtmonitor. Bouw op van <strong>Noorderkade (1–4)</strong> naar de zelfstandige <strong>Praktijkproef Kroonpark</strong>.
+                  Werk direct met wijkkaart, veldnotitieboek, bedienbare Sociale Kaart, buurtplan-tafel en buurtmonitor. Bouw op van <strong>Noorderkade (1–4)</strong> naar de zelfstandige <strong>Praktijkproef Kroonpark</strong>.
                 </p>
               </div>
               <div>

@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
   <title>Oefening 4: Effect-evaluatie Noorderkade | MBO College West – KD 23384 Sociaal werk</title>
-  
-  
-  
   <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
 :root {
   --text: #36404D;
@@ -1293,7 +1290,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
   global.SW = SW;
 })(window);
 </script>
-  <script>/* Oefening 4: Effect-evaluatie Noorderkade (B1-K1-W7, KD p. 12) – Oefenwerkplaats v3 */
+  <script>/* Oefening 4: Effect-evaluatie Noorderkade (B1-K1-W7, KD p. 12) – Ronde 3 Tijdlijn, Weekvergelijker & Focusbehoud */
 (function (global) {
   'use strict';
 
@@ -1301,22 +1298,31 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     {
       id: 'A',
       short: 'Variant A · Gezinnen haken af',
-      briefHTML: 'Het buurtplan draait 6 weken in Noorderkade. Inspecteer de weekstaven, <strong>markeer de omslagweek</strong> op de monitor, sorteer betrouwbare <span class="term-dotted" title="Gegevens uit meerdere bronnen wegen op betrouwbaarheid">evaluatiebronnen</span> en stel het plan zelf bij via de 3 bijstelregelaars.',
+      briefHTML: 'Het buurtplan draait 6 weken in Noorderkade. Lees <strong>bezoekers én ervaringen</strong> op één tijdlijn (of in teksttabel), <strong>vergelijk twee weken</strong>, onderzoek het <strong>afwijkende signaal</strong> en stel de actie bij via de 3 regelaars.',
       weeks: [18, 16, 13, 9, 7, 5],
       scores: [7.8, 8.0, 8.2, 8.4, 8.5, 8.6],
+      expTags: ['Open', 'Fijn', 'Drempel', 'Smalle kern', 'Rustig', 'Vaste 5'],
       turningWeek: 2, // W3 (0-indexed)
-      turningHint: 'Bekijk W2, W3 en W4 in het logboek: in welke week ontstond de eerste duidelijke drempel waardoor ouders wegliepen?',
+      turningHint: 'Vergelijk W1/W2 met W3/W4: in welke week ontstond voor het eerst een concrete drempel waardoor ouders wegliepen terwijl het cijfer doorsteeg?',
       weekNotes: [
-        'Startavond: 18 bezoekers, veel jonge gezinnen nieuwsgierig.',
-        'Kinderhoek was open; sfeer goed (8,0), 16 aanwezigen.',
-        'Omslag: kinderhoek ging 20 min te laat open; 2 ouders liepen weg en opkomst daalde naar 13.',
-        'Ouders noemen 17.00 uur lastig i.v.m. etenstijd; opkomst zakt verder naar 9.',
-        'Vooral vaste bezoekers zonder jonge kinderen blijven komen (8,5).',
-        'Slechts 5 vaste bezoekers (8,6); nieuwe gezinnen blijven weg.'
+        'Startavond: 18 bezoekers, veel jonge gezinnen nieuwsgierig; open sfeer (7,8).',
+        'Kinderhoek was op tijd open; 16 aanwezigen, prettige ervaring (8,0).',
+        'Afwijkend signaal: kinderhoek ging 20 min te laat open; 2 ouders liepen weg (13 pers.), blijvers geven 8,2.',
+        'Ouders noemen 17.00 uur lastig rond etenstijd; opkomst zakt naar 9, vaste groep geeft 8,4.',
+        'Vooral vaste bezoekers zonder jonge kinderen blijven komen (7 pers., ervaring 8,5).',
+        'Nog 5 vaste bezoekers (8,6); nieuwe gezinnen blijven volledig weg.'
       ],
       forecastGood: [11, 14, 16, 18],
       forecastMid: [7, 9, 10, 10],
       forecastBad: [4, 3, 2, 1],
+      forecastScoresGood: [8.3, 8.5, 8.6, 8.7],
+      forecastScoresMid: [8.1, 7.9, 7.8, 7.7],
+      forecastScoresBad: [7.6, 7.0, 6.4, 5.8],
+      evalConsequence: {
+        good: 'Herijkt buurtplan geborgd: gezinnen keren terug naar 18 pers. én waardering blijft hoog (8,7). Na 3 weken volgt een korte tussenevaluatie met zowel vaste als nieuwe ouders.',
+        mid: 'Gedeeltelijk herstel: één drempel blijft bestaan. Opkomst stokt rond 10 pers. en de vervolgevaluatie toont nog steeds ondervertegenwoordiging van jonge gezinnen.',
+        bad: 'Ongewenst evaluatie-effect: de oorzaak wordt niet aangepakt. De groep krimpt verder richting 1 bezoeker en het buurtplan dreigt voortijdig te stoppen.'
+      },
       sources: [
         { id: 'e_log', reliable: true, title: 'Opkomstregistratie De Kade (6 weken)', tag: 'Kwantitatief', text: 'Totaal daalde van 18 naar 5 bezoekers; ouders met jonge kinderen haakten na week 2 af. Vaste groep (5 pers.) scoort 8,6/10.' },
         { id: 'e_ouders', reliable: true, title: '3 korte nagesprekken met afgehaakte ouders', tag: 'Kwalitatief', text: 'Alle drie noemen het aanvangstijdstip (17.00 uur etenstijd) en dat de Nederlandstalige flyer niet duidelijk was over de kinderhoek.' },
@@ -1358,27 +1364,36 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         { id: 'eigen_rol', correct: true, text: 'Ik heb te laat getoetst bij afgehaakte deelnemers; voortaan plan ik na week 2 een korte check en deel dit objectief met het team.' },
         { id: 'schuld_bewoner', correct: false, text: 'De voorbereiding was op tijd klaar, maar ouders bleken zelf te druk rond etenstijd; ik richt mij eerst op het behouden van de vaste groep.' }
       ],
-      hint: 'Combineer de dalende opkomst met de 3 oudergesprekken en de beheernotitie (niet de mail van 1 vaste bezoeker). Stel alle 3 de bijstelregelaars af op tijdstip, kinderhoek en meertalige uitnodiging.'
+      hint: 'Vergelijk eerst twee weken (bijv. W1 en W3/W6), markeer W3 als afwijkend signaal, kies minstens 2 betrouwbare bronnen (niet de mail van 1 bezoeker) en stel alle 3 de bijstelregelaars gericht af.'
     },
     {
       id: 'B',
       short: 'Variant B · Spanning & drukte',
-      briefHTML: 'Nieuwe evaluatie in Noorderkade: bezoekersaantallen stijgen, maar de sfeerscore zakt sterk weg. <strong>Markeer de omslagweek</strong>, sorteer betrouwbare bronnen en gebruik de 3 bijstelregelaars.',
+      briefHTML: 'Nieuwe evaluatie in Noorderkade: bezoekersaantallen stijgen, maar de ervaring zakt weg. <strong>Vergelijk twee weken</strong>, onderzoek het <strong>afwijkende signaal</strong> en stel de actie bij via de 3 regelaars.',
       weeks: [12, 16, 22, 26, 28, 30],
       scores: [8.4, 8.1, 7.5, 6.4, 5.6, 5.1],
+      expTags: ['Rustig', 'Prettig', 'Drukker', 'Spanning', 'Uitval', 'Onveilig'],
       turningWeek: 3, // W4
-      turningHint: 'Inspecteer W3, W4 en W5 in het weeklogboek: in welke week zakte de sfeer scherp door oplopende discussies zonder huisregels?',
+      turningHint: 'Vergelijk W1/W2 met W4/W6: in welke week zakte de sfeerscore scherp door oplopende discussies zonder zichtbare huisregels?',
       weekNotes: [
-        'Rustige start met 12 bezoekers en duidelijke kennismaking (8,4).',
-        'Groep groeit naar 16; sfeer blijft prettig (8,1).',
+        'Rustige start met 12 bezoekers en duidelijke kennismaking (ervaring 8,4).',
+        'Groep groeit naar 16; sfeer blijft prettig en veilig (8,1).',
         '22 deelnemers; het wordt drukker, eerste opmerkingen over geluid (7,5).',
-        'Omslag: 26 bezoekers; discussies lopen hoog op zonder zichtbare huisregels (6,4).',
-        '28 bezoekers; twee bewoners vertrekken voortijdig door spanning (5,6).',
+        'Afwijkend signaal: 26 bezoekers; discussies lopen hoog op zonder zichtbare huisregels (6,4).',
+        '28 bezoekers; twee bewoners vertrekken voortijdig door verbale spanning (5,6).',
         '30 bezoekers (bijna zaallimiet); veiligheidservaring zakt naar 5,1.'
       ],
-      forecastGood: [26, 25, 26, 27],
+      forecastGood: [24, 24, 25, 26],
       forecastMid: [22, 20, 19, 18],
       forecastBad: [18, 12, 8, 5],
+      forecastScoresGood: [7.2, 7.8, 8.2, 8.4],
+      forecastScoresMid: [6.2, 6.5, 6.7, 6.8],
+      forecastScoresBad: [4.9, 4.7, 4.5, 4.4],
+      evalConsequence: {
+        good: 'Sociale veiligheid herstelt naar 8,4 bij een gezonde groepsgrootte (26 pers. verdeeld over 2 dagdelen). Huisregels en begeleiding zijn vastgelegd in de teamevaluatie.',
+        mid: 'Gedeeltelijk effect: de druk neemt iets af, maar zonder alle 3 maatregelen blijft de sfeerscore steken onder de 7,0.',
+        bad: 'Ongewenst evaluatie-effect: onrust blijft bestaan, deelnemers haken alsnog af (5 pers.) en de sfeer zakt naar 4,4.'
+      },
       sources: [
         { id: 'e_log', reliable: true, title: 'Bezoekers- & sfeerkaartjes (week 1–6)', tag: 'Kwantitatief', text: 'Opkomst steeg naar 30 (zaallimiet bijna bereikt), maar de gemiddelde sfeerbeoordeling zakte van 8,4 naar 5,1.' },
         { id: 'e_deeln', reliable: true, title: '4 bewonersreacties na afloop', tag: 'Kwalitatief', text: 'Meerdere bezoekers vinden het te druk en ervaren verbale spanning omdat niet duidelijk is wie gesprekken begeleidt en welke huisregels gelden.' },
@@ -1420,27 +1435,36 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         { id: 'eigen_rol', correct: true, text: 'Ik stuurde te veel op bezoekersaantallen en te weinig op groepsdynamica en veiligheid; ik bespreek dit met het team en stel bij.' },
         { id: 'schuld_bewoner', correct: false, text: 'De hoge opkomst toont aan dat de opzet sterk is; ik laat de groep eerst zelf ervaren hoe ze de sfeer rustig kunnen houden.' }
       ],
-      hint: 'Gebruik actuele bronnen (niet het oude archief van vorig jaar). Begrens de groep, herbevestig samen huisregels en zet extra gespreksbegeleiding in.'
+      hint: 'Vergelijk twee weken, markeer W4 als afwijkend signaal, kies actuele bronnen (niet het oude archief) en stel alle 3 de bijstelregelaars af op groepsgrootte, huisregels en begeleiding.'
     },
     {
       id: 'C',
       short: 'Variant C · Overbelasting trekkers',
-      briefHTML: 'Nieuwe evaluatie in Noorderkade: cijfers blijven stabiel, maar onder de oppervlakte dreigt uitval van de twee kartrekkers. <strong>Markeer de omslagweek</strong>, sorteer bronnen en stel bij met de 3 regelaars.',
+      briefHTML: 'Nieuwe evaluatie in Noorderkade: cijfers ogen stabiel, maar onder de oppervlakte dreigt uitval van de kartrekkers. <strong>Vergelijk twee weken</strong>, onderzoek het <strong>afwijkende signaal</strong> en stel bij.',
       weeks: [15, 16, 15, 17, 16, 15],
-      scores: [8.0, 8.1, 8.2, 8.0, 8.1, 8.1],
+      scores: [8.0, 8.1, 8.2, 8.0, 7.2, 6.7],
+      expTags: ['Enthousiast', 'Zwaar', 'Koffietip', 'Overuren', 'Overbelast', 'Stopdreiging'],
       turningWeek: 4, // W5
-      turningHint: 'Inspecteer W4, W5 en W6 in het logboek: in welke week gaf een kartrekker voor het eerst oververmoeidheid aan?',
+      turningHint: 'Vergelijk W1/W2 met W5/W6: in welke week gaven de kartrekkers voor het eerst oververmoeidheid aan en daalde de ervaring merkbaar?',
       weekNotes: [
-        '15 bezoekers; twee enthousiaste bewoners regelen koffie en inkoop.',
-        '16 bezoekers; dezelfde twee doen opnieuw alle opbouw en afwas.',
-        '15 bezoekers; één bezoeker merkt op dat de filterkoffie iets sterk is.',
-        '17 bezoekers; kartrekkers blijven een uur langer om alleen op te ruimen.',
-        'Omslag: 16 bezoekers; een kartrekker geeft aan oververmoeid te raken van alle uren.',
-        '15 bezoekers (8,1); beide trekkers overwegen te stoppen zonder hulp.'
+        '15 bezoekers; twee enthousiaste bewoners regelen koffie en inkoop (8,0).',
+        '16 bezoekers; dezelfde twee doen opnieuw alle opbouw en afwas (8,1).',
+        '15 bezoekers; één bezoeker vindt de filterkoffie iets sterk (8,2).',
+        '17 bezoekers; kartrekkers blijven een uur langer om alleen op te ruimen (8,0).',
+        'Afwijkend signaal: 16 bezoekers; kartrekker meldt oververmoeidheid en druk (ervaring zakt naar 7,2).',
+        '15 bezoekers; beide trekkers overwegen te stoppen zonder verdeling (ervaring 6,7).'
       ],
       forecastGood: [16, 17, 16, 18],
       forecastMid: [13, 12, 11, 10],
       forecastBad: [10, 6, 3, 0],
+      forecastScoresGood: [7.9, 8.2, 8.4, 8.5],
+      forecastScoresMid: [7.1, 6.9, 6.7, 6.6],
+      forecastScoresBad: [6.0, 5.4, 4.8, 4.2],
+      evalConsequence: {
+        good: 'Duurzaamheid geborgd: met roulatieschema, beheerhulp en maandelijkse draaglastcheck groeit de opkomst naar 18 pers. en herstelt de ervaring naar 8,5.',
+        mid: 'Gedeeltelijk herstel: de druk zakt iets, maar zonder volledige borging blijft de continuïteit kwetsbaar (10 pers., 6,6).',
+        bad: 'Ongewenst evaluatie-effect: beide kartrekkers vallen uit, waardoor de bijeenkomst in week 10 stilvalt (0 pers.).'
+      },
       sources: [
         { id: 'e_trekkers', reliable: true, title: 'Gesprek met 2 trekkende bewoners', tag: 'Kwalitatief', text: 'Beiden geven aan elke week 8 uur kwijt te zijn aan boodschappen en opruimen en overwegen te stoppen door overbelasting.' },
         { id: 'e_rooster', reliable: true, title: 'Takenrooster week 1–6', tag: 'Registratie', text: 'Van de 24 uitvoeringstaken stonden er 20 op naam van dezelfde twee bewoners; andere bezoekers zijn nooit gevraagd.' },
@@ -1450,7 +1474,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
       causes: [
         { id: 'overbelasting', correct: true, text: 'De duurzaamheid staat onder druk doordat vrijwel alle uitvoering bij twee bewoners ligt, terwijl andere bezoekers willen meehelpen.' },
         { id: 'koffie', correct: false, text: 'Door kleine kwaliteitsklachten zoals de koffie neemt de motivatie van de kartrekkers af om extra tijd te investeren.' },
-        { id: 'geen_probleem', correct: false, text: 'De stabiele opkomst en waardering van 8,1 laten zien dat de bijeenkomst goed draait en slechts een klein bedankje vraagt.' }
+        { id: 'geen_probleem', correct: false, text: 'De stabiele opkomst rond 15 bezoekers laat zien dat de bijeenkomst goed draait en slechts een klein bedankje vraagt.' }
       ],
       levers: [
         {
@@ -1482,93 +1506,222 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         { id: 'eigen_rol', correct: true, text: 'Ik heb de draaglast van de kartrekkers te laat gemonitord; voortaan plan ik vaste evaluatiemomenten en deel leerpunten met collega’s.' },
         { id: 'schuld_bewoner', correct: false, text: 'Vrijwilligers pakten het enthousiast op en hadden eerder kunnen aangeven dat het veel werd; mijn eigen ondersteuning was op orde.' }
       ],
-      hint: 'Combineer het takenrooster met de gesprekken met kartrekkers en de bezoekerspeiling. Stel alle 3 de bijstelregelaars af op roulatie, beheerhulp en draaglast-check.'
+      hint: 'Vergelijk twee weken, markeer W5 als afwijkend signaal, combineer takenrooster + gesprekken + peiling en stel alle 3 de bijstelregelaars af.'
     }
   ];
+
+  function preserveFocusExact(root, renderFn) {
+    const active = document.activeElement;
+    let sel = null;
+    if (active && root.contains(active)) {
+      const fk = active.getAttribute('data-fk');
+      if (fk) sel = `[data-fk="${CSS.escape(fk)}"]`;
+      else if (active.id) sel = '#' + CSS.escape(active.id);
+    }
+    renderFn();
+    if (sel) {
+      const next = root.querySelector(sel);
+      if (next && !next.disabled) next.focus({ preventScroll: true });
+    }
+  }
+
+  function wrapLines(text, maxChars) {
+    const lines = [];
+    let cur = '';
+    text.split(' ').forEach(w => {
+      if ((cur + ' ' + w).trim().length > maxChars) {
+        if (cur) lines.push(cur.trim());
+        cur = w;
+      } else {
+        cur = (cur + ' ' + w).trim();
+      }
+    });
+    if (cur) lines.push(cur.trim());
+    return lines;
+  }
+
+  function fmtDelta(num, decimals) {
+    const sign = num > 0 ? '+' : '';
+    return decimals ? (sign + num.toFixed(decimals).replace('.', ',')) : (sign + String(num));
+  }
+
+  function compareSummaryText(v, a, b) {
+    const dw = v.weeks[b] - v.weeks[a];
+    const ds = Number((v.scores[b] - v.scores[a]).toFixed(1));
+    if (dw < -3 && ds > 0.2) return 'Uiteenlopend: bezoekers dalen, terwijl ervaring van blijvers stijgt!';
+    if (dw > 3 && ds < -0.5) return 'Uiteenlopend: bezoekers stijgen, maar ervaring/veiligheid zakt scherp!';
+    if (Math.abs(dw) <= 2 && ds < -0.5) return 'Verborgen signaal: opkomst stabiel, maar ervaring daalt merkbaar!';
+    return 'Klein verschil tussen deze weken — vergelijk ook met een eerdere of latere week.';
+  }
+
+  function compareShortText(v, a, b) {
+    const dw = v.weeks[b] - v.weeks[a];
+    const ds = Number((v.scores[b] - v.scores[a]).toFixed(1));
+    if (dw < -3 && ds > 0.2) return 'Opkomst daalt, ervaring stijgt!';
+    if (dw > 3 && ds < -0.5) return 'Opkomst stijgt, ervaring zakt!';
+    if (Math.abs(dw) <= 2 && ds < -0.5) return 'Opkomst gelijk, ervaring zakt!';
+    return 'Klein verschil — kies andere week';
+  }
 
   function renderMonitorSVG(v, state) {
     const maxW = 32;
     const barW = 28;
     const gap = 14;
     const startX = 36;
-    const baseY = 232;
-    const chartH = 142;
+    // Shared timeline geometry: Top band = Ervaringen (4..10), Bottom band = Bezoekers (0..32)
+    const expTop = 62;
+    const expBot = 118;
+    const barTop = 152;
+    const barBot = 250;
+    const barHMax = barBot - barTop;
 
-    const bars = v.weeks.map((val, i) => {
+    const scoreY = sc => {
+      const clamped = Math.max(4, Math.min(10, sc));
+      return Math.round(expBot - ((clamped - 4) / 6) * (expBot - expTop));
+    };
+
+    const weekCols = v.weeks.map((val, i) => {
       const x = startX + i * (barW + gap);
-      const h = Math.round((val / maxW) * chartH);
-      const y = baseY - h;
+      const cx = x + barW / 2;
+      const h = Math.max(6, Math.round((val / maxW) * barHMax));
+      const y = barBot - h;
       const sel = state.inspectedWeek === i;
       const isMarked = state.markedWeek === i;
+      const isA = state.compareA === i;
+      const isB = state.compareB === i;
+      const strokeCol = isMarked ? '#FCD34D' : (isA ? '#38BDF8' : (isB ? '#A78BFA' : (sel ? '#93C5FD' : 'none')));
+      const barFill = isMarked ? '#F59E0B' : (sel ? '#38BDF8' : '#0EA5E9');
+      const badges = [];
+      if (isA) badges.push('A');
+      if (isB) badges.push('B');
+      if (isMarked) badges.push('★');
+      const badgeStr = badges.join('');
+
       return `
-        <g class="svg-hit" data-week-col="${i}" tabindex="0" role="button" aria-label="Week ${i + 1}: ${val} bezoekers, sfeer ${v.scores[i].toFixed(1)}" aria-pressed="${sel}">
-          <rect x="${x - 3}" y="80" width="${barW + 6}" height="${chartH + 28}" rx="5" fill="${sel ? 'rgba(137,194,230,0.2)' : 'transparent'}" stroke="${isMarked ? '#FCD34D' : (sel ? '#89C2E6' : 'none')}" stroke-width="${isMarked ? 2.2 : 1.5}"/>
-          <rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${isMarked ? '#F59E0B' : (sel ? '#38BDF8' : '#0EA5E9')}"/>
-          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F8FAFC">${val}</text>
-          <text x="${x + barW / 2}" y="${baseY + 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isMarked ? '#FDE68A' : (sel ? '#7DD3FC' : '#CBD5E1')}">W${i + 1}${isMarked ? '★' : ''}</text>
+        <g class="svg-hit" data-week-col="${i}" data-fk="g4-week-${i}" tabindex="0" role="button"
+           aria-label="Week ${i + 1}: ${val} bezoekers, ervaring ${v.scores[i].toFixed(1).replace('.', ',')} (${SW.esc(v.expTags[i])})${isA ? ', Week A' : ''}${isB ? ', Week B' : ''}${isMarked ? ', afwijkend signaal' : ''}"
+           aria-pressed="${sel}">
+          <rect x="${x - 4}" y="52" width="${barW + 8}" height="222" rx="6"
+                fill="${sel ? 'rgba(137,194,230,0.16)' : (isA || isB ? 'rgba(167,139,250,0.10)' : 'transparent')}"
+                stroke="${strokeCol}" stroke-width="${isMarked || isA || isB ? 2 : 1.3}"/>
+          <rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${barFill}"/>
+          <text x="${cx}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#F8FAFC">${val}</text>
+          <text x="${cx}" y="${barBot + 15}" text-anchor="middle" font-size="10.2" font-weight="700" fill="${isMarked ? '#FDE68A' : (sel ? '#7DD3FC' : '#CBD5E1')}">W${i + 1}</text>
+          ${badgeStr ? `<rect x="${cx - 12}" y="${barBot + 20}" width="24" height="13" rx="6" fill="${isMarked ? '#F59E0B' : (isA ? '#0284C7' : '#7C3AED')}"/><text x="${cx}" y="${barBot + 29.5}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">${badgeStr}</text>` : ''}
         </g>`;
     }).join('');
 
-    const pts = v.scores.map((sc, i) => [startX + i * (barW + gap) + barW / 2, baseY - Math.round((sc / 10) * chartH), sc]);
+    const expPts = v.scores.map((sc, i) => [startX + i * (barW + gap) + barW / 2, scoreY(sc), sc, v.expTags[i]]);
 
     let forecastSVG = '';
     if (state.forecastMode) {
-      const arr = state.forecastMode === 'good' ? v.forecastGood : (state.forecastMode === 'mid' ? v.forecastMid : v.forecastBad);
+      const arrW = state.forecastMode === 'good' ? v.forecastGood : (state.forecastMode === 'mid' ? v.forecastMid : v.forecastBad);
+      const arrS = state.forecastMode === 'good' ? v.forecastScoresGood : (state.forecastMode === 'mid' ? v.forecastScoresMid : v.forecastScoresBad);
       const col = state.forecastMode === 'good' ? '#4ADE80' : (state.forecastMode === 'mid' ? '#FBBF24' : '#F87171');
-      forecastSVG = arr.map((val, i) => {
-        const x = startX + (6 + i) * (barW + gap) + 8;
-        const h = Math.max(5, Math.round((val / maxW) * chartH));
-        const y = baseY - h;
-        return `<rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW - 2}" height="${h}" rx="4" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <text x="${x + (barW - 2) / 2}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col}">${val}</text>
-          <text x="${x + (barW - 2) / 2}" y="${baseY + 17}" text-anchor="middle" font-size="10" fill="${col}">W${7 + i}</text>`;
-      }).join('');
+      const fPts = arrS.map((sc, i) => [startX + (6 + i) * (barW + gap) + 10 + (barW - 2) / 2, scoreY(sc), sc]);
+      const bridge = `${expPts[5][0]},${expPts[5][1]} ` + fPts.map(p => `${p[0]},${p[1]}`).join(' ');
+      forecastSVG = `
+        <polyline points="${bridge}" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="5 3"/>
+        ${fPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col}" stroke="#1E2F42" stroke-width="1.3"/><text x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${p[2].toFixed(1).replace('.', ',')}</text>`).join('')}
+        ${arrW.map((val, i) => {
+          const x = startX + (6 + i) * (barW + gap) + 10;
+          const h = Math.max(5, Math.round((val / maxW) * barHMax));
+          const y = barBot - h;
+          return `<rect class="svg-bar-anim" x="${x}" y="${y}" width="${barW - 2}" height="${h}" rx="4" fill="${col}" fill-opacity="0.30" stroke="${col}" stroke-width="1.7" stroke-dasharray="4 3"/>
+            <text x="${x + (barW - 2) / 2}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${val}</text>
+            <text x="${x + (barW - 2) / 2}" y="${barBot + 15}" text-anchor="middle" font-size="9.8" font-weight="700" fill="${col}">W${7 + i}</text>`;
+        }).join('')}`;
     } else {
-      forecastSVG = `<rect x="296" y="96" width="170" height="128" rx="8" fill="rgba(255,255,255,0.05)" stroke="#64748B" stroke-dasharray="5 4"/>
-        <text x="381" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Prognose W7–W10</text>
-        <text x="381" y="170" text-anchor="middle" font-size="10" fill="#94A3B8">Reageert op je 3 regelaars</text>`;
+      forecastSVG = `
+        <rect x="298" y="64" width="170" height="184" rx="8" fill="rgba(255,255,255,0.04)" stroke="#64748B" stroke-dasharray="5 4"/>
+        <text x="383" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Evaluatieprognose</text>
+        <text x="383" y="164" text-anchor="middle" font-size="10" fill="#94A3B8">Bezoekers + ervaring (W7–W10)</text>
+        <text x="383" y="182" text-anchor="middle" font-size="9.5" fill="#7DD3FC">Stel de 3 regelaars in</text>`;
     }
 
     const wi = state.inspectedWeek;
-    const noteLines = [];
-    let curLine = '';
-    v.weekNotes[wi].split(' ').forEach(w => {
-      if ((curLine + ' ' + w).trim().length > 27) { noteLines.push(curLine.trim()); curLine = w; }
-      else curLine = (curLine + ' ' + w).trim();
-    });
-    if (curLine) noteLines.push(curLine);
+    const noteLines = wrapLines(v.weekNotes[wi], 34).slice(0, 5);
+    const hasCompare = state.compareA !== null && state.compareB !== null && state.compareA !== state.compareB;
 
-    return `<svg viewBox="0 0 740 310" role="img" aria-label="Interactieve buurtmonitor week 1 tot en met 6 met klikbaar weeklogboek">
-      <rect x="0" y="0" width="484" height="310" rx="10" fill="#1E2F42"/>
-      <text x="20" y="28" font-size="12" font-weight="700" fill="#E2E8F0">BUURTMONITOR NOORDERKADE — INSPECTEER &amp; MARKEER OMSLAGWEEK</text>
-      <line x1="28" y1="90" x2="468" y2="90" stroke="#334E68" stroke-width="1"/>
-      <line x1="28" y1="160" x2="468" y2="160" stroke="#334E68" stroke-width="1"/>
-      <line x1="28" y1="${baseY}" x2="468" y2="${baseY}" stroke="#64748B" stroke-width="1.5"/>
-      <line x1="288" y1="54" x2="288" y2="244" stroke="#64748B" stroke-dasharray="4 4"/>
-      <text x="155" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#93C5FD">Gemeten (W1–W6)</text>
-      <text x="380" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#CBD5E1">Effect bijstelpaneel</text>
-      ${bars}
-      <polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#4ADE80" stroke-width="2.5"/>
-      ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#4ADE80" stroke="#1E2F42" stroke-width="1.5"/><text x="${p[0]}" y="${p[1] - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#86EFAC">${p[2].toFixed(1)}</text>`).join('')}
+    return `<svg viewBox="0 0 740 326" role="img" aria-label="Tijdlijn met bezoekersaantallen en ervaringen van week 1 tot en met 6 en prognose week 7 tot en met 10">
+      <!-- Linker monitorpaneel -->
+      <rect x="0" y="0" width="484" height="326" rx="10" fill="#1E2F42"/>
+      <text x="18" y="24" font-size="11.5" font-weight="700" fill="#E2E8F0">TIJDLIJN: BEZOEKERS &amp; ERVARINGEN (W1–W6 · PROGNOSE W7–W10)</text>
+
+      <!-- Bandlabels op dezelfde tijdlijn -->
+      <text x="18" y="45" font-size="9.5" font-weight="700" fill="#86EFAC">ERVARING (1–10)</text>
+      <text x="298" y="45" font-size="9.5" font-weight="700" fill="#CBD5E1">CONSEQUENTIE BIJSTELLING</text>
+
+      <!-- Hulplijnen ervaring & bezoekers -->
+      <line x1="28" y1="${expTop}" x2="470" y2="${expTop}" stroke="#2D4A63" stroke-width="1"/>
+      <line x1="28" y1="${expBot}" x2="470" y2="${expBot}" stroke="#334E68" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="28" y1="${barTop + 34}" x2="470" y2="${barTop + 34}" stroke="#2D4A63" stroke-width="1"/>
+      <line x1="28" y1="${barBot}" x2="470" y2="${barBot}" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="290" y1="36" x2="290" y2="274" stroke="#64748B" stroke-dasharray="4 4"/>
+
+      <!-- Klikbare weekkolommen -->
+      ${weekCols}
+
+      <!-- Bandlabel bezoekers boven op kolommen met donkere pil zodat niets overlapt -->
+      <rect x="14" y="126" width="114" height="16" rx="4" fill="#1E2F42" fill-opacity="0.92"/>
+      <text x="20" y="137.5" font-size="9.5" font-weight="700" fill="#7DD3FC">BEZOEKERS (aantal)</text>
+
+      <!-- Ervaringslijn boven op dezelfde weekkolommen -->
+      <polyline points="${expPts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#4ADE80" stroke-width="2.5"/>
+      ${expPts.map(p => `
+        <circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#4ADE80" stroke="#1E2F42" stroke-width="1.5"/>
+        <text x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#86EFAC">${p[2].toFixed(1).replace('.', ',')}</text>`).join('')}
+
       ${forecastSVG}
-      <rect x="28" y="276" width="12" height="10" rx="2" fill="#0EA5E9"/>
-      <text x="46" y="285" font-size="10.5" fill="#CBD5E1">Opkomst (aantal)</text>
-      <circle cx="176" cy="281" r="4.5" fill="#4ADE80"/>
-      <text x="186" y="285" font-size="10.5" fill="#CBD5E1">Sfeer/waardering (1–10)</text>
 
-      <rect x="484" y="0" width="256" height="310" fill="#E8EEF3"/>
-      <rect x="498" y="14" width="228" height="282" rx="10" fill="#FCFBF8" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="514" y="38" font-size="12" font-weight="700" fill="#36404D">WEEKLOGBOEK</text>
-      <rect x="514" y="48" width="196" height="44" rx="7" fill="#162634"/>
-      <rect x="519" y="53" width="186" height="34" rx="4" fill="#CBE0C0"/>
-      <text x="612" y="75" text-anchor="middle" font-size="15" font-weight="700" font-family="Consolas,monospace" fill="#1E3329">W${wi + 1}: ${v.weeks[wi]} pers · ${v.scores[wi].toFixed(1)}</text>
-      <text x="514" y="114" font-size="10.5" font-weight="700" fill="#0E6BA8">Observatie in week ${wi + 1}:</text>
-      ${noteLines.map((ln, idx) => `<text x="514" y="${132 + idx * 17}" font-size="11.5" fill="#36404D">${SW.esc(ln)}</text>`).join('')}
+      <!-- Compacte legenda onderaan -->
+      <rect x="20" y="297" width="11" height="9" rx="2" fill="#0EA5E9"/>
+      <text x="36" y="305" font-size="9.8" fill="#CBD5E1">Bezoekers</text>
+      <circle cx="110" cy="301.5" r="4" fill="#4ADE80"/>
+      <text x="119" y="305" font-size="9.8" fill="#CBD5E1">Ervaring (1–10)</text>
+      <rect x="214" y="295" width="16" height="12" rx="6" fill="#0284C7"/>
+      <text x="222" y="304" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">A/B</text>
+      <text x="235" y="305" font-size="9.8" fill="#CBD5E1">Vergelijk</text>
+      <rect x="304" y="295" width="14" height="12" rx="6" fill="#F59E0B"/>
+      <text x="311" y="304" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">★</text>
+      <text x="323" y="305" font-size="9.8" fill="#CBD5E1">Afwijkend signaal</text>
 
-      <rect x="514" y="220" width="196" height="60" rx="7" fill="#F1F5F9" stroke="#CBD5E1"/>
-      <text x="524" y="240" font-size="10.5" font-weight="700" fill="#36404D">Omslagweek: ${state.markedWeek !== null ? 'W' + (state.markedWeek + 1) : 'Nog markeren'}</text>
-      <text x="524" y="258" font-size="10.5" font-weight="700" fill="${state.forecastMode === 'good' ? '#166534' : (state.forecastMode === 'mid' ? '#92400E' : (state.forecastMode === 'bad' ? '#991B1B' : '#5A6675'))}">
-        ${state.forecastMode === 'good' ? '✓ Herstel zichtbaar (W7–10)' : (state.forecastMode === 'mid' ? '⚠ Gedeeltelijk herstel' : (state.forecastMode === 'bad' ? '⚠ Ongewenst effect' : 'Stel 3 regelaars in'))}
+      <!-- Rechter paneel: Weeklogboek + Live Weekvergelijker -->
+      <rect x="484" y="0" width="256" height="326" fill="#E8EEF3"/>
+      <rect x="496" y="12" width="232" height="302" rx="10" fill="#FCFBF8" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="510" y="33" font-size="11.5" font-weight="700" fill="#36404D">WEEKLOGBOEK &amp; VERGELIJKER</text>
+
+      <rect x="510" y="42" width="204" height="36" rx="6" fill="#162634"/>
+      <rect x="514" y="46" width="196" height="28" rx="4" fill="#CBE0C0"/>
+      <text x="612" y="65" text-anchor="middle" font-size="14" font-weight="700" font-family="Consolas,monospace" fill="#1E3329">W${wi + 1}: ${v.weeks[wi]} pers · ${v.scores[wi].toFixed(1).replace('.', ',')}</text>
+
+      <text x="510" y="95" font-size="10" font-weight="700" fill="#0E6BA8">Ervaring W${wi + 1} (${SW.esc(v.expTags[wi])}):</text>
+      ${noteLines.map((ln, idx) => `<text x="510" y="${110 + idx * 13.5}" font-size="10" fill="#36404D">${SW.esc(ln)}</text>`).join('')}
+
+      <!-- Live Weekvergelijker box -->
+      <rect x="510" y="182" width="204" height="74" rx="7" fill="${hasCompare ? '#EFF6FF' : '#F8FAFC'}" stroke="${hasCompare ? '#60A5FA' : '#CBD5E1'}"/>
+      <text x="520" y="198" font-size="10.2" font-weight="700" fill="#1E3A8A">
+        ${hasCompare ? `Vergelijking: W${state.compareA + 1} ↔ W${state.compareB + 1}` : `Week A: W${state.compareA + 1} · Kies Week B`}
+      </text>
+      ${hasCompare ? `
+        <text x="520" y="215" font-size="10.4" font-weight="700" fill="#36404D">
+          Bezoekers: ${v.weeks[state.compareA]} → ${v.weeks[state.compareB]} (${fmtDelta(v.weeks[state.compareB] - v.weeks[state.compareA], 0)})
+        </text>
+        <text x="520" y="231" font-size="10.4" font-weight="700" fill="#166534">
+          Ervaring: ${v.scores[state.compareA].toFixed(1).replace('.', ',')} → ${v.scores[state.compareB].toFixed(1).replace('.', ',')} (${fmtDelta(v.scores[state.compareB] - v.scores[state.compareA], 1)})
+        </text>
+        <text x="520" y="247" font-size="9.6" font-weight="600" fill="#1E3A8A">${SW.esc(compareShortText(v, state.compareA, state.compareB))}</text>
+      ` : `
+        <text x="520" y="216" font-size="10" fill="#5A6675">Klik een andere weekstaaf en</text>
+        <text x="520" y="232" font-size="10" fill="#5A6675">kies ‘Vergelijk als Week B’ om</text>
+        <text x="520" y="247" font-size="10" fill="#5A6675">het verschil direct te zien.</text>
+      `}
+
+      <!-- Statusbox onderaan -->
+      <rect x="510" y="264" width="204" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <text x="520" y="280" font-size="10" font-weight="700" fill="#36404D">Afwijkend signaal: ${state.markedWeek !== null ? 'W' + (state.markedWeek + 1) + (state.turningOk ? ' ✓' : ' ⚠') : 'Nog kiezen'}</text>
+      <text x="520" y="295" font-size="10" font-weight="700" fill="${state.forecastMode === 'good' ? '#166534' : (state.forecastMode === 'mid' ? '#92400E' : (state.forecastMode === 'bad' ? '#991B1B' : '#5A6675'))}">
+        ${state.forecastMode === 'good' ? '✓ Evaluatie: herstel geborgd' : (state.forecastMode === 'mid' ? '⚠ Evaluatie: half herstel' : (state.forecastMode === 'bad' ? '⛔ Evaluatie: uitval dreigt' : 'Stel 3 bijstelregelaars in'))}
       </text>
     </svg>`;
   }
@@ -1584,8 +1737,11 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         variant: v,
         inspectedWeek: 0,
         inspectedSet: { 0: true },
+        compareA: 0,        // W1 default as reference A
+        compareB: null,     // student actively picks a second week to compare!
         markedWeek: null,
         turningOk: false,
+        showTextTable: false,
         sources: SW.shuffle(v.sources, seed),
         causes: SW.shuffle(v.causes, seed + 11),
         levers: v.levers.map((lv, idx) => ({ id: lv.id, label: lv.label, options: SW.shuffle(lv.options, seed + 23 + idx * 13) })),
@@ -1596,8 +1752,8 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         selectedReflection: '',
         forecastMode: null,
         mistakes: 0,
-        stepErrors: { week: 0, sources: 0, plan: 0 },
-        banner: { type: 'info', title: 'Inspecteer eerst de weekstaven (W1–W6)', text: 'Klik op meerdere weekstaven op de monitor om het logboek te lezen en markeer de omslagweek.' },
+        stepErrors: { compare: 0, week: 0, sources: 0, plan: 0 },
+        banner: { type: 'info', title: 'Vergelijk twee weken & onderzoek het afwijkende signaal', text: 'Selecteer een tweede week op de tijdlijn (muis of ←/→ + Enter), vergelijk bezoekers én ervaringen, en markeer de omslagweek.' },
         hintText: '',
         showHint: false,
         completed: false
@@ -1605,16 +1761,63 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     }
 
     function rerender() {
-      SW.preserveFocus(root, render);
+      preserveFocusExact(root, render);
+    }
+
+    function renderTextTable(v, state) {
+      const fW = state.forecastMode === 'good' ? v.forecastGood : (state.forecastMode === 'mid' ? v.forecastMid : (state.forecastMode === 'bad' ? v.forecastBad : null));
+      const fS = state.forecastMode === 'good' ? v.forecastScoresGood : (state.forecastMode === 'mid' ? v.forecastScoresMid : (state.forecastMode === 'bad' ? v.forecastScoresBad : null));
+      const rows = v.weeks.map((cnt, i) => {
+        const flags = [];
+        if (state.compareA === i) flags.push('Week A');
+        if (state.compareB === i) flags.push('Week B');
+        if (state.markedWeek === i) flags.push('★ Afwijkend signaal');
+        return `<tr style="${state.inspectedWeek === i ? 'background:#EFF6FF;' : ''}">
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-weight:700;">W${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${cnt} pers.</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${v.scores[i].toFixed(1).replace('.', ',')} (${SW.esc(v.expTags[i])})</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12.5px;">${SW.esc(v.weekNotes[i])}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;">${flags.join(' · ') || 'Gemeten'}</td>
+        </tr>`;
+      }).join('');
+
+      const fRows = fW ? fW.map((cnt, i) => `
+        <tr style="background:${state.forecastMode === 'good' ? '#ECFDF3' : (state.forecastMode === 'mid' ? '#FFFBEB' : '#FEF2F2')};">
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-weight:700;">W${7 + i} (prognose)</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${cnt} pers.</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);">${fS[i].toFixed(1).replace('.', ',')}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12.5px;">Verwacht effect van gekozen bijstelregelaars.</td>
+          <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;">${state.forecastMode === 'good' ? 'Herstel' : (state.forecastMode === 'mid' ? 'Half herstel' : 'Risico')}</td>
+        </tr>`).join('') : '';
+
+      return `<div id="g4-text-table" style="margin-top:8px;overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:#FFFFFF;" ${state.showTextTable ? '' : 'hidden'}>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+          <caption style="padding:7px 10px;font-weight:700;text-align:left;background:#F8FAFC;border-bottom:1px solid var(--border);">Tekstalternatief tijdlijn Noorderkade (bezoekersaantallen én ervaringen per week)</caption>
+          <thead>
+            <tr style="background:#F1F5F9;">
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Week</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Bezoekers</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Ervaring</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Observatie</th>
+              <th style="padding:6px 8px;border-bottom:1px solid var(--border);">Markering</th>
+            </tr>
+          </thead>
+          <tbody>${rows}${fRows}</tbody>
+        </table>
+      </div>`;
     }
 
     function render() {
       const v = state.variant;
       const hintBtnHTML = state.hintText && !state.showHint
-        ? `<button type="button" class="btn btn-sm btn-secondary" id="g4-show-hint">Hint bekijken</button>`
+        ? `<button type="button" class="btn btn-sm btn-secondary" id="g4-show-hint" data-fk="g4-show-hint">Hint bekijken</button>`
         : '';
       const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
+      const hasCompare = state.compareA !== null && state.compareB !== null && state.compareA !== state.compareB;
       const allLeversPicked = state.levers.every(lv => !!state.leverChoices[lv.id]);
+
+      const fLastW = state.forecastMode === 'good' ? v.forecastGood[3] : (state.forecastMode === 'mid' ? v.forecastMid[3] : (state.forecastMode === 'bad' ? v.forecastBad[3] : null));
+      const fLastS = state.forecastMode === 'good' ? v.forecastScoresGood[3] : (state.forecastMode === 'mid' ? v.forecastScoresMid[3] : (state.forecastMode === 'bad' ? v.forecastScoresBad[3] : null));
 
       const sidebar = SW.sidebarHTML({
         kd: 'B1-K1-W7 · KD p. 12',
@@ -1624,16 +1827,16 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         mistakesId: 'g4-mistakes',
         retryId: 'g4-retry',
         steps: [
-          { label: `Omslagweek op monitor markeren (${Object.keys(state.inspectedSet).length}/6 bekeken)`, done: state.turningOk, current: !state.turningOk, errors: state.stepErrors.week },
+          { label: hasCompare ? `2 weken vergeleken (W${state.compareA + 1} ↔ W${state.compareB + 1})` : 'Twee weken vergelijken op tijdlijn', done: hasCompare, current: !hasCompare, errors: state.stepErrors.compare },
+          { label: `Afwijkend signaal onderzoeken (${Object.keys(state.inspectedSet).length}/6)`, done: state.turningOk, current: hasCompare && !state.turningOk, errors: state.stepErrors.week },
           { label: `Betrouwbare bronnen wegen (${state.selectedSources.length})`, done: state.selectedSources.length >= 2, current: state.turningOk && state.selectedSources.length < 2, errors: state.stepErrors.sources },
-          { label: 'Oorzaak, 3 bijstelregelaars & reflectie', done: !!state.selectedCause && allLeversPicked && !!state.selectedReflection, current: state.turningOk && state.selectedSources.length >= 2 && !state.completed, errors: state.stepErrors.plan },
-          { label: 'Bijstelling doorvoeren', done: state.completed, current: false, errors: 0 }
+          { label: 'Oorzaak, 3 bijstelregelaars & reflectie', done: state.completed, current: state.turningOk && state.selectedSources.length >= 2 && !state.completed, errors: state.stepErrors.plan }
         ],
-        safetyText: 'Toets bronnen op betrouwbaarheid, actualiteit en volledigheid. Baseer bijstelling niet op één enkele stem of verouderd archief, en deel leerpunten objectief met het team.',
+        safetyText: 'Combineer bezoekersaantallen met ervaringen op betrouwbaarheid, actualiteit en volledigheid. Baseer bijstelling niet op één stem of oud archief en deel leerpunten objectief met het team.',
         terms: [
-          ['Bronnentriangulatie', 'Verschillende soorten gegevens (cijfers, gesprekken, observaties) combineren (KD p. 12).'],
-          ['Omslagpunt', 'Het moment in de monitor waarop opkomst en reacties zichtbaar uit elkaar gaan lopen.'],
-          ['Objectief rapporteren', 'Feitelijk, volledig en nauwkeurig delen met collega’s en team.']
+          ['Bronnentriangulatie', 'Cijfers, ervaringen en observaties uit meerdere bronnen combineren (KD p. 12).'],
+          ['Afwijkend signaal', 'Het omslagpunt waarop bezoekersaantallen en ervaringen uiteen gaan lopen.'],
+          ['Tussentijds bijstellen', 'Gerichte aanpassingen doorvoeren en het verwachte effect toetsen voor de vervolgevaluatie.']
         ]
       });
 
@@ -1642,69 +1845,102 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           <div class="wb-main">
             ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
 
-            <section class="wb-stage" aria-label="Buurtmonitor en weeklogboek">
+            <section class="wb-stage" aria-label="Tijdlijn bezoekersaantallen en ervaringen met weekvergelijker">
               <div class="wb-stage-top">
-                <h2 class="wb-stage-title">Werkplek: Buurtmonitor &amp; Weeklogboek</h2>
+                <h2 class="wb-stage-title">Werkplek: Buurtmonitor Tijdlijn &amp; Weekvergelijker</h2>
                 <span class="pill ${state.forecastMode === 'good' ? 'pill-ok' : (state.forecastMode ? 'pill-warn' : '')}" id="g4-sources-pill">
-                  ${state.forecastMode === 'good' ? '✓ Herstel zichtbaar' : (state.forecastMode === 'mid' ? '⚠ Gedeeltelijk effect' : (state.forecastMode === 'bad' ? '⚠ Ongewenst effect' : 'Bekeken: ' + Object.keys(state.inspectedSet).length + '/6 weken'))}
+                  ${state.forecastMode === 'good' ? '✓ Herstel zichtbaar' : (state.forecastMode === 'mid' ? '⚠ Gedeeltelijk effect' : (state.forecastMode === 'bad' ? '⚠ Ongewenst effect' : (hasCompare ? `Vergeleken: W${state.compareA + 1} ↔ W${state.compareB + 1}` : 'Bekeken: ' + Object.keys(state.inspectedSet).length + '/6 weken')))}
                 </span>
               </div>
+              <span class="sr-only">Tijdlijn week 1 tot en met 6: ${v.weeks.map((w, i) => `Week ${i + 1}: ${w} bezoekers, ervaring ${v.scores[i].toFixed(1)}`).join('; ')}. Gebruik de knop Tekstalternatief tijdlijn voor de volledige tabel.</span>
               <div class="svg-box">${renderMonitorSVG(v, state)}</div>
-              <div class="tool-tray" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-                <span style="font-size:13.5px;">Geselecteerde staaf: <strong>Week ${state.inspectedWeek + 1}</strong> (${v.weeks[state.inspectedWeek]} pers., sfeer ${v.scores[state.inspectedWeek].toFixed(1)})</span>
-                <button type="button" class="btn btn-sm btn-secondary" id="g4-mark-week">
-                  ${state.markedWeek === state.inspectedWeek ? '★ Gemarkeerd als omslagweek' : `Markeer W${state.inspectedWeek + 1} als omslagweek`}
-                </button>
+
+              <div class="tool-tray" style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:13px;">Geselecteerd: <strong>Week ${state.inspectedWeek + 1}</strong> (${v.weeks[state.inspectedWeek]} pers. · ervaring ${v.scores[state.inspectedWeek].toFixed(1).replace('.', ',')} · ${SW.esc(v.expTags[state.inspectedWeek])})</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" id="g4-set-wa" data-fk="g4-set-wa" aria-pressed="${state.compareA === state.inspectedWeek}">Zet W${state.inspectedWeek + 1} als A</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="g4-set-wb" data-fk="g4-set-wb" aria-pressed="${state.compareB === state.inspectedWeek}">Vergelijk W${state.inspectedWeek + 1} als B</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="g4-mark-week" data-fk="g4-mark-week">
+                      ${state.markedWeek === state.inspectedWeek ? '★ Gemarkeerd als signaal' : `★ Onderzoek W${state.inspectedWeek + 1} als signaal`}
+                    </button>
+                    <button type="button" class="btn btn-sm" id="g4-toggle-table" data-fk="g4-toggle-table" aria-expanded="${state.showTextTable}" aria-controls="g4-text-table">
+                      ${state.showTextTable ? '✕ Verberg teksttabel' : '☰ Tekstalternatief tijdlijn'}
+                    </button>
+                  </div>
+                </div>
+
+                ${hasCompare ? `
+                  <div id="g4-compare-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:8px 10px;border-radius:8px;background:#FFFFFF;border:1px solid var(--info-border);font-size:12.5px;">
+                    <div><strong>Week A (W${state.compareA + 1}):</strong> ${v.weeks[state.compareA]} pers. · ervaring ${v.scores[state.compareA].toFixed(1).replace('.', ',')}<br><span style="color:var(--text-muted);">${SW.esc(v.weekNotes[state.compareA])}</span></div>
+                    <div><strong>Week B (W${state.compareB + 1}):</strong> ${v.weeks[state.compareB]} pers. · ervaring ${v.scores[state.compareB].toFixed(1).replace('.', ',')}<br><span style="color:var(--text-muted);">${SW.esc(v.weekNotes[state.compareB])}</span></div>
+                    <div style="background:#EFF6FF;border-radius:6px;padding:6px 8px;">
+                      <strong>Verschil (W${state.compareA + 1} → W${state.compareB + 1}):</strong><br>
+                      Bezoekers: <strong>${fmtDelta(v.weeks[state.compareB] - v.weeks[state.compareA], 0)} pers.</strong> · Ervaring: <strong>${fmtDelta(v.scores[state.compareB] - v.scores[state.compareA], 1)}</strong><br>
+                      <span>${SW.esc(compareSummaryText(v, state.compareA, state.compareB))}</span>
+                    </div>
+                  </div>` : ''}
+
+                ${state.forecastMode ? `
+                  <div id="g4-eval-impact" style="padding:9px 11px;border-radius:8px;background:${state.forecastMode === 'good' ? 'var(--ok-bg)' : (state.forecastMode === 'mid' ? 'var(--warn-bg)' : 'var(--danger-bg)')};border:1.5px solid ${state.forecastMode === 'good' ? 'var(--ok-border)' : (state.forecastMode === 'mid' ? 'var(--warn-border)' : 'var(--danger-border)')};font-size:13px;">
+                    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                      <strong>Consequentie voor de evaluatie (prognose W10)</strong>
+                      <span class="badge-tag">W10: ${fLastW} pers. · ervaring ${fLastS.toFixed(1).replace('.', ',')}</span>
+                    </div>
+                    <div>${SW.esc(v.evalConsequence[state.forecastMode])}</div>
+                  </div>` : ''}
+
+                ${renderTextTable(v, state)}
               </div>
             </section>
 
-            <section class="card" aria-label="Bronnen wegen en bijstelpaneel">
-              <h3 style="margin:0 0 4px;font-size:15px;">1. Sorteer de bronkaartjes: klik aan wat je meeneemt in je hoofdanalyse (min. 2)</h3>
+            <section class="card" aria-label="Signaal onderzoeken, bronnen wegen en actie bijstellen">
+              <h3 style="margin:0 0 4px;font-size:15px;">1. Onderzoek het signaal: kies betrouwbare evaluatiebronnen (min. 2)</h3>
               <p style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">Weeg betrouwbaarheid, representativiteit en actualiteit van elke bron.</p>
               <div class="sort-grid">
                 ${state.sources.map(s => {
                   const sel = state.selectedSources.includes(s.id);
-                  return `<button type="button" class="choice-btn" data-esrc="${s.id}" aria-pressed="${sel}">
+                  return `<button type="button" class="choice-btn" data-esrc="${s.id}" data-fk="g4-src-${s.id}" aria-pressed="${sel}">
                     <span class="choice-marker">${sel ? '✓' : '+'}</span>
                     <span><strong>${SW.esc(s.title)}</strong> <span class="badge-tag">${SW.esc(s.tag)}</span><br><span style="font-size:12.5px;color:var(--text-muted);">${SW.esc(s.text)}</span></span>
                   </button>`;
                 }).join('')}
               </div>
 
-              <h3 style="margin:14px 0 5px;font-size:15px;">2. Oorzaak van het uiteenlopen van opkomst en reacties:</h3>
+              <h3 style="margin:13px 0 5px;font-size:15px;">2. Oorzaak van het afwijkende signaal op de tijdlijn:</h3>
               <div class="option-list">
                 ${state.causes.map((c, i) => `
-                  <button type="button" class="choice-btn" data-ecause="${c.id}" aria-pressed="${state.selectedCause === c.id}">
+                  <button type="button" class="choice-btn" data-ecause="${c.id}" data-fk="g4-cause-${c.id}" aria-pressed="${state.selectedCause === c.id}">
                     <span class="choice-marker">${state.selectedCause === c.id ? '✓' : i + 1}</span>
                     <span>${SW.esc(c.text)}</span>
                   </button>`).join('')}
               </div>
 
-              <h3 style="margin:14px 0 5px;font-size:15px;">3. Interactief Bijstelpaneel — stel zelf de 3 planregelaars in:</h3>
+              <h3 style="margin:13px 0 5px;font-size:15px;">3. Stel de actie bij — 3 planregelaars (zichtbaar effect in W7–W10):</h3>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
                 ${state.levers.map(lv => `
-                  <div style="padding:9px 11px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);">
-                    <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">${SW.esc(lv.label)}</div>
+                  <div style="padding:8px 10px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:13.5px;margin-bottom:5px;">${SW.esc(lv.label)}</div>
                     <div class="seg-group" role="group" aria-label="${SW.esc(lv.label)}">
-                      ${lv.options.map(o => `<button type="button" class="seg-btn" data-lever="${lv.id}" data-lopt="${o.id}" aria-pressed="${state.leverChoices[lv.id] === o.id}">${SW.esc(o.label)}</button>`).join('')}
+                      ${lv.options.map(o => `<button type="button" class="seg-btn" data-lever="${lv.id}" data-lopt="${o.id}" data-fk="g4-lv-${lv.id}-${o.id}" aria-pressed="${state.leverChoices[lv.id] === o.id}">${SW.esc(o.label)}</button>`).join('')}
                     </div>
                   </div>`).join('')}
               </div>
 
-              <h3 style="margin:14px 0 5px;font-size:15px;">4. Reflectie op eigen handelen &amp; teamterugkoppeling:</h3>
+              <h3 style="margin:13px 0 5px;font-size:15px;">4. Reflectie op eigen handelen &amp; teamterugkoppeling:</h3>
               <div class="option-list">
                 ${state.reflections.map((r, i) => `
-                  <button type="button" class="choice-btn" data-eref="${r.id}" aria-pressed="${state.selectedReflection === r.id}">
+                  <button type="button" class="choice-btn" data-eref="${r.id}" data-fk="g4-ref-${r.id}" aria-pressed="${state.selectedReflection === r.id}">
                     <span class="choice-marker">${state.selectedReflection === r.id ? '✓' : i + 1}</span>
                     <span>${SW.esc(r.text)}</span>
                   </button>`).join('')}
               </div>
 
               <div style="margin-top:14px;">
-                <button type="button" class="btn btn-primary" id="g4-check">Evaluatie &amp; bijstelpaneel doorvoeren</button>
+                <button type="button" class="btn btn-primary" id="g4-check" data-fk="g4-check">Evaluatie &amp; bijstelpaneel doorvoeren</button>
               </div>
 
-              ${state.completed ? SW.feedbackHTML('ok', 'Oefening 4 afgerond!', 'Je hebt de omslagweek gevonden, betrouwbare bronnen gewogen, alle 3 de bijstelregelaars gericht ingesteld en kritisch gereflecteerd op je eigen rol.') : ''}
+              ${state.completed ? SW.feedbackHTML('ok', 'Oefening 4 afgerond!', 'Je hebt twee weken vergeleken, het afwijkende signaal onderzocht, betrouwbare bronnen gewogen en de actie gericht bijgesteld met aantoonbaar herstel in de vervolgevaluatie.') : ''}
             </section>
           </div>
 
@@ -1712,29 +1948,87 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         </div>
       `;
 
+      // Week bars: click + Enter/Space + ArrowLeft/ArrowRight with focus retention!
       root.querySelectorAll('[data-week-col]').forEach(el => {
-        const act = () => {
-          const idx = Number(el.getAttribute('data-week-col'));
+        const selectWeek = (idx, moveFocusToWeek) => {
           state.inspectedWeek = idx;
           state.inspectedSet[idx] = true;
           SW.beep('info');
-          rerender();
+          if (moveFocusToWeek) {
+            render();
+            const target = root.querySelector(`[data-fk="g4-week-${idx}"]`);
+            if (target) target.focus({ preventScroll: true });
+          } else {
+            rerender();
+          }
         };
-        el.addEventListener('click', act);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+        el.addEventListener('click', () => selectWeek(Number(el.getAttribute('data-week-col')), false));
+        el.addEventListener('keydown', e => {
+          const cur = Number(el.getAttribute('data-week-col'));
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectWeek(cur, false);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectWeek(Math.min(v.weeks.length - 1, cur + 1), true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectWeek(Math.max(0, cur - 1), true);
+          }
+        });
+      });
+
+      root.querySelector('#g4-set-wa').addEventListener('click', () => {
+        state.compareA = state.inspectedWeek;
+        if (state.compareB === state.compareA) state.compareB = null;
+        state.banner = {
+          type: 'info',
+          title: `Week A ingesteld op W${state.compareA + 1}`,
+          text: state.compareB !== null
+            ? `Je vergelijkt nu W${state.compareA + 1} met W${state.compareB + 1}. Bekijk het verschil in bezoekers én ervaringen.`
+            : 'Selecteer een tweede week op de tijdlijn en klik op ‘Vergelijk als B’.'
+        };
+        SW.beep('info');
+        rerender();
+      });
+
+      root.querySelector('#g4-set-wb').addEventListener('click', () => {
+        if (state.inspectedWeek === state.compareA) {
+          state.banner = {
+            type: 'warn',
+            title: 'Kies twee verschillende weken',
+            text: `W${state.inspectedWeek + 1} staat al als Week A. Kies een andere weekstaaf (bijv. W3 of W6) om te vergelijken.`
+          };
+          SW.beep('warn');
+        } else {
+          state.compareB = state.inspectedWeek;
+          state.banner = {
+            type: 'ok',
+            title: `Twee weken vergeleken: W${state.compareA + 1} ↔ W${state.compareB + 1}`,
+            text: `${compareSummaryText(v, state.compareA, state.compareB)} Markeer nu het afwijkende signaal op de tijdlijn.`
+          };
+          SW.beep('ok');
+        }
+        rerender();
+      });
+
+      root.querySelector('#g4-toggle-table').addEventListener('click', () => {
+        state.showTextTable = !state.showTextTable;
+        SW.beep('info');
+        rerender();
       });
 
       root.querySelector('#g4-mark-week').addEventListener('click', () => {
         state.markedWeek = state.inspectedWeek;
         if (state.markedWeek === v.turningWeek) {
           state.turningOk = true;
-          state.banner = { type: 'ok', title: `Omslagweek W${state.markedWeek + 1} gevonden!`, text: 'Sterk geobserveerd in het logboek. Weeg nu de bronnen en stel het bijstelpaneel in.' };
+          state.banner = { type: 'ok', title: `Afwijkend signaal W${state.markedWeek + 1} gevonden!`, text: 'Sterk geobserveerd op de tijdlijn. Weeg nu de evaluatiebronnen en stel het bijstelpaneel in.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('ok');
         } else {
           state.turningOk = false;
           state.mistakes++; state.stepErrors.week++;
-          state.banner = { type: 'warn', title: `W${state.markedWeek + 1} is nog niet het omslagpunt`, text: 'Kijk nog eens naar de logboeknotities: in welke week ontstaat het knelpunt voor het eerst duidelijk?' };
+          state.banner = { type: 'warn', title: `W${state.markedWeek + 1} is nog niet het omslagpunt`, text: 'Vergelijk bezoekers en ervaringen in het logboek: in welke week ontstaat het afwijkende signaal voor het eerst duidelijk?' };
           state.hintText = v.turningHint; state.showHint = false;
           SW.beep('warn');
         }
@@ -1765,10 +2059,16 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         const issues = [];
         let srcErr = false;
         let planErr = false;
+        const comparedOk = state.compareA !== null && state.compareB !== null && state.compareA !== state.compareB;
+
+        if (!comparedOk) {
+          state.stepErrors.compare++;
+          issues.push('Vergelijk eerst twee verschillende weken op de tijdlijn (Week A ↔ Week B).');
+        }
 
         if (!state.turningOk) {
           state.stepErrors.week++;
-          issues.push('Markeer eerst de juiste omslagweek op de buurtmonitor.');
+          issues.push('Markeer eerst het juiste afwijkende signaal (omslagweek) op de buurtmonitor.');
         }
 
         const pickedObjs = state.selectedSources.map(id => v.sources.find(s => s.id === id)).filter(Boolean);
@@ -1779,7 +2079,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         if (unreliablePicked.length > 0) { srcErr = true; issues.push(`Bron ‘${unreliablePicked[0].title}’ is eenzijdig of verouderd als hoofdbasis.`); }
 
         const causeObj = v.causes.find(c => c.id === state.selectedCause);
-        if (!causeObj || !causeObj.correct) { planErr = true; issues.push('De gekozen oorzaak verklaart het verschil tussen opkomst en reacties niet.'); }
+        if (!causeObj || !causeObj.correct) { planErr = true; issues.push('De gekozen oorzaak verklaart het verschil tussen bezoekers en ervaringen niet.'); }
 
         const goodLevers = state.levers.filter(lv => {
           const picked = lv.options.find(o => o.id === state.leverChoices[lv.id]);
@@ -1799,7 +2099,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
         if (issues.length === 0) {
           state.forecastMode = 'good';
           state.completed = true;
-          state.banner = { type: 'ok', title: 'Plan effectief bijgesteld — herstel zichtbaar!', text: 'Alle 3 de bijstelregelaars sluiten aan op de bronnen; in W7–W10 zie je direct het herstel.' };
+          state.banner = { type: 'ok', title: 'Plan effectief bijgesteld — herstel zichtbaar in evaluatie!', text: 'Bezoekers én ervaringen herstellen in W7–W10; bekijk de consequentie voor de vervolgevaluatie onder de monitor.' };
           state.hintText = ''; state.showHint = false;
           SW.beep('ok');
           SW.saveProgress('game4', { done: true, mistakes: state.mistakes, variant: v.id });
@@ -1809,7 +2109,7 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
           state.forecastMode = goodLevers === 2 ? 'mid' : 'bad';
           state.banner = {
             type: 'warn',
-            title: goodLevers === 2 ? 'Gedeeltelijk effect in prognose (W7–W10)' : 'Ongewenst effect in prognose (W7–W10)',
+            title: goodLevers === 2 ? 'Gedeeltelijk effect in evaluatie (W7–W10)' : 'Ongewenst effect in evaluatie (W7–W10)',
             text: issues.join(' ')
           };
           state.hintText = v.hint; state.showHint = false;
@@ -1831,18 +2131,18 @@ body.is-embedded .app-main { padding: 10px 14px 16px; }
     return {
       help: {
         steps: [
-          'Klik op de weekstaven (W1–W6) om het logboek te lezen en markeer de omslagweek.',
-          'Kies minstens 2 actuele, betrouwbare bronnen en laat eenzijdige of verouderde bronnen weg.',
-          'Kies de oorzaak, stel alle 3 de bijstelregelaars gericht in en kies een kritische reflectie.',
-          'Bekijk direct het effect in de prognose (W7–W10) en stuur bij waar nodig.'
+          'Bekijk bezoekers én ervaringen op de tijdlijn (of klik op ‘Tekstalternatief tijdlijn’ voor de tabel). Gebruik muis of ←/→ + Enter.',
+          'Vergelijk twee verschillende weken (Week A ↔ Week B) om het uiteenlopen van cijfers en ervaringen te zien.',
+          'Markeer de omslagweek als afwijkend signaal en weeg minstens 2 betrouwbare bronnen.',
+          'Kies oorzaak, stel alle 3 de bijstelregelaars in en bekijk de consequentie voor de evaluatie in W7–W10.'
         ],
         terms: [
-          ['Bronnentriangulatie', 'Verschillende soorten gegevens (cijfers, gesprekken, observaties) combineren (KD p. 12).'],
-          ['Tussentijds evalueren', 'Tijdens het proces meten of de aanpak nog aansluit en tijdig bijstellen.'],
-          ['Objectief rapporteren', 'Feitelijk, volledig en nauwkeurig delen met collega’s en team.']
+          ['Bronnentriangulatie', 'Bezoekerscijfers, ervaringen en observaties uit meerdere bronnen combineren (KD p. 12).'],
+          ['Afwijkend signaal', 'Het omslagpunt waarop opkomst en ervaringen zichtbaar uit elkaar gaan lopen.'],
+          ['Tussentijds bijstellen', 'Gerichte aanpassingen doorvoeren en direct het effect voor de vervolgevaluatie toetsen.']
         ],
         agreements: [
-          'Fictieve teamafspraak Noorderkade: deel tussentijdse evaluatiecijfers en verbeterpunten binnen 1 week in het wijkoverleg.'
+          'Fictieve teamafspraak Noorderkade: deel tussentijdse evaluatiecijfers, ervaringen en verbeterpunten binnen 1 week in het wijkoverleg.'
         ]
       }
     };
