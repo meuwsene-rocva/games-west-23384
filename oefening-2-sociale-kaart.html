@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
+  <title>Oefening 2: Sociale Kaart & Netwerkkoppeling | MBO College West – KD 23384 Sociaal werk</title>
+  
+  
+  
+  <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
+:root {
+  --text: #36404D;
+  --text-muted: #5A6675;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-warm: #FCFBF9;
+  --border: #D9DFE7;
+  --border-strong: #B8C2CF;
+  --primary: #E4002B;
+  --primary-hover: #C10D1A;
+  --logo-red: #ED1A3B;
+
+  /* Vaktechnische / functionele statuskleuren (gescheiden van merkkleuren) */
+  --info: #0E6BA8;
+  --info-bg: #EBF5FB;
+  --info-border: #89C2E6;
+  --ok: #166534;
+  --ok-bg: #ECFDF3;
+  --ok-border: #86EFAC;
+  --warn: #92400E;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FCD34D;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 6px rgba(22, 42, 64, 0.06), 0 1px 2px rgba(22, 42, 64, 0.04);
+  --shadow-md: 0 8px 22px rgba(22, 42, 64, 0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--info); }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Header */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 20px;
+  position: relative;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(22, 42, 64, 0.05);
+}
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.header-meta { display: flex; flex-direction: column; min-width: 0; }
+.header-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Pills & Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pill-kd { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+.badge-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.badge-formal { background: #EEF2FF; border-color: #C7D2FE; color: #3730A3; }
+.badge-informal { background: #ECFEFF; border-color: #A5F3FC; color: #155E75; }
+.badge-refuse { background: #F3F4F6; border-color: #D1D5DB; color: #374151; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.btn:hover:not(:disabled) {
+  background: #EDF1F6;
+  border-color: #8E9CB0;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #DCEEF9;
+  border-color: var(--info);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 14px 20px 28px;
+}
+
+/* Oefenwerkplaats 2/3 + 1/3 Shell */
+.wb-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.wb-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+/* 3-tier Live Feedback Banner (always top of workbench!) */
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--info-border);
+  background: var(--info-bg);
+  color: #0C4A6E;
+  box-shadow: var(--shadow);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.live-banner-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.live-banner-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+.live-banner-danger {
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  border-left-width: 6px;
+  color: var(--danger);
+}
+
+.live-banner-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.live-banner-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.85);
+}
+.live-banner-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.live-banner-text {
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+/* Workbench Stage & Tool Tray */
+.wb-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px 14px;
+}
+
+.wb-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-stage-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.svg-box {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #F6F8FB;
+}
+
+.svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Interactive SVG elements & Functional Animations */
+.svg-hit {
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, opacity 0.18s ease;
+}
+.svg-hit:hover {
+  filter: drop-shadow(0 3px 6px rgba(14, 107, 168, 0.28));
+}
+.svg-hit:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+.svg-bar-anim {
+  transition: height 0.35s ease, y 0.35s ease, width 0.3s ease, fill 0.22s ease;
+}
+
+.svg-cord {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: cordDraw 0.35s ease-out;
+}
+@keyframes cordDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-pulse {
+  animation: softPulse 1.9s ease-in-out infinite;
+}
+@keyframes softPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.55; }
+}
+
+/* Tool Tray below SVG (Oefenwerkplaats style) */
+.tool-tray {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+}
+
+.tool-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tool-chip:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F3F9FD;
+}
+.tool-chip[aria-pressed="true"], .tool-chip.active {
+  border-color: var(--info);
+  background: var(--info);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(14, 107, 168, 0.25);
+}
+
+/* Sidebar: Opdracht, Checklist, Safety, Vaktaal */
+.side-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.side-brief {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+.term-dotted {
+  border-bottom: 2px dotted var(--warn);
+  font-weight: 600;
+  cursor: help;
+}
+
+.step-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  font-size: 13.5px;
+}
+.step-item.is-current {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.step-item.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.step-item.is-blocked {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.step-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.step-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.step-item.is-done .step-box {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+.step-item.is-blocked .step-box {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+.progress-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ok);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.safety-card {
+  padding: 11px 13px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 13px;
+}
+.safety-card strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+
+details.vaktaal-acc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+details.vaktaal-acc summary {
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--info);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.vaktaal-acc summary::-webkit-details-marker { display: none; }
+details.vaktaal-acc ul {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+}
+details.vaktaal-acc li + li { margin-top: 5px; }
+
+/* Choices, Segmented controls, Steppers */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F5FAFD;
+}
+.choice-btn[aria-pressed="true"], .choice-btn.selected {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.choice-btn.is-struck {
+  border-color: var(--danger-border);
+  background: #FFF5F5;
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.choice-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.choice-btn[aria-pressed="true"] .choice-marker,
+.choice-btn.selected .choice-marker {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg-btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+.seg-btn:hover { border-color: var(--info); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+}
+.stepper button:hover:not(:disabled) { background: #EDF1F6; border-color: var(--info); }
+.stepper-val {
+  min-width: 68px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Source sorting columns (Game 4) */
+.sort-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Inline Help Drawer */
+.help-drawer {
+  background: var(--surface);
+  border: 1.5px solid var(--info-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.help-drawer h3 { margin: 0 0 6px; font-size: 14px; color: var(--info); }
+.help-drawer ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.help-drawer li + li { margin-top: 4px; }
+
+/* Menu Hero (Oefenwerkplaats SVG Hero without heavy bitmap) */
+.menu-hero-wb {
+  background: linear-gradient(135deg, #1E2E3E 0%, #2A4359 55%, #22384C 100%);
+  color: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.menu-hero-copy {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #CFE2F3;
+}
+.menu-hero-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.menu-hero-copy h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.18;
+  font-weight: 700;
+}
+.menu-hero-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #DCE8F2;
+  max-width: 540px;
+}
+.menu-hero-art {
+  background: #1B2B3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.menu-hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.peek-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.peek-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.10);
+  color: #FFFFFF;
+  cursor: pointer;
+  min-width: 82px;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+.peek-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+  border-color: #FFFFFF;
+}
+.peek-btn svg { width: 66px; height: 38px; display: block; border-radius: 5px; }
+.peek-btn span { font-size: 11.5px; font-weight: 700; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.game-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #2A4A63;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.game-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.game-tile-exam {
+  border-top-color: var(--primary);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F8 100%);
+}
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.game-tile h3 { margin: 6px 0 4px; font-size: 17px; }
+.game-tile p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Phase tabs in Praktijkproef */
+.phase-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.phase-tab {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.phase-tab.active { border-color: var(--info); background: var(--info-bg); color: var(--info); }
+.phase-tab.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+
+/* Feedback box (secondary inline alerts) */
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.feedback-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
+.feedback-info { background: var(--info-bg); border-color: var(--info-border); color: #0C4A6E; }
+.feedback-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.feedback-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.feedback-danger { background: var(--danger-bg); border: 2px solid var(--danger); border-left-width: 6px; color: var(--danger); }
+
+/* Certificate */
+.cert-sheet {
+  background: #FFFFFF;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-md);
+}
+.cert-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.cert-title { margin: 0; font-size: 24px; font-weight: 700; }
+.cert-subtitle { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 14px 0;
+}
+.cert-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.cert-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+.cert-score-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.cert-score-num { font-size: 26px; }
+.cert-criteria {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.cert-criteria th, .cert-criteria td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.cert-criteria th { background: var(--bg); font-weight: 700; }
+
+/* Footer */
+.app-footer {
+  max-width: 1260px;
+  margin: 14px auto 0;
+  padding: 12px 20px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Embed mode (?embed=true or inside iframe) */
+body.is-embedded .app-footer,
+body.is-embedded .hide-in-embed { display: none !important; }
+body.is-embedded .app-header { padding: 7px 14px; }
+body.is-embedded .app-main { padding: 10px 14px 16px; }
+
+/* Responsive (Tablet & Mobile) */
+@media (max-width: 980px) {
+  .wb-shell { grid-template-columns: 1fr; }
+  .menu-hero-wb { grid-template-columns: 1fr; }
+  .sort-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .app-header { padding: 8px 12px; }
+  .app-main { padding: 10px 12px; }
+  .college-logo { height: 38px; }
+  .header-title { font-size: 16px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print / PDF (Canvas inlevering) */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  .app-header, .app-footer, .no-print, .phase-bar, .help-drawer, .wb-shell {
+    display: none !important;
+  }
+  body.print-cert-only .non-cert-section { display: none !important; }
+  .app-main { max-width: none; padding: 0; margin: 0; }
+  .cert-sheet {
+    box-shadow: none !important;
+    border: 2px solid #36404D !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-input {
+    border: none !important;
+    border-bottom: 1px solid #36404D !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .print-hide-note { display: none !important; }
+  .college-logo {
+    height: 48px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPCAIAAADEEdjFAAALVUlEQVR4Xu2bCVxNaR/H5/N+XmuJFkWToYyyUxhibFEZ8o6xRVkaEYqxZqlGhCzRtBGl4jWWIVtCSIwo3sgWTY2l0ZDK7bpLd6nuve9Th+M5z9O9kpvJzP//+X7O5//8n/9yT+fnnHs/c+Yz1T/JeKYDAM18Rv7N/tZGnz9AAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOPxlgnAf1DtjsxcZrWOjzx8g0I4gZAcT2Y5KoZiNN/hXE4aiwpdYumrLzPGle/2fxC07s2MDHtdsQucF7BTh9GXkdg2MPn+AoKaCoCuZuOLPF0Rc8ayQ2Vrlu1q3oe5174kp88cgTZTJy6VSaeql9OMnzqb4ub04Fiq5dKDwf8lvZ6gxejROiaU9WaDe6HKA4IMEUXbxGh1XPH8tiBbNjEb2tsnwcy3aF6SnY7AnJCgsLJZfxBMUFT/d/qN475qy9BPZ93OUSiVnEmZ0c3Wo1DfBjS4ECD5IEHSQ9+YOsStiO7orNG6gy9+5JHfVVP1mRufPpJSUiCJDw3fH/mza8nPx4fDS4xFIHPmP88hhVUZ31gxZX53RVQBB7QWhDiSI9Jhgp85fNmnYDGlihct3CR4jPV1dCn9/4DzN01jfBKkEbbU0MH2Ym8cr5iNNiEWSWo9jIMrVGV34IZRfv1PxOJ+OM1TkPilLvUHH6znaFMTz1rb6esZIBNvDoi+lXOnaoTPymzbSW+ox+9D+Q95LfDpbdUeRYx5OxcGeyAncFH71SsYQczNyWM3GsZDF6o2uxVEKRUqBiPEFY73QUn42lYmzCZKtMbyqi438Uv+wV4NcKqveJLxO4wtQBG2Vrg5HjmzvcXqWNDa+4vc8vHk9QQuCYHOMGlfeEvZNt19sZxM4z6OFrqFukxbofmBmbJaZdMS23xATPSOUIIz2frz2e+TM916DjgaNdKf1t/Ye2tOlf2/Ns5S8V+wsenpNjO7J6V91aUs6DGd9QhCiuf6MTypA41J2OIlxFE+fs4KjBSFPTMELpZH7mSWrJ9nuox9BPR8kiFf2bnjOVp8Vyx37yhIir62dGeri2LdbT2H0MnnyvmNe33m5ulxeO+vowglR7qPzt3iNtu5m3uZLC70WPsNtnob7XAz+kbfNO27yYF+HSk3Qg3jveeHVGd0Wh73YiPK7ObggWPBMvBBphehDoKy8o4Syu4Qg0FEad4RdVmQ/wj8M45Rdvck4r/o70/21xQcJgsj57Ubaktme9zfOEkQtfbT1B1/3qSW7NsgStsuSYr0cBkhPRKCfFVfWu1tZdrPtb4fuDQ/TzxX8elKeFJe1c82jkIV+9jYbRn1FT6EH1drozjjMnx59B2KvAf3IQHcpPMLGha6LiT440uhDbLD81gPUlhYEC9rCO9AJdH8tUntBoKcsmaRSpaVl3Dt//GbCnqDFnnm3M7KvXs7+OSQ5PCA27pD4cIQ4flvyCleBoDQyPGrssGHLp0++4D0xZb3nnYAZ/53uIHqao6puEO/jCgJfEoJgfeWbJ4u6QtYXTvNGS/GyTWxQUcRDjwNaEEQH8dKNeLc6FQFO7QVBZlTZgwe5KRfTYnbGtTezSIgK6djWwmHYN18PdKyoUBTfShcdj846tX/vmiV92plvGTeoi0nrdXNmJMeFFJ6NRjcMpkMNB9XO6OY49FWhHxmK/AIUEU5aiAfRd0y8UJ5wAd9lu+ERWhCI8sz76vIrnuRXJmTcRcfSwEh8nHbRpiAkEvmFC2k3rmXoNG7+ZRsLh0HDoqcON2vVFl3ssM0hpWLpH38U+E8dO7pjO1dry8k9LYebm3UxMTXUb9XFqvvWLZHbYw6pajao1kY3r/+wEvk4aFMQN29mJSVdQoKIiogMGNVvXJf2m8cMsLOx6WDe0WGIPbpt8POybxwIj/edlR/jH+vjlR+8aIxtHxtzC5+VAcFBETujD8rk5fQg+bHz5KTaGt283oJ0oCgoQkd0b6B36w6tCcKgucl174mBYwZe9XWdO8puldMA2clIQezqTD+33ta2ifHxCXOdvBy/fnY7nZ+fJ0mIzt0dKjgdN8G2V+vmRpNtOjn3sBzftb2ejiE9iJ5Va6M7AwRaE0Qnq+7S4+GyxB28vYE3A74PmzRUci1RdnrXrxHr+/aynT+ge17QnHs+LsO7dvH+j523Q9+4+S7tDY31dAx2uwy5vmT8nZWTj8wc0ejfOid7jXznrFob3Rkg0J4gzC1L968VxoeUHtz0cpdv5ppph9wcVtj1HNjfrkkD3UEdLU8smOTU2xp9nzBtqoe+Q/QwNLQwNJ4yZdY3trZpi8cfmTVy21TH5rpGxcUv6Vn0OFXVRyJD7zK6LUCgNUEgk8vLREJpeXmFXFZeELv88KKJ6YHuzXT0rbv0aFD1VkTTRnroqNdQp2fr1t3afDHCflTAuuDUa/d/vZK5buXqDQEbBK8EqupmsQjHzy9Ly+T3GavhY2gwuiFAoE1BICspESFB3LmdbW1mZtDc+Ku+g630DdGPDvuhjkgN6Ing6ure3qLzoA4WjEQmO7v5+G08de7ahdSsZwU8tg89TgPY/HcYXQsQaFkQIpFEKpEXFgvSMnI27jjIi139Z7S/z4h+nar+sxaibVurwKUL727yfBEy79vR4+bMXuDmsSjh9OWzKZlEK3qiBohadUYXAgRaFgQyiVR2Je12dl7hnlmjTi2aKMi8GL9gkvt8P6PmJiZGnzsMHn5h+ZRHP82Lnuc8sKMVumd4zl2UfPmuEHvxjjV6qAbI4uqMrgIItC8IZEmpNxIj1oU6DxE8vCU6GJRx5/fUzBzvNSEXL2fG7Dqg20DnRfBcUZyvlUkr9GP1Sd5zvqAaNTBGz6XhW39LlqkxupaFSCBKFMUl7+xA8L759YQ6EQSywvsZyatnnFs6/lbMqvu5T7Ny/kDfEnIe5mdlP2nW1MDY8PM2rdq1NDA11m9FVlZn9PQafgzC6HIW2YHEygyFgmiLL8Urt9CF6sDLPyFqKogPsajDZzxX/XTi3BXki8SSbWE7rLv3NjX+4vupMwufF5HZdWn0+ePgOUQJUc4sRe4r2Ygiv4DOZ+zTem/qYwii/hh9/jhsjlJc+UofupDoKJy+jLMlEL1pVmVKJQ9TA2NsPmMgCC0b7z2fCxqMPn8cRgGKp8/ZZMZRSmXoKPkpjo0w+USawMkD74ZnfkL8xYKQbIkhQ5TxPpYgiEH0stpPgoLCCT8QETaTHlHPqakgBONevw7DOKhSvDwIX2K5Kp7ZQARyKp7kV2TlMru8qheHkKN8yWciqBY5TAf5kbNsEyaOHPGSDcynfN32jS/75RSzZI81NKaDBthM9LOicon97x54Al2IKA2MZHYFI2dqzqzP1FQQvKozLLFyRN/D8Qiv6tVTRd6fzPKtycukUb9U3Mth04gjY4wvj0+S7T9JJ9D5jEmCdkm2Vt5a1CWoMx51/gREJrq0zLL8buWJ4AlKiZTNZJyy81cZp9Q3GM8kHiX1nJoKQvXmb8Q6rM/uMg77bpnQZXH5nd9K/UPZXebIvPDDtxmDx+me8qPn8M5824lsgmRzNL7Fjn6n4YOqRbrjAJFJF75tp1JJYw6jiHDcPDz4Oq3i9b8cNvJJ8H6CYN6jRI544XqeGkEgh99jNE+9INBR5OHH+m8d9KCheuIJIrfljF93ggDeQxB/A6PPHyAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXD4P7FddF9IaUEwAAAAAElFTkSuQmCC" alt="MBO College West – ROC van Amsterdam" class="college-logo">
+        </div>
+        <div class="header-meta">
+          <span class="header-kicker">MBO College West · KD 23384 Sociaal werk · 25958 Sociaal werker (mbo-4)</span>
+          <h1 class="header-title">Oefening 2: Sociale Kaart & Netwerkkoppeling</h1>
+        </div>
+      </div>
+      <div class="header-tools">
+        <span class="pill">Richttijd: 5–10 min</span>
+        <button type="button" class="btn btn-sm" id="btn-sound" aria-pressed="false"></button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-help" aria-expanded="false" aria-controls="help-drawer">Hulp &amp; vaktaal</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside id="help-drawer" class="help-drawer" hidden aria-label="Hulp en vaktaal"></aside>
+    <div id="game-root"></div>
+  </main>
+
+  <footer class="app-footer">
+    <span>MBO College West – ROC van Amsterdam · KD 23384 (Gewijzigd 2024) · Profiel P1 Sociaal werker (25958, niveau 4)</span>
+    <span>Alleen fictieve oefengegevens · B1-K1-W3 (KD p. 9–10)</span>
+  </footer>
+
+  <script>window.COLLEGE_LOGO_URL = "data:image/png;base64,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";</script>
+  <script>/* Shared Oefenwerkplaats engine utilities for KD 23384 Sociaal werk – MBO College West */
+(function (global) {
+  'use strict';
+
+  const SW = {
+    soundEnabled: false,
+    audioCtx: null,
+    storageKey: 'kd23384_rocva_west_progress_v2',
+
+    initEmbed() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = inIframe || params.get('embed') === 'true';
+      if (isEmbed) document.body.classList.add('is-embedded');
+      return isEmbed;
+    },
+
+    initSoundToggle(btn) {
+      if (!btn) return;
+      const update = () => {
+        btn.setAttribute('aria-pressed', String(SW.soundEnabled));
+        btn.innerHTML = SW.soundEnabled
+          ? '<span aria-hidden="true">🔊</span> Geluid: Aan'
+          : '<span aria-hidden="true">🔇</span> Geluid: Uit';
+      };
+      btn.addEventListener('click', () => {
+        SW.soundEnabled = !SW.soundEnabled;
+        update();
+        if (SW.soundEnabled) SW.beep('info');
+      });
+      update();
+    },
+
+    beep(kind) {
+      if (!SW.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!SW.audioCtx) SW.audioCtx = new AudioCtx();
+        const ctx = SW.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'danger') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.11);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (kind === 'warn') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(330, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        }
+      } catch (e) { /* ignore audio errors */ }
+    },
+
+    shuffle(arr, seed) {
+      const copy = arr.slice();
+      let s = typeof seed === 'number' ? seed : (Date.now() % 9973);
+      const rand = () => {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        return s / 4294967296;
+      };
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    },
+
+    esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+
+    loadProgress() {
+      try {
+        const raw = localStorage.getItem(SW.storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = SW.loadProgress();
+        cur[gameId] = Object.assign({ updatedAt: new Date().toISOString() }, data);
+        localStorage.setItem(SW.storageKey, JSON.stringify(cur));
+      } catch (e) { /* ignore storage restrictions */ }
+    },
+
+    /* Capture and restore keyboard focus across re-renders */
+    preserveFocus(root, renderFn) {
+      const active = document.activeElement;
+      let selector = null;
+      if (active && root.contains(active)) {
+        if (active.id) selector = '#' + CSS.escape(active.id);
+        else {
+          for (const attr of active.attributes) {
+            if (attr.name.startsWith('data-') && attr.value) {
+              selector = `[${attr.name}="${CSS.escape(attr.value)}"]`;
+              break;
+            }
+          }
+        }
+      }
+      renderFn();
+      if (selector) {
+        const next = root.querySelector(selector);
+        if (next && !next.disabled) next.focus({ preventScroll: true });
+      }
+    },
+
+    /* 3-tier top live banner */
+    bannerHTML(type, title, text, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: '▸' };
+      const cls = type === 'ok' ? 'live-banner-ok'
+        : type === 'warn' ? 'live-banner-warn'
+        : type === 'danger' ? 'live-banner-danger' : '';
+      const actions = (opts && opts.actionsHTML) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">${opts.actionsHTML}</div>` : '';
+      return `<div class="live-banner ${cls}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <div class="live-banner-body">
+          <span class="live-banner-icon" aria-hidden="true">${icons[type] || '▸'}</span>
+          <div>
+            <div class="live-banner-title">${SW.esc(title)}</div>
+            <div class="live-banner-text">${text}</div>
+          </div>
+        </div>
+        ${actions}
+      </div>`;
+    },
+
+    /* Compact right-hand sidebar builder (Opdracht + Checklist + Veiligheid + Vaktaal) */
+    sidebarHTML(cfg) {
+      const doneCnt = cfg.steps.filter(s => s.done).length;
+      const pct = Math.round((doneCnt / Math.max(1, cfg.steps.length)) * 100);
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="pill pill-kd">${SW.esc(cfg.kd)}</span>
+            <span class="pill">${SW.esc(cfg.variantShort)}</span>
+          </div>
+          <div class="side-kicker">Opdracht</div>
+          <p class="side-brief">${cfg.briefHTML}</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div class="side-kicker" style="margin:0;">Voortgang</div>
+            <strong style="font-size:13.5px;">${doneCnt} / ${cfg.steps.length}</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <ul class="step-list">
+            ${cfg.steps.map((s, i) => {
+              const cls = s.blocked ? 'is-blocked' : (s.done ? 'is-done' : (s.current ? 'is-current' : ''));
+              const sym = s.blocked ? '!' : (s.done ? '✓' : (i + 1));
+              const errBadge = s.errors > 0 ? `<span class="pill pill-warn" style="padding:1px 7px;font-size:11.5px;">${s.errors} fout${s.errors > 1 ? 'en' : ''}</span>` : '';
+              return `<li class="step-item ${cls}">
+                <span class="step-left"><span class="step-box" aria-hidden="true">${sym}</span><span>${SW.esc(s.label)}</span></span>
+                ${errBadge}
+              </li>`;
+            }).join('')}
+          </ul>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="${SW.esc(cfg.mistakesId || 'mistakes-pill')}">Fouten: ${cfg.mistakes}</span>
+            <button type="button" class="btn btn-sm" id="${SW.esc(cfg.retryId)}">Opnieuw (nieuwe variant)</button>
+          </div>
+        </div>
+
+        <div class="safety-card" role="note">
+          <strong>⚠ Veiligheid &amp; norm</strong>
+          <span>${SW.esc(cfg.safetyText)}</span>
+        </div>
+
+        <details class="vaktaal-acc">
+          <summary><span>Vaktaal &amp; fictieve afspraken</span><span aria-hidden="true">▾</span></summary>
+          <ul>
+            ${cfg.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}
+          </ul>
+        </details>
+      `;
+    },
+
+    feedbackHTML(type, title, body, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: 'ℹ' };
+      const extra = (opts && opts.actionsHTML) ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">${opts.actionsHTML}</div>` : '';
+      return `<div class="feedback feedback-${type}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <span class="feedback-icon" aria-hidden="true">${icons[type] || 'ℹ'}</span>
+        <div><strong>${SW.esc(title)}</strong><div>${body}</div>${extra}</div>
+      </div>`;
+    },
+
+    initHelpToggle(btn, drawer) {
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    },
+
+    renderHelpContent(drawer, config) {
+      if (!drawer) return;
+      drawer.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong>Hulp, stappenplan &amp; vaktaal (je voortgang blijft bewaard)</strong>
+          <button type="button" class="btn btn-sm" data-close-help>Sluiten</button>
+        </div>
+        <div class="help-grid">
+          <div><h3>Stappenplan</h3><ul>${config.steps.map(s => `<li>${SW.esc(s)}</li>`).join('')}</ul></div>
+          <div><h3>Vaktaal</h3><ul>${config.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}</ul></div>
+          <div><h3>Fictieve samenwerkingsafspraken</h3><ul>${config.agreements.map(a => `<li>${SW.esc(a)}</li>`).join('')}</ul></div>
+        </div>
+      `;
+      const closeBtn = drawer.querySelector('[data-close-help]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          drawer.hidden = true;
+          const toggle = document.getElementById('btn-help');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+  };
+
+  global.SW = SW;
+})(window);
+</script>
+  <script>/* Oefening 2: Sociale Kaart & Netwerkkoppeling (B1-K1-W3, KD p. 9-10) – Oefenwerkplaats v3 */
+(function (global) {
+  'use strict';
+
+  const TARGETS_BASE = [
+    { id: 'koffie', name: 'Koffieochtend De Kade', svgName: 'Koffieochtend De Kade', kind: 'informal', tag: 'Informeel', icon: 'cup', desc: 'Laagdrempelige buurtgroep voor ontmoeting en praatje.' },
+    { id: 'schuldhulp', name: 'Schuldhulp & Budgetteam West', svgName: 'Schuldhulp & Budgetteam', kind: 'formal', tag: 'Formeel', icon: 'euro', desc: 'Professionele hulp bij schulden, beslag en achterstanden.' },
+    { id: 'wijkteam', name: 'Wijkteam Gezin & Zorg', svgName: 'Wijkteam Gezin & Zorg', kind: 'formal', tag: 'Formeel', icon: 'care', desc: 'Professionele ondersteuning bij overbelasting en opvoeding.' },
+    { id: 'maatje', name: 'Buurtmaatje / Taalmaatje', svgName: 'Buurt- / Taalmaatje', kind: 'informal', tag: 'Informeel', icon: 'book', desc: 'Vrijwillige 1-op-1 ondersteuning bij taal of boodschappen.' },
+    { id: 'weigeren', name: 'Geen koppeling (gemotiveerd weigeren)', svgName: 'Geen koppeling (weigeren)', kind: 'refuse', tag: 'Eigen regie', icon: 'shield', desc: 'Respecteer een gemotiveerde weigering en houd de deur open.' }
+  ];
+
+  const REFUSAL_REASONS = [
+    { id: 'regie', correct: true, text: 'Eigen regie respecteren: de bewoner kiest nu voor geen koppeling. Afspraak feitelijk vastleggen en laagdrempelig bereikbaar blijven.' },
+    { id: 'sluiten', correct: false, text: 'Geen koppeling registreren en het contact volledig beëindigen, zodat het wijkteam tijd kan besteden aan bewoners met een concrete vraag.' },
+    { id: 'toch_melden', correct: false, unsafe: true, text: 'De wens noteren, maar de naam wel alvast informeel doorgeven aan de buurtgroep zodat iemand hem deze week kan uitnodigen.' }
+  ];
+
+  const VARIANTS = [
+    {
+      id: 'A',
+      short: 'Variant A · Noorderkade',
+      briefHTML: 'Werk op het prikbord <span class="term-dotted" title="Overzicht van formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Ga eerst <strong>in gesprek</strong>, stel een verdiepende vraag, leg bij externe koppeling <strong>AVG-toestemming</strong> vast en trek een verbindingslijn (klik of sleep). Een gemotiveerde weigering is toegestaan.',
+      residents: [
+        {
+          id: 'r1', name: 'Mevr. Yilmaz (fictief)', short: 'Mevr. Yilmaz', shirt: '#7C3AED', summary: 'Stapelende aanmaningen, dreigende afsluiting energie.',
+          draagkracht: 25, draaglast: 90,
+          voice1: '“Ik lig elke nacht wakker van alle enveloppen en aanmaningen. Het groeit mij echt boven het hoofd.”',
+          followUpQ: 'Vraag door naar draaglast & privacy',
+          voice2: '“Mijn buren hoeven niet te weten hoe diep ik in de problemen zit; ik zoek vertrouwelijke, deskundige ondersteuning om overzicht te krijgen.”',
+          correctTarget: 'schuldhulp',
+          conflictTarget: 'koffie',
+          conflictReason: 'Mevr. Yilmaz wil geen geldzorgen delen in een open buurtgroep uit de eigen straat (AVG/privacy- en schaamterisico).',
+          wrongHint: 'De draaglast is veel hoger dan de draagkracht en ze vraagt vertrouwelijke deskundige hulp. Een informeel traject is niet verplicht; schakel formele schuldhulp in.'
+        },
+        {
+          id: 'r2', name: 'Dhr. Hendriks (fictief)', short: 'Dhr. Hendriks', shirt: '#0F766E', summary: 'Mist aanspraak sinds buurtsuper op de hoek sloot.',
+          draagkracht: 75, draaglast: 35,
+          voice1: '“Thuis red ik mij nog goed hoor, maar de middagen duren soms lang sinds ik bijna niemand meer tegenkom bij de winkel.”',
+          followUpQ: 'Vraag door naar eigen wens & energie',
+          voice2: '“Ik hoef geen hulpverlening aan huis, maar af en toe op loopafstand met buurtgenoten aan tafel zitten lijkt mij wel gezellig.”',
+          correctTarget: 'koffie',
+          conflictTarget: null,
+          wrongHint: 'Dhr. Hendriks heeft goede draagkracht en wil laagdrempelige ontmoeting met buurtgenoten dichtbij huis.'
+        },
+        {
+          id: 'r3', name: 'Karim B. (fictief)', short: 'Karim B.', shirt: '#B45309', summary: 'Buurman tipte hem voor extra ondersteuning bij taal.',
+          draagkracht: 70, draaglast: 45,
+          voice1: '“Aardig dat de buurman meedenkt, maar met mijn ploegendienst is het lastig plannen.”',
+          followUpQ: 'Vraag door naar eigen grens & voorkeur',
+          voice2: '“Ik oefen nu twee avonden per week met mijn zus en wil het voorlopig graag zelf proberen zonder vaste afspraken met onbekenden.”',
+          correctTarget: 'weigeren',
+          conflictTarget: 'maatje',
+          conflictReason: 'Karim heeft expliciet aangegeven nu geen koppeling te willen. Toch koppelen schendt eigen regie en privacy.',
+          wrongHint: 'Karim maakt een duidelijke eigen afweging om nu geen koppeling aan te gaan. Respecteer dit als gemotiveerde weigering.'
+        }
+      ]
+    },
+    {
+      id: 'B',
+      short: 'Variant B · Mantelzorg & Taal',
+      briefHTML: 'Nieuwe bewoners op het prikbord <span class="term-dotted" title="Formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Voer gesprek + verdiepende vraag, borg <strong>AVG-toestemming</strong> bij externe koppeling en weeg formeel, informeel of weigeren af.',
+      residents: [
+        {
+          id: 'r1', name: 'Sanne V. (fictief)', short: 'Sanne V.', shirt: '#9333EA', summary: 'Alleenstaande ouder, kind valt uit op school, ernstige uitputting.',
+          draagkracht: 20, draaglast: 92,
+          voice1: '“Ik werk drie diensten, slaap amper en de gesprekken met school stapelen zich op.”',
+          followUpQ: 'Vraag door naar draaglast & nodige steun',
+          voice2: '“Een luisterend oor van een vrijwilliger is lief, maar niet genoeg. Ik heb een vaste deskundige nodig die met school en mij meedenkt.”',
+          correctTarget: 'wijkteam',
+          conflictTarget: 'maatje',
+          conflictReason: 'Bij ernstige gezins- en opvoedoverbelasting is een vrijwillig maatje onveilig en ontoereikend.',
+          wrongHint: 'Hier is professionele gezinsondersteuning nodig (Wijkteam). Een informeel traject mag nooit worden opgelegd.'
+        },
+        {
+          id: 'r2', name: 'Fatima A. (fictief)', short: 'Fatima A.', shirt: '#0F766E', summary: 'Wil graag zekerder worden in Nederlands spreken.',
+          draagkracht: 80, draaglast: 30,
+          voice1: '“Ik begrijp bijna alles al goed, maar in een grote groep klap ik snel dicht als ik moet spreken.”',
+          followUpQ: 'Vraag door naar passende vorm',
+          voice2: '“Rustig 1-op-1 oefenen met iemand uit de buurt past goed bij mijn werktijden en helpt mij richting vrijwilligerswerk.”',
+          correctTarget: 'maatje',
+          conflictTarget: null,
+          wrongHint: 'Fatima vraagt zelf gericht om laagdrempelige 1-op-1 oefening en heeft voldoende draagkracht.'
+        },
+        {
+          id: 'r3', name: 'Dhr. De Vries (fictief)', short: 'Dhr. De Vries', shirt: '#475569', summary: 'Woont rustig alleen; buren vinden hem erg stil.',
+          draagkracht: 78, draaglast: 25,
+          voice1: '“De buren bedoelen het goed, maar ik vind mijn rust in de straat eigenlijk wel prettig.”',
+          followUpQ: 'Vraag door naar eigen netwerk & grens',
+          voice2: '“Ik zie mijn oude collega’s en familie wekelijks buiten de wijk en wil nu niet deelnemen aan een buurtgroep of traject.”',
+          correctTarget: 'weigeren',
+          conflictTarget: 'koffie',
+          conflictReason: 'Dhr. De Vries wijst een koppeling gemotiveerd af; toch aanmelden schendt zijn eigen regie.',
+          wrongHint: 'Geen ondersteuningsvraag en heldere eigen grens: kies ‘Geen koppeling (gemotiveerd weigeren)’.'
+        }
+      ]
+    },
+    {
+      id: 'C',
+      short: 'Variant C · Burenconflict',
+      briefHTML: 'Nieuwe bewoners op het prikbord <span class="term-dotted" title="Formele en informele voorzieningen in de wijk">Sociale Kaart</span>. Voer gesprek + verdiepende vraag, borg <strong>AVG-toestemming</strong> en let scherp op conflictrisico en draaglast.',
+      residents: [
+        {
+          id: 'r1', name: 'Mevr. Koster (fictief)', short: 'Mevr. Koster', shirt: '#BE185D', summary: 'Spanning in het portiek met twee directe buren.',
+          draagkracht: 65, draaglast: 55,
+          voice1: '“Het is op de gang al maanden ongemakkelijk met de bovenburen, dus ik blijf liever op mijzelf.”',
+          followUpQ: 'Vraag door naar veiligheid & grens',
+          voice2: '“Zij zitten elke week bij de ontmoetingsgroep in De Kade. Ik wil absoluut niet aan die groep gekoppeld worden en neem zelf contact op als ik iets anders wil.”',
+          correctTarget: 'weigeren',
+          conflictTarget: 'koffie',
+          conflictReason: 'VEILIGHEIDS-/CONFLICTRISICO: Koppelen aan een groep met een actief burenconflict is onveilig en tegen de uitdrukkelijke wens van de bewoner.',
+          wrongHint: 'Door het actieve conflict en haar duidelijke grens is een gemotiveerde weigering (‘Geen koppeling’) de juiste beroepskeuze.'
+        },
+        {
+          id: 'r2', name: 'Jeroen T. (fictief)', short: 'Jeroen T.', shirt: '#1D4ED8', summary: 'Verloor baan, loonbeslag dreigt, post blijft dicht.',
+          draagkracht: 30, draaglast: 88,
+          voice1: '“Sinds mijn contract stopte stapelen de rekeningen op en heb ik brieven van de deurwaarder ontvangen.”',
+          followUpQ: 'Vraag door naar draaglast & gewenste hulp',
+          voice2: '“Ik kom er met tips alleen niet meer uit; ik wil graag professionele hulp om met schuldeisers afspraken te maken.”',
+          correctTarget: 'schuldhulp',
+          conflictTarget: null,
+          wrongHint: 'Bij dreigend beslag is professionele schuldhulp nodig (geen verplicht informeel traject).'
+        },
+        {
+          id: 'r3', name: 'Oma Noor (fictief)', short: 'Oma Noor', shirt: '#0F766E', summary: 'Nieuw in de flat, zoekt contact op loopafstand.',
+          draagkracht: 76, draaglast: 30,
+          voice1: '“Ik woon hier pas twee maanden en ken behalve de bezorger nog bijna niemand in de straat.”',
+          followUpQ: 'Vraag door naar mobiliteit & voorkeur',
+          voice2: '“Ver lopen gaat niet meer zo goed, maar even samen koffie drinken om de hoek in het buurthuis zou ik erg fijn vinden.”',
+          correctTarget: 'koffie',
+          conflictTarget: null,
+          wrongHint: 'Oma Noor kiest zelf voor laagdrempelig buurtcontact dichtbij huis.'
+        }
+      ]
+    }
+  ];
+
+  function targetIconSVG(icon) {
+    if (icon === 'cup') return `<rect x="-8" y="-6" width="14" height="12" rx="2" fill="#0E6BA8"/><path d="M6 -4 Q11 -4 11 0 Q11 4 6 4" fill="none" stroke="#0E6BA8" stroke-width="2"/><path d="M-4 -10 Q-2 -13 0 -10 M2 -10 Q4 -13 6 -10" fill="none" stroke="#64748B" stroke-width="1.4"/>`;
+    if (icon === 'euro') return `<circle cx="0" cy="0" r="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#3730A3">€</text>`;
+    if (icon === 'care') return `<path d="M0 8 C-10 1 -11 -7 -5 -8 C-2 -9 0 -6 0 -4 C0 -6 2 -9 5 -8 C11 -7 10 1 0 8 Z" fill="#4F46E5"/>`;
+    if (icon === 'book') return `<rect x="-9" y="-8" width="18" height="16" rx="2" fill="#0F766E"/><line x1="0" y1="-8" x2="0" y2="8" stroke="#FFFFFF" stroke-width="1.8"/><line x1="-6" y1="-2" x2="-2" y2="-2" stroke="#CCFBF1" stroke-width="1.4"/><line x1="2" y1="-2" x2="6" y2="-2" stroke="#CCFBF1" stroke-width="1.4"/>`;
+    return `<path d="M0 -10 L9 -6 V1 C9 6 5 10 0 11 C-5 10 -9 6 -9 1 V-6 Z" fill="#475569"/><path d="M-4 1 L-1 4 L5 -3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`;
+  }
+
+  function renderBoardSVG(v, targets, state) {
+    const resY = [88, 198, 308];
+    const tgtY = [64, 130, 196, 262, 328];
+
+    const cords = v.residents.map((r, ri) => {
+      const tid = state.links[r.id];
+      if (!tid) return '';
+      const ti = targets.findIndex(t => t.id === tid);
+      if (ti < 0) return '';
+      const x1 = 270, y1 = resY[ri];
+      const x2 = 456, y2 = tgtY[ti];
+      const isConflict = r.conflictTarget === tid;
+      const isRefuse = tid === 'weigeren';
+      const targetObj = targets[ti];
+      const stroke = isConflict ? '#991B1B' : (isRefuse ? '#475569' : (targetObj.kind === 'formal' ? '#3730A3' : '#0E6BA8'));
+      const dash = (isRefuse || isConflict) ? 'stroke-dasharray="7 5"' : '';
+      return `<path class="svg-cord" d="M${x1} ${y1} C352 ${y1}, 374 ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="3.6" stroke-linecap="round" ${dash}/>
+              <circle cx="${x1}" cy="${y1}" r="5.5" fill="#D97706" stroke="#78350F" stroke-width="1.2"/>
+              <circle cx="${x2}" cy="${y2}" r="5.5" fill="${stroke}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+    }).join('');
+
+    const leftCards = v.residents.map((r, i) => {
+      const y = resY[i];
+      const stage = state.consultStage[r.id] || 0; // 0=none, 1=initial, 2=follow-up done
+      const consent = !!state.consent[r.id];
+      const linked = state.links[r.id];
+      const active = state.activeResident === r.id;
+      const isBad = r.conflictTarget && linked === r.conflictTarget;
+      const stroke = isBad ? '#991B1B' : (active ? '#0E6BA8' : (linked ? '#166534' : '#B8C2CF'));
+      const fill = isBad ? '#FEF2F2' : (active ? '#EBF5FB' : '#FFFFFF');
+      const mouth = isBad ? 'M-5 6 Q0 2 5 6' : (stage >= 2 ? 'M-5 4 Q0 8 5 4' : 'M-4 5 L4 5');
+      const tilt = Math.max(-14, Math.min(14, Math.round((r.draaglast - r.draagkracht) / 5)));
+
+      return `
+        <g class="svg-hit" data-svg-res="${r.id}" tabindex="0" role="button"
+           aria-label="${SW.esc(r.name)}" aria-pressed="${active}">
+          <rect x="20" y="${y - 44}" width="250" height="88" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.8 : 1.6}"/>
+          <circle cx="145" cy="${y - 36}" r="4.5" fill="${active ? '#0E6BA8' : '#E4002B'}"/>
+          <g transform="translate(52, ${y - 4})">
+            <circle cx="0" cy="0" r="22" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <path d="M-14 18 Q-14 5 0 5 Q14 5 14 18 Z" fill="${r.shirt}"/>
+            <circle cx="0" cy="-6" r="9.5" fill="#F3CBA4"/>
+            <circle cx="-3.5" cy="-7" r="1.2" fill="#36404D"/><circle cx="3.5" cy="-7" r="1.2" fill="#36404D"/>
+            <path d="${mouth}" fill="none" stroke="#36404D" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          <text x="84" y="${y - 16}" font-size="12.5" font-weight="700" fill="#36404D">${SW.esc(r.short)}</text>
+          <text x="84" y="${y}" font-size="10" font-weight="600" fill="${stage >= 2 ? '#166534' : '#92400E'}">
+            ${stage >= 2 ? (consent ? '✓ Gesproken · AVG akkoord' : '✓ Gesproken (2/2)') : (stage === 1 ? '▸ Stel vervolgvraag (1/2)' : '⚠ Eerst in gesprek gaan')}
+          </text>
+          <text x="84" y="${y + 18}" font-size="9.5" font-weight="700" fill="#166534">Kracht ${r.draagkracht}%</text>
+          <text x="144" y="${y + 18}" font-size="9.5" font-weight="700" fill="#92400E">Last ${r.draaglast}%</text>
+          <g transform="translate(132, ${y + 30})">
+            <line x1="-22" y1="0" x2="22" y2="0" stroke="#64748B" stroke-width="2" transform="rotate(${Math.round(tilt * 0.65)})"/>
+            <polygon points="-3.5,8 3.5,8 0,0" fill="#64748B"/>
+          </g>
+          ${linked === 'weigeren' ? `<rect x="176" y="${y + 12}" width="84" height="19" rx="4" fill="#F3F4F6" stroke="#475569" stroke-dasharray="3 2"/><text x="218" y="${y + 25}" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">REGIE BEWAAKT</text>` : ''}
+        </g>`;
+    }).join('');
+
+    const rightCards = targets.map((t, i) => {
+      const y = tgtY[i];
+      const badgeColor = t.kind === 'formal' ? '#3730A3' : (t.kind === 'informal' ? '#0F766E' : '#374151');
+      const ready = !!state.activeResident;
+      return `
+        <g class="svg-hit" data-svg-tgt="${t.id}" tabindex="0" role="button" aria-label="Koppel aan ${SW.esc(t.name)} (${SW.esc(t.tag)})">
+          <rect x="456" y="${y - 26}" width="264" height="52" rx="9" fill="${ready ? '#F6FBFF' : '#FFFFFF'}"
+                stroke="${ready ? '#0E6BA8' : '#B8C2CF'}" stroke-width="${ready ? 2 : 1.5}" ${ready ? 'stroke-dasharray="5 3"' : ''}/>
+          <g transform="translate(480, ${y})">${targetIconSVG(t.icon)}</g>
+          <text x="502" y="${y - 4}" font-size="12" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
+          <text x="502" y="${y + 13}" font-size="10.5" font-weight="700" fill="${badgeColor}">${SW.esc(t.tag)}</text>
+        </g>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 740 374" role="img" aria-label="Interactief prikbord Sociale Kaart Noorderkade">
+      <defs><linearGradient id="g2Cork" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E7D8C3"/><stop offset="100%" stop-color="#D9C5A8"/></linearGradient></defs>
+      <rect x="0" y="0" width="740" height="374" fill="#9A724C"/>
+      <rect x="8" y="8" width="724" height="358" rx="8" fill="url(#g2Cork)"/>
+      <text x="22" y="29" font-size="11.5" font-weight="700" fill="#36404D">BEWONERS (klik om te kiezen)</text>
+      <text x="456" y="29" font-size="11.5" font-weight="700" fill="#36404D">SOCIALE KAART &amp; KEUZERUIMTE</text>
+      <rect x="294" y="14" width="142" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="365" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.regieScore >= 85 ? '#166534' : '#92400E'}">Eigen regie: ${state.regieScore}%</text>
+      ${cords}${leftCards}${rightCards}
+    </svg>`;
+  }
+
+  global.mountGame2 = function mountGame2(root, opts) {
+    let variantIdx = (opts && opts.variantIndex) || 0;
+    let state;
+
+    function initState() {
+      const v = VARIANTS[variantIdx % VARIANTS.length];
+      const seed = (variantIdx + 2) * 211;
+      state = {
+        variant: v,
+        targets: SW.shuffle(TARGETS_BASE, seed),
+        refusalReasons: SW.shuffle(REFUSAL_REASONS, seed + 17),
+        consultStage: {}, // 0, 1, 2
+        consent: {},      // explicit AVG consent for external link
+        activeResident: v.residents[0].id,
+        links: {},
+        refusalReason: '',
+        safetyBlocked: false,
+        regieScore: 100,
+        mistakes: 0,
+        stepErrors: { consult: 0, link: 0, refuse: 0 },
+        banner: { type: 'info', title: 'Betrek eerst elke bewoner (gesprek + vervolgvraag)', text: 'Klik op ‘In gesprek’, stel de verdiepende vraag, vink bij externe koppeling AVG-toestemming aan en koppel daarna op het prikbord.' },
+        hintText: '',
+        showHint: false,
+        completed: false
+      };
+    }
+
+    function rerender() {
+      SW.preserveFocus(root, render);
+    }
+
+    function assignLink(resId, tgtId) {
+      const r = state.variant.residents.find(x => x.id === resId);
+      if (!r) return;
+      const stage = state.consultStage[resId] || 0;
+      if (stage < 2) {
+        state.mistakes++; state.stepErrors.consult++;
+        state.regieScore = Math.max(40, state.regieScore - 15);
+        state.banner = {
+          type: 'warn',
+          title: 'Bewoner nog niet volledig betrokken',
+          text: `${r.name} trekt zich terug: je koppelde voordat je het gesprek én de verdiepende vraag had afgerond.`
+        };
+        state.hintText = 'Rond eerst ‘In gesprek’ én de verdiepende vraag af om de echte wens, privacygrens en draaglast te kennen (B1-K1-W3, KD p. 9).';
+        state.showHint = false;
+        SW.beep('warn');
+        rerender();
+        return;
+      }
+
+      // Explicit AVG consent check when linking to an external facility (NOT required for 'weigeren')
+      if (tgtId !== 'weigeren' && !state.consent[resId]) {
+        state.mistakes++; state.stepErrors.link++;
+        state.banner = {
+          type: 'danger',
+          title: 'AVG-blokkade: toestemming ontbreekt',
+          text: `Je mag ${r.short} niet aan een externe voorziening koppelen zonder eerst expliciet AVG-toestemming te checken.`
+        };
+        state.hintText = 'Vink eerst ‘Toestemming bewoner gecheckt (AVG)’ aan bij de bewoner — óf kies ‘Geen koppeling (gemotiveerd weigeren)’ als de bewoner geen koppeling wil.';
+        state.showHint = false;
+        SW.beep('danger');
+        rerender();
+        return;
+      }
+
+      state.links[resId] = tgtId;
+
+      if (r.conflictTarget && r.conflictTarget === tgtId) {
+        state.mistakes++; state.stepErrors.link++;
+        state.safetyBlocked = true;
+        state.banner = {
+          type: 'danger',
+          title: 'Veiligheids- en privacyblokkade',
+          text: `${r.conflictReason} Herstel deze koppeling voordat je verder kunt.`
+        };
+        state.hintText = r.wrongHint;
+        state.showHint = false;
+        SW.beep('danger');
+      } else {
+        state.safetyBlocked = state.variant.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
+        const targetObj = state.targets.find(t => t.id === tgtId);
+        state.banner = {
+          type: 'ok',
+          title: 'Verbindingslijn geplaatst op het prikbord',
+          text: `${r.short} → ${targetObj ? targetObj.name : tgtId}.${tgtId === 'weigeren' ? ' Kies onderaan een professionele motivatie voor deze weigering.' : ''}`
+        };
+        state.hintText = ''; state.showHint = false;
+        SW.beep('info');
+      }
+      rerender();
+    }
+
+    function render() {
+      const v = state.variant;
+      const linkedCount = Object.keys(state.links).length;
+      const fullyConsulted = v.residents.filter(r => (state.consultStage[r.id] || 0) >= 2).length;
+      const hasRefusalLink = Object.values(state.links).includes('weigeren');
+      const focusedRes = v.residents.find(r => r.id === state.activeResident) || v.residents[0];
+      const fStage = state.consultStage[focusedRes.id] || 0;
+
+      const hintBtnHTML = state.hintText && !state.showHint
+        ? `<button type="button" class="btn btn-sm btn-secondary" id="g2-show-hint">Hint bekijken</button>`
+        : '';
+      const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
+
+      const sidebar = SW.sidebarHTML({
+        kd: 'B1-K1-W3 · KD p. 9–10',
+        variantShort: v.short,
+        briefHTML: v.briefHTML,
+        mistakes: state.mistakes,
+        mistakesId: 'g2-mistakes',
+        retryId: 'g2-retry',
+        steps: [
+          { label: `Bewoners spreken + doorvragen (${fullyConsulted}/3)`, done: fullyConsulted === 3, current: fullyConsulted < 3, errors: state.stepErrors.consult },
+          { label: `AVG-toestemming & koppelen/weigeren (${linkedCount}/3)`, done: linkedCount === 3 && !state.safetyBlocked, blocked: state.safetyBlocked, current: fullyConsulted === 3 && linkedCount < 3, errors: state.stepErrors.link },
+          { label: 'Gemotiveerde weigering onderbouwen', done: hasRefusalLink && state.refusalReason === 'regie', current: hasRefusalLink && state.refusalReason !== 'regie', errors: state.stepErrors.refuse },
+          { label: 'Netwerkkeuzes controleren', done: state.completed, current: linkedCount === 3 && !state.completed, errors: 0 }
+        ],
+        safetyText: 'Betrek altijd eerst de bewoner met een verdiepende vraag. Leg AVG-toestemming vast vóór externe koppeling; geen verplicht informeel traject en ruimte voor gemotiveerde weigering.',
+        terms: [
+          ['Sociale basis', 'Netwerk van buren, vrijwilligers en wijkvoorzieningen in de leefomgeving.'],
+          ['Draagkracht & draaglast', 'Balans tussen wat iemand aankan en de zwaarte van de problemen.'],
+          ['Eigen regie', 'De bewoner beslist zelf mee — en mag een koppeling gemotiveerd weigeren.'],
+          ['AVG-toestemming', 'Gegevens alleen delen of aanmelden na uitdrukkelijk akkoord van de bewoner.']
+        ]
+      });
+
+      root.innerHTML = `
+        <div class="wb-shell">
+          <div class="wb-main">
+            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
+
+            <section class="wb-stage" aria-label="Prikbord Sociale Kaart">
+              <div class="wb-stage-top">
+                <h2 class="wb-stage-title">Werkplek: Prikbord Sociale Kaart (klik direct op het bord of gebruik knoppen)</h2>
+                <span class="pill" id="g2-progress">Gekoppeld: ${linkedCount}/3</span>
+              </div>
+              <div class="svg-box">${renderBoardSVG(v, state.targets, state)}</div>
+
+              <div class="tool-tray" aria-label="Bewonergesprek en directe koppeling">
+                <div class="tool-tray-header">
+                  <strong>Bewoners selecteren &amp; spreken (sleep óf klik)</strong>
+                  <span style="font-size:12.5px;color:var(--text-muted);">Actief: <strong>${SW.esc(focusedRes.name)}</strong></span>
+                </div>
+                <div class="tool-strip">
+                  ${v.residents.map(r => {
+                    const st = state.consultStage[r.id] || 0;
+                    const act = state.activeResident === r.id;
+                    return `<div style="display:flex;gap:5px;align-items:center;padding:6px 8px;border-radius:8px;background:#FFFFFF;border:1.5px solid ${act ? 'var(--info)' : 'var(--border)'};" draggable="${st >= 2}" data-drag-res="${r.id}">
+                      <button type="button" class="btn btn-sm ${st >= 2 ? '' : 'btn-secondary'}" data-consult="${r.id}">${st >= 2 ? '✓' : '💬'} ${st === 0 ? 'In gesprek' : (st === 1 ? 'Doorvragen' : 'Gesproken')}: ${SW.esc(r.short)}</button>
+                      <button type="button" class="btn btn-sm" data-select-res="${r.id}" aria-pressed="${act}">${act ? 'Gekozen' : 'Kies'}</button>
+                    </div>`;
+                  }).join('')}
+                </div>
+
+                <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <strong>${SW.esc(focusedRes.name)}</strong>
+                    <span class="badge-tag">Draagkracht ${focusedRes.draagkracht}% · Draaglast ${focusedRes.draaglast}%</span>
+                  </div>
+                  <p style="margin:4px 0 6px;font-size:13.5px;color:var(--text-muted);">${SW.esc(focusedRes.summary)}</p>
+                  ${fStage >= 1 ? `<div style="font-size:13.5px;background:#F4F9FD;border-left:3px solid var(--info);padding:7px 10px;margin-bottom:6px;">${SW.esc(focusedRes.voice1)}</div>` : ''}
+                  ${fStage === 1 ? `<button type="button" class="btn btn-sm btn-secondary" data-followup="${focusedRes.id}">Verdiepende vraag: ${SW.esc(focusedRes.followUpQ)}</button>` : ''}
+                  ${fStage >= 2 ? `
+                    <div style="font-size:13.5px;background:#ECFDF3;border-left:3px solid var(--ok);padding:7px 10px;margin-bottom:8px;">${SW.esc(focusedRes.voice2)}</div>
+                    <label style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:7px;background:var(--bg);font-size:13px;font-weight:600;cursor:pointer;">
+                      <input type="checkbox" data-consent="${focusedRes.id}" ${state.consent[focusedRes.id] ? 'checked' : ''} style="width:17px;height:17px;">
+                      Toestemming bewoner gecheckt voor externe koppeling (AVG)
+                    </label>` : ''}
+                  ${fStage === 0 ? `<div style="font-size:13px;color:var(--warn);">Klik eerst op <strong>In gesprek: ${SW.esc(focusedRes.short)}</strong> om het eerste verhaal te horen.</div>` : ''}
+                </div>
+
+                <div style="margin-top:10px;">
+                  <strong style="font-size:13px;display:block;margin-bottom:6px;">Koppel ${SW.esc(focusedRes.short)} aan (klik hier of rechts op het SVG-prikbord):</strong>
+                  <div class="tool-strip">
+                    ${state.targets.map(t => {
+                      const isPicked = state.links[focusedRes.id] === t.id;
+                      return `<button type="button" class="tool-chip ${isPicked ? 'active' : ''}" data-pick-tgt="${t.id}" data-drop-tgt="${t.id}" aria-pressed="${isPicked}">
+                        <span>${SW.esc(t.svgName)}</span>
+                        <span class="badge-tag" style="background:rgba(255,255,255,0.85);color:#36404D;">${SW.esc(t.tag)}</span>
+                      </button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            ${hasRefusalLink ? `
+              <section class="card" aria-label="Motivatie bij gemotiveerde weigering">
+                <strong style="font-size:14.5px;">Motivatie bij ‘Geen koppeling (gemotiveerd weigeren)’:</strong>
+                <div class="option-list">
+                  ${state.refusalReasons.map((m, i) => `
+                    <button type="button" class="choice-btn" data-refuse-reason="${m.id}" aria-pressed="${state.refusalReason === m.id}">
+                      <span class="choice-marker">${state.refusalReason === m.id ? '✓' : i + 1}</span>
+                      <span>${SW.esc(m.text)}</span>
+                    </button>`).join('')}
+                </div>
+              </section>` : ''}
+
+            <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="g2-check" ${linkedCount < 3 || state.safetyBlocked ? 'disabled' : ''}>Netwerkkeuzes controleren</button>
+              <span style="font-size:13px;color:var(--text-muted);">${state.safetyBlocked ? '⛔ Herstel eerst de geblokkeerde koppeling.' : 'Koppel of weiger alle 3 de bewoners en controleer.'}</span>
+            </div>
+
+            ${state.completed ? SW.feedbackHTML('ok', 'Oefening 2 afgerond!', 'Alle bewoners zijn eerst betrokken met verdiepende vragen, AVG-toestemming is geborgd, geen verplicht informeel traject opgelegd en de weigering is zorgvuldig gemotiveerd.') : ''}
+          </div>
+
+          <aside class="wb-side" aria-label="Opdracht en voortgang">${sidebar}</aside>
+        </div>
+      `;
+
+      root.querySelectorAll('[data-svg-res]').forEach(el => {
+        const act = () => { state.activeResident = el.getAttribute('data-svg-res'); rerender(); };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      root.querySelectorAll('[data-svg-tgt]').forEach(el => {
+        const act = () => { if (state.activeResident) assignLink(state.activeResident, el.getAttribute('data-svg-tgt')); };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+
+      root.querySelectorAll('[data-consult]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-consult');
+          const cur = state.consultStage[rid] || 0;
+          state.consultStage[rid] = Math.min(2, cur + 1);
+          state.activeResident = rid;
+          state.banner = state.consultStage[rid] === 1
+            ? { type: 'info', title: 'Eerste reactie gehoord (1/2)', text: 'Stel nu de verdiepende vraag om de echte wens, draaglast en grens te ontdekken.' }
+            : { type: 'ok', title: 'Bewoner volledig gesproken (2/2)', text: 'Vink bij externe koppeling AVG-toestemming aan en koppel — of kies gemotiveerd weigeren.' };
+          state.hintText = ''; state.showHint = false;
+          SW.beep('info');
+          rerender();
+        });
+      });
+
+      root.querySelectorAll('[data-followup]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-followup');
+          state.consultStage[rid] = 2;
+          state.banner = { type: 'ok', title: 'Verdiepende vraag gesteld (2/2)', text: 'Je kent nu de precieze wens en grens. Vink bij externe koppeling AVG-toestemming aan en plaats je keuze.' };
+          SW.beep('ok');
+          rerender();
+        });
+      });
+
+      root.querySelectorAll('[data-consent]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          state.consent[chk.getAttribute('data-consent')] = chk.checked;
+          rerender();
+        });
+      });
+
+      root.querySelectorAll('[data-select-res]').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeResident = btn.getAttribute('data-select-res'); rerender(); });
+      });
+
+      root.querySelectorAll('[data-drag-res]').forEach(c => c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', c.getAttribute('data-drag-res'))));
+      root.querySelectorAll('[data-drop-tgt]').forEach(c => {
+        c.addEventListener('dragover', e => e.preventDefault());
+        c.addEventListener('drop', e => {
+          e.preventDefault();
+          const rid = e.dataTransfer.getData('text/plain');
+          const tid = c.getAttribute('data-drop-tgt');
+          if (rid && tid) assignLink(rid, tid);
+        });
+      });
+
+      root.querySelectorAll('[data-pick-tgt]').forEach(btn => {
+        btn.addEventListener('click', () => { if (state.activeResident) assignLink(state.activeResident, btn.getAttribute('data-pick-tgt')); });
+      });
+
+      root.querySelectorAll('[data-refuse-reason]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mid = btn.getAttribute('data-refuse-reason');
+          const mObj = REFUSAL_REASONS.find(x => x.id === mid);
+          if (mObj && mObj.unsafe) {
+            state.mistakes++; state.stepErrors.refuse++;
+            state.safetyBlocked = true;
+            state.banner = { type: 'danger', title: 'Veiligheids- en AVG-blokkade', text: 'Een naam toch informeel doorgeven na weigering schendt de AVG en het zelfbeschikkingsrecht. Kies een passende motivatie.' };
+            state.hintText = 'Respecteer de weigering, leg de afspraak feitelijk vast en blijf laagdrempelig bereikbaar.';
+            state.showHint = false;
+            SW.beep('danger');
+          } else {
+            state.refusalReason = mid;
+            state.safetyBlocked = v.residents.some(res => res.conflictTarget && state.links[res.id] === res.conflictTarget);
+            state.banner = { type: 'info', title: 'Motivatie gekozen', text: 'Klik op ‘Netwerkkeuzes controleren’ zodra alle drie de bewoners zijn geplaatst.' };
+          }
+          rerender();
+        });
+      });
+
+      const hintBtn = root.querySelector('#g2-show-hint');
+      if (hintBtn) hintBtn.addEventListener('click', () => { state.showHint = true; rerender(); });
+
+      root.querySelector('#g2-check').addEventListener('click', () => {
+        if (state.safetyBlocked) return;
+        const wrongRes = v.residents.find(r => state.links[r.id] !== r.correctTarget);
+        if (wrongRes) {
+          state.mistakes++; state.stepErrors.link++;
+          state.activeResident = wrongRes.id;
+          state.banner = { type: 'warn', title: `Keuze bij ${wrongRes.short} past nog niet`, text: `De lijn sluit niet aan op draagkracht/draaglast of de uitgesproken wens van ${wrongRes.name}. Pas de keuze aan.` };
+          state.hintText = wrongRes.wrongHint; state.showHint = false;
+          SW.beep('warn');
+        } else if (state.refusalReason !== 'regie') {
+          state.mistakes++; state.stepErrors.refuse++;
+          state.banner = { type: 'warn', title: 'Motivatie bij weigering onvoldoende', text: 'Onderbouw de weigering met behoud van eigen regie en laagdrempelige bereikbaarheid.' };
+          state.hintText = 'Kies de motivatie waarin je eigen regie respecteert, AVG-veilig noteert en bereikbaar blijft.';
+          state.showHint = false;
+          SW.beep('warn');
+        } else {
+          state.completed = true;
+          state.banner = { type: 'ok', title: 'Sociale Kaart klopt volledig!', text: 'Alle bewoners zijn betrokken met verdiepende vragen, AVG-toestemming is geborgd en de keuzes sluiten aan.' };
+          state.hintText = ''; state.showHint = false;
+          SW.beep('ok');
+          SW.saveProgress('game2', { done: true, mistakes: state.mistakes, variant: v.id });
+          if (opts && opts.onComplete) opts.onComplete();
+        }
+        rerender();
+      });
+
+      root.querySelector('#g2-retry').addEventListener('click', () => {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        initState();
+        render();
+      });
+    }
+
+    initState();
+    render();
+
+    return {
+      help: {
+        steps: [
+          'Klik bij elke bewoner op ‘In gesprek’ én stel de verdiepende vraag om de echte wens en grens te horen.',
+          'Vink bij externe koppeling expliciet AVG-toestemming aan (bij gemotiveerd weigeren is dat niet nodig).',
+          'Koppel via klikken op het prikbord of slepen, en onderbouw een gemotiveerde weigering.',
+          'Klik op ‘Netwerkkeuzes controleren’ en herstel eventuele knelpunten.'
+        ],
+        terms: [
+          ['Sociale basis', 'Het netwerk van buren, vrijwilligers en wijkvoorzieningen in de leefomgeving.'],
+          ['Sociale kaart', 'Overzicht van formele en informele voorzieningen en instanties in de wijk.'],
+          ['Draagkracht & draaglast', 'Balans tussen wat iemand aankan en de zwaarte van de problemen.'],
+          ['AVG-toestemming', 'Persoonsgegevens nooit delen of iemand aanmelden zonder uitdrukkelijk akkoord.']
+        ],
+        agreements: [
+          'Geen verplicht informeel traject: bij hoge draaglast of acute schulden mag je direct formeel verwijzen.',
+          'AVG-afspraak Noorderkade: deel nooit persoonsgegevens zonder uitdrukkelijke toestemming.'
+        ]
+      }
+    };
+  };
+})(window);
+</script>
+  <script>
+    (function () {
+      SW.initEmbed();
+      SW.initSoundToggle(document.getElementById('btn-sound'));
+      const drawer = document.getElementById('help-drawer');
+      const helpBtn = document.getElementById('btn-help');
+      SW.initHelpToggle(helpBtn, drawer);
+      const api = window.mountGame2(document.getElementById('game-root'), {
+        logoUrl: window.COLLEGE_LOGO_URL
+      });
+      if (api && api.help) SW.renderHelpContent(drawer, api.help);
+    })();
+  </script>
+</body>
+</html>

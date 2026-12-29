@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
+  <title>Oefening 3: Buurtplan-tafel Noorderkade | MBO College West – KD 23384 Sociaal werk</title>
+  
+  
+  
+  <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
+:root {
+  --text: #36404D;
+  --text-muted: #5A6675;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-warm: #FCFBF9;
+  --border: #D9DFE7;
+  --border-strong: #B8C2CF;
+  --primary: #E4002B;
+  --primary-hover: #C10D1A;
+  --logo-red: #ED1A3B;
+
+  /* Vaktechnische / functionele statuskleuren (gescheiden van merkkleuren) */
+  --info: #0E6BA8;
+  --info-bg: #EBF5FB;
+  --info-border: #89C2E6;
+  --ok: #166534;
+  --ok-bg: #ECFDF3;
+  --ok-border: #86EFAC;
+  --warn: #92400E;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FCD34D;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 6px rgba(22, 42, 64, 0.06), 0 1px 2px rgba(22, 42, 64, 0.04);
+  --shadow-md: 0 8px 22px rgba(22, 42, 64, 0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--info); }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Header */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 20px;
+  position: relative;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(22, 42, 64, 0.05);
+}
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.header-meta { display: flex; flex-direction: column; min-width: 0; }
+.header-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Pills & Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pill-kd { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+.badge-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.badge-formal { background: #EEF2FF; border-color: #C7D2FE; color: #3730A3; }
+.badge-informal { background: #ECFEFF; border-color: #A5F3FC; color: #155E75; }
+.badge-refuse { background: #F3F4F6; border-color: #D1D5DB; color: #374151; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.btn:hover:not(:disabled) {
+  background: #EDF1F6;
+  border-color: #8E9CB0;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #DCEEF9;
+  border-color: var(--info);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 14px 20px 28px;
+}
+
+/* Oefenwerkplaats 2/3 + 1/3 Shell */
+.wb-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.wb-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+/* 3-tier Live Feedback Banner (always top of workbench!) */
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--info-border);
+  background: var(--info-bg);
+  color: #0C4A6E;
+  box-shadow: var(--shadow);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.live-banner-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.live-banner-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+.live-banner-danger {
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  border-left-width: 6px;
+  color: var(--danger);
+}
+
+.live-banner-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.live-banner-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.85);
+}
+.live-banner-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.live-banner-text {
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+/* Workbench Stage & Tool Tray */
+.wb-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px 14px;
+}
+
+.wb-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-stage-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.svg-box {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #F6F8FB;
+}
+
+.svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Interactive SVG elements & Functional Animations */
+.svg-hit {
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, opacity 0.18s ease;
+}
+.svg-hit:hover {
+  filter: drop-shadow(0 3px 6px rgba(14, 107, 168, 0.28));
+}
+.svg-hit:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+.svg-bar-anim {
+  transition: height 0.35s ease, y 0.35s ease, width 0.3s ease, fill 0.22s ease;
+}
+
+.svg-cord {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: cordDraw 0.35s ease-out;
+}
+@keyframes cordDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-pulse {
+  animation: softPulse 1.9s ease-in-out infinite;
+}
+@keyframes softPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.55; }
+}
+
+/* Tool Tray below SVG (Oefenwerkplaats style) */
+.tool-tray {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+}
+
+.tool-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tool-chip:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F3F9FD;
+}
+.tool-chip[aria-pressed="true"], .tool-chip.active {
+  border-color: var(--info);
+  background: var(--info);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(14, 107, 168, 0.25);
+}
+
+/* Sidebar: Opdracht, Checklist, Safety, Vaktaal */
+.side-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.side-brief {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+.term-dotted {
+  border-bottom: 2px dotted var(--warn);
+  font-weight: 600;
+  cursor: help;
+}
+
+.step-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  font-size: 13.5px;
+}
+.step-item.is-current {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.step-item.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.step-item.is-blocked {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.step-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.step-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.step-item.is-done .step-box {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+.step-item.is-blocked .step-box {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+.progress-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ok);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.safety-card {
+  padding: 11px 13px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 13px;
+}
+.safety-card strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+
+details.vaktaal-acc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+details.vaktaal-acc summary {
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--info);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.vaktaal-acc summary::-webkit-details-marker { display: none; }
+details.vaktaal-acc ul {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+}
+details.vaktaal-acc li + li { margin-top: 5px; }
+
+/* Choices, Segmented controls, Steppers */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F5FAFD;
+}
+.choice-btn[aria-pressed="true"], .choice-btn.selected {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.choice-btn.is-struck {
+  border-color: var(--danger-border);
+  background: #FFF5F5;
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.choice-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.choice-btn[aria-pressed="true"] .choice-marker,
+.choice-btn.selected .choice-marker {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg-btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+.seg-btn:hover { border-color: var(--info); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+}
+.stepper button:hover:not(:disabled) { background: #EDF1F6; border-color: var(--info); }
+.stepper-val {
+  min-width: 68px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Source sorting columns (Game 4) */
+.sort-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Inline Help Drawer */
+.help-drawer {
+  background: var(--surface);
+  border: 1.5px solid var(--info-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.help-drawer h3 { margin: 0 0 6px; font-size: 14px; color: var(--info); }
+.help-drawer ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.help-drawer li + li { margin-top: 4px; }
+
+/* Menu Hero (Oefenwerkplaats SVG Hero without heavy bitmap) */
+.menu-hero-wb {
+  background: linear-gradient(135deg, #1E2E3E 0%, #2A4359 55%, #22384C 100%);
+  color: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.menu-hero-copy {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #CFE2F3;
+}
+.menu-hero-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.menu-hero-copy h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.18;
+  font-weight: 700;
+}
+.menu-hero-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #DCE8F2;
+  max-width: 540px;
+}
+.menu-hero-art {
+  background: #1B2B3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.menu-hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.peek-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.peek-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.10);
+  color: #FFFFFF;
+  cursor: pointer;
+  min-width: 82px;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+.peek-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+  border-color: #FFFFFF;
+}
+.peek-btn svg { width: 66px; height: 38px; display: block; border-radius: 5px; }
+.peek-btn span { font-size: 11.5px; font-weight: 700; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.game-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #2A4A63;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.game-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.game-tile-exam {
+  border-top-color: var(--primary);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F8 100%);
+}
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.game-tile h3 { margin: 6px 0 4px; font-size: 17px; }
+.game-tile p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Phase tabs in Praktijkproef */
+.phase-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.phase-tab {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.phase-tab.active { border-color: var(--info); background: var(--info-bg); color: var(--info); }
+.phase-tab.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+
+/* Feedback box (secondary inline alerts) */
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.feedback-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
+.feedback-info { background: var(--info-bg); border-color: var(--info-border); color: #0C4A6E; }
+.feedback-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.feedback-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.feedback-danger { background: var(--danger-bg); border: 2px solid var(--danger); border-left-width: 6px; color: var(--danger); }
+
+/* Certificate */
+.cert-sheet {
+  background: #FFFFFF;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-md);
+}
+.cert-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.cert-title { margin: 0; font-size: 24px; font-weight: 700; }
+.cert-subtitle { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 14px 0;
+}
+.cert-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.cert-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+.cert-score-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.cert-score-num { font-size: 26px; }
+.cert-criteria {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.cert-criteria th, .cert-criteria td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.cert-criteria th { background: var(--bg); font-weight: 700; }
+
+/* Footer */
+.app-footer {
+  max-width: 1260px;
+  margin: 14px auto 0;
+  padding: 12px 20px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Embed mode (?embed=true or inside iframe) */
+body.is-embedded .app-footer,
+body.is-embedded .hide-in-embed { display: none !important; }
+body.is-embedded .app-header { padding: 7px 14px; }
+body.is-embedded .app-main { padding: 10px 14px 16px; }
+
+/* Responsive (Tablet & Mobile) */
+@media (max-width: 980px) {
+  .wb-shell { grid-template-columns: 1fr; }
+  .menu-hero-wb { grid-template-columns: 1fr; }
+  .sort-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .app-header { padding: 8px 12px; }
+  .app-main { padding: 10px 12px; }
+  .college-logo { height: 38px; }
+  .header-title { font-size: 16px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print / PDF (Canvas inlevering) */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  .app-header, .app-footer, .no-print, .phase-bar, .help-drawer, .wb-shell {
+    display: none !important;
+  }
+  body.print-cert-only .non-cert-section { display: none !important; }
+  .app-main { max-width: none; padding: 0; margin: 0; }
+  .cert-sheet {
+    box-shadow: none !important;
+    border: 2px solid #36404D !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-input {
+    border: none !important;
+    border-bottom: 1px solid #36404D !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .print-hide-note { display: none !important; }
+  .college-logo {
+    height: 48px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">
+          <img src="data:image/png;base64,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" alt="MBO College West – ROC van Amsterdam" class="college-logo">
+        </div>
+        <div class="header-meta">
+          <span class="header-kicker">MBO College West · KD 23384 Sociaal werk · 25958 Sociaal werker (mbo-4)</span>
+          <h1 class="header-title">Oefening 3: Buurtplan-tafel Noorderkade</h1>
+        </div>
+      </div>
+      <div class="header-tools">
+        <span class="pill">Richttijd: 5–10 min</span>
+        <button type="button" class="btn btn-sm" id="btn-sound" aria-pressed="false"></button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-help" aria-expanded="false" aria-controls="help-drawer">Hulp &amp; vaktaal</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside id="help-drawer" class="help-drawer" hidden aria-label="Hulp en vaktaal"></aside>
+    <div id="game-root"></div>
+  </main>
+
+  <footer class="app-footer">
+    <span>MBO College West – ROC van Amsterdam · KD 23384 (Gewijzigd 2024) · Profiel P1 Sociaal werker (25958, niveau 4)</span>
+    <span>Alleen fictieve oefengegevens · B1-K1-W2 (p. 8–9) & W5 (p. 11)</span>
+  </footer>
+
+  <script>window.COLLEGE_LOGO_URL = "data:image/png;base64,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";</script>
+  <script>/* Shared Oefenwerkplaats engine utilities for KD 23384 Sociaal werk – MBO College West */
+(function (global) {
+  'use strict';
+
+  const SW = {
+    soundEnabled: false,
+    audioCtx: null,
+    storageKey: 'kd23384_rocva_west_progress_v2',
+
+    initEmbed() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = inIframe || params.get('embed') === 'true';
+      if (isEmbed) document.body.classList.add('is-embedded');
+      return isEmbed;
+    },
+
+    initSoundToggle(btn) {
+      if (!btn) return;
+      const update = () => {
+        btn.setAttribute('aria-pressed', String(SW.soundEnabled));
+        btn.innerHTML = SW.soundEnabled
+          ? '<span aria-hidden="true">🔊</span> Geluid: Aan'
+          : '<span aria-hidden="true">🔇</span> Geluid: Uit';
+      };
+      btn.addEventListener('click', () => {
+        SW.soundEnabled = !SW.soundEnabled;
+        update();
+        if (SW.soundEnabled) SW.beep('info');
+      });
+      update();
+    },
+
+    beep(kind) {
+      if (!SW.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!SW.audioCtx) SW.audioCtx = new AudioCtx();
+        const ctx = SW.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'danger') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.11);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (kind === 'warn') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(330, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        }
+      } catch (e) { /* ignore audio errors */ }
+    },
+
+    shuffle(arr, seed) {
+      const copy = arr.slice();
+      let s = typeof seed === 'number' ? seed : (Date.now() % 9973);
+      const rand = () => {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        return s / 4294967296;
+      };
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    },
+
+    esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+
+    loadProgress() {
+      try {
+        const raw = localStorage.getItem(SW.storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = SW.loadProgress();
+        cur[gameId] = Object.assign({ updatedAt: new Date().toISOString() }, data);
+        localStorage.setItem(SW.storageKey, JSON.stringify(cur));
+      } catch (e) { /* ignore storage restrictions */ }
+    },
+
+    /* Capture and restore keyboard focus across re-renders */
+    preserveFocus(root, renderFn) {
+      const active = document.activeElement;
+      let selector = null;
+      if (active && root.contains(active)) {
+        if (active.id) selector = '#' + CSS.escape(active.id);
+        else {
+          for (const attr of active.attributes) {
+            if (attr.name.startsWith('data-') && attr.value) {
+              selector = `[${attr.name}="${CSS.escape(attr.value)}"]`;
+              break;
+            }
+          }
+        }
+      }
+      renderFn();
+      if (selector) {
+        const next = root.querySelector(selector);
+        if (next && !next.disabled) next.focus({ preventScroll: true });
+      }
+    },
+
+    /* 3-tier top live banner */
+    bannerHTML(type, title, text, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: '▸' };
+      const cls = type === 'ok' ? 'live-banner-ok'
+        : type === 'warn' ? 'live-banner-warn'
+        : type === 'danger' ? 'live-banner-danger' : '';
+      const actions = (opts && opts.actionsHTML) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">${opts.actionsHTML}</div>` : '';
+      return `<div class="live-banner ${cls}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <div class="live-banner-body">
+          <span class="live-banner-icon" aria-hidden="true">${icons[type] || '▸'}</span>
+          <div>
+            <div class="live-banner-title">${SW.esc(title)}</div>
+            <div class="live-banner-text">${text}</div>
+          </div>
+        </div>
+        ${actions}
+      </div>`;
+    },
+
+    /* Compact right-hand sidebar builder (Opdracht + Checklist + Veiligheid + Vaktaal) */
+    sidebarHTML(cfg) {
+      const doneCnt = cfg.steps.filter(s => s.done).length;
+      const pct = Math.round((doneCnt / Math.max(1, cfg.steps.length)) * 100);
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="pill pill-kd">${SW.esc(cfg.kd)}</span>
+            <span class="pill">${SW.esc(cfg.variantShort)}</span>
+          </div>
+          <div class="side-kicker">Opdracht</div>
+          <p class="side-brief">${cfg.briefHTML}</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div class="side-kicker" style="margin:0;">Voortgang</div>
+            <strong style="font-size:13.5px;">${doneCnt} / ${cfg.steps.length}</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <ul class="step-list">
+            ${cfg.steps.map((s, i) => {
+              const cls = s.blocked ? 'is-blocked' : (s.done ? 'is-done' : (s.current ? 'is-current' : ''));
+              const sym = s.blocked ? '!' : (s.done ? '✓' : (i + 1));
+              const errBadge = s.errors > 0 ? `<span class="pill pill-warn" style="padding:1px 7px;font-size:11.5px;">${s.errors} fout${s.errors > 1 ? 'en' : ''}</span>` : '';
+              return `<li class="step-item ${cls}">
+                <span class="step-left"><span class="step-box" aria-hidden="true">${sym}</span><span>${SW.esc(s.label)}</span></span>
+                ${errBadge}
+              </li>`;
+            }).join('')}
+          </ul>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="${SW.esc(cfg.mistakesId || 'mistakes-pill')}">Fouten: ${cfg.mistakes}</span>
+            <button type="button" class="btn btn-sm" id="${SW.esc(cfg.retryId)}">Opnieuw (nieuwe variant)</button>
+          </div>
+        </div>
+
+        <div class="safety-card" role="note">
+          <strong>⚠ Veiligheid &amp; norm</strong>
+          <span>${SW.esc(cfg.safetyText)}</span>
+        </div>
+
+        <details class="vaktaal-acc">
+          <summary><span>Vaktaal &amp; fictieve afspraken</span><span aria-hidden="true">▾</span></summary>
+          <ul>
+            ${cfg.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}
+          </ul>
+        </details>
+      `;
+    },
+
+    feedbackHTML(type, title, body, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: 'ℹ' };
+      const extra = (opts && opts.actionsHTML) ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">${opts.actionsHTML}</div>` : '';
+      return `<div class="feedback feedback-${type}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <span class="feedback-icon" aria-hidden="true">${icons[type] || 'ℹ'}</span>
+        <div><strong>${SW.esc(title)}</strong><div>${body}</div>${extra}</div>
+      </div>`;
+    },
+
+    initHelpToggle(btn, drawer) {
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    },
+
+    renderHelpContent(drawer, config) {
+      if (!drawer) return;
+      drawer.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong>Hulp, stappenplan &amp; vaktaal (je voortgang blijft bewaard)</strong>
+          <button type="button" class="btn btn-sm" data-close-help>Sluiten</button>
+        </div>
+        <div class="help-grid">
+          <div><h3>Stappenplan</h3><ul>${config.steps.map(s => `<li>${SW.esc(s)}</li>`).join('')}</ul></div>
+          <div><h3>Vaktaal</h3><ul>${config.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}</ul></div>
+          <div><h3>Fictieve samenwerkingsafspraken</h3><ul>${config.agreements.map(a => `<li>${SW.esc(a)}</li>`).join('')}</ul></div>
+        </div>
+      `;
+      const closeBtn = drawer.querySelector('[data-close-help]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          drawer.hidden = true;
+          const toggle = document.getElementById('btn-help');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+  };
+
+  global.SW = SW;
+})(window);
+</script>
+  <script>/* Oefening 3: Buurtplan-tafel Noorderkade (B1-K1-W2 p. 8-9; B1-K1-W5 p. 11) – Oefenwerkplaats v3 */
+(function (global) {
+  'use strict';
+
+  const VARIANTS = [
+    {
+      id: 'A',
+      short: 'Variant A · € 1.200 · max 40',
+      twistBadge: 'Wending: Kinderhoek verplicht + krappe begroting',
+      briefHTML: 'Stel aan de Buurtplan-tafel samen met bewoners een haalbaar en veilig buurtplan op voor 6 bijeenkomsten in De Kade. Bewaak <span class="term-dotted" title="Bewoners houden zelf zeggenschap en uitvoeringsrollen; jij faciliteert">eigen regie</span>, herverdeel het krappe budget binnen <strong>€ 1.200</strong> en houd de zaallimiet (<strong>max. 40 pers.</strong>) aan.',
+      budgetMax: 1200,
+      capMax: 40,
+      needLabel: 'Bewonerswens: gezamenlijke maaltijd + post-/budgethoek, mét kinderhoek (min. € 200) zodat ouders kunnen komen.',
+      requiredItem: 'kinderhoek',
+      requiredItemLabel: 'Kinderhoek / oppas (gevraagd door ouders)',
+      agreementsText: 'Fictieve samenwerkingsafspraak De Kade: zaalhuur is € 0 i.p.v. € 350 wanneer bewoners mede-organiseren.',
+      items: [
+        { id: 'catering', label: 'Ingrediënten & koffie (6x)', step: 50, min: 150, max: 650, init: 550, minNeeded: 300 },
+        { id: 'materiaal', label: 'Materialen & meertalige flyers', step: 50, min: 50, max: 400, init: 350, minNeeded: 150 },
+        { id: 'kinderhoek', label: 'Kinderhoek / oppasbegeleiding', step: 50, min: 0, max: 400, init: 0, minNeeded: 200 },
+        { id: 'onvoorzien', label: 'Onvoorzien & borging', step: 50, min: 0, max: 300, init: 250, minNeeded: 100 }
+      ]
+    },
+    {
+      id: 'B',
+      short: 'Variant B · € 900 · max 28',
+      twistBadge: 'Wending: Rolstoelopstelling verlaagt zaallimiet naar 28',
+      briefHTML: 'Nieuwe praktijkwending in De Kade: door brede rolstoelpaden daalt de zaallimiet naar <strong>max. 28 pers.</strong> en het budget naar <strong>€ 900</strong>. Herverdeel posten zodat vervoershulp past en bewaar sterke <span class="term-dotted" title="Ondersteunen zonder alles over te nemen">eigen regie</span>.',
+      budgetMax: 900,
+      capMax: 28,
+      needLabel: 'Bewonerswens: ontmoetingsmiddag met grote-letter-uitnodiging en vervoers-/loopmaatjes (min. € 150).',
+      requiredItem: 'vervoer',
+      requiredItemLabel: 'Vervoers-/loopmaatjes & toegankelijkheid',
+      agreementsText: 'Fictieve samenwerkingsafspraak De Kade: zaalhuur is € 0 i.p.v. € 350 bij mede-organisatie door bewonerscommissie.',
+      items: [
+        { id: 'catering', label: 'Koffie, thee & lunch (6x)', step: 50, min: 150, max: 500, init: 450, minNeeded: 250 },
+        { id: 'materiaal', label: 'Grote-letter flyers & spelmateriaal', step: 50, min: 50, max: 350, init: 250, minNeeded: 100 },
+        { id: 'vervoer', label: 'Vervoershulp & toegankelijkheid', step: 50, min: 0, max: 350, init: 0, minNeeded: 150 },
+        { id: 'onvoorzien', label: 'Onvoorzien & borging', step: 50, min: 0, max: 250, init: 200, minNeeded: 50 }
+      ]
+    },
+    {
+      id: 'C',
+      short: 'Variant C · € 1.350 · max 45',
+      twistBadge: 'Wending: Avondsluiting 21.00 u + geluidsafspraak buren',
+      briefHTML: 'Nieuwe praktijkwending in Noorderkade: jongeren organiseren een sport- en muziekavond tot 21.00 uur met geluidsafspraken. Budgetplafond <strong>€ 1.350</strong>, zaallimiet <strong>max. 45 pers.</strong> Herverdeel het budget bewust en borg <span class="term-dotted" title="Jongeren organiseren mee; jij faciliteert">eigen regie</span>.',
+      budgetMax: 1350,
+      capMax: 45,
+      needLabel: 'Bewonerswens: jongeren organiseren mee, met sport-/muziekmateriaal (min. € 350) en heldere huisregels.',
+      requiredItem: 'sport_muziek',
+      requiredItemLabel: 'Sport- & muziekmateriaal (door jongeren gekozen)',
+      agreementsText: 'Fictieve samenwerkingsafspraak De Kade: zaalhuur is € 0 i.p.v. € 350 als jongeren en sociaal werker samen beheerafspraken tekenen.',
+      items: [
+        { id: 'catering', label: 'Gezonde snacks & drinken (6x)', step: 50, min: 150, max: 550, init: 500, minNeeded: 200 },
+        { id: 'materiaal', label: 'Promotie & huisregelborden', step: 50, min: 50, max: 350, init: 300, minNeeded: 100 },
+        { id: 'sport_muziek', label: 'Sport- & muziekmateriaal (huur)', step: 50, min: 0, max: 600, init: 0, minNeeded: 350 },
+        { id: 'onvoorzien', label: 'Onvoorzien & borging', step: 50, min: 0, max: 350, init: 300, minNeeded: 100 }
+      ]
+    }
+  ];
+
+  const TASKS = [
+    { id: 't_werving', short: 'Werving', label: 'Uitnodigingen rondbrengen & buren enthousiasmeren', ideal: 'bewoners', desc: 'Vergroot eigenaarschap en bereik in de straat.' },
+    { id: 't_gastheer', short: 'Ontvangst', label: 'Koffie/ontvangst & sfeer tijdens bijeenkomst', ideal: 'bewoners', desc: 'Laagdrempelige taak die bewoners zelf goed kunnen trekken.' },
+    { id: 't_zaal', short: 'Zaal/Brand', label: 'Sleutelbeheer, zaalrooster & brandveiligheidscheck', ideal: 'partner', desc: 'Valt onder de fictieve samenwerkingsafspraak met Buurthuis De Kade.' },
+    { id: 't_regie', short: 'Proces/€', label: 'Proces bewaken, budgetverantwoording & escalatie', ideal: 'sociaal_werker', desc: 'Professionele verantwoordelijkheid: faciliteren zonder overnemen.' }
+  ];
+
+  const ROLES = [
+    { id: 'bewoners', label: 'Bewoners' },
+    { id: 'partner', label: 'Netwerkpartner' },
+    { id: 'sociaal_werker', label: 'Sociaal werker' }
+  ];
+
+  const SAFETY_CHECKS = [
+    { id: 'brand', label: 'Nooduitgang vrij, EHBO-koffer aanwezig & zaallimiet bewaken' },
+    { id: 'avg', label: 'AVG-afspraak: vooraf toestemming foto’s & geen open persoonslijsten' },
+    { id: 'huisregels', label: 'Samen opgestelde omgangs- en veiligheidsregels zichtbaar ophangen' }
+  ];
+
+  function calcMetrics(v, state) {
+    const hallCost = state.useAgreement ? 0 : 350;
+    const itemsSum = v.items.reduce((acc, it) => acc + (state.costs[it.id] || 0), 0);
+    const totalBudget = hallCost + itemsSum;
+
+    const swTasks = Object.values(state.tasks).filter(r => r === 'sociaal_werker').length;
+    const bewTasks = Object.values(state.tasks).filter(r => r === 'bewoners').length;
+    let regie = 50;
+    if (state.tasks.t_werving === 'bewoners') regie += 20;
+    if (state.tasks.t_gastheer === 'bewoners') regie += 20;
+    if (state.tasks.t_regie === 'sociaal_werker') regie += 10;
+    if (state.tasks.t_regie === 'bewoners') regie -= 25;
+    if (swTasks >= 3) regie -= 35;
+    if (bewTasks === 0) regie -= 30;
+    regie = Math.max(10, Math.min(100, regie));
+
+    let draagvlak = 40;
+    const reqCost = state.costs[v.requiredItem] || 0;
+    const reqSpec = v.items.find(i => i.id === v.requiredItem);
+    if (reqSpec && reqCost >= reqSpec.minNeeded) draagvlak += 25;
+    if (state.tasks.t_werving === 'bewoners') draagvlak += 15;
+    if (state.tasks.t_zaal === 'partner') draagvlak += 10;
+    if (state.useAgreement) draagvlak += 10;
+    if (totalBudget > v.budgetMax) draagvlak -= 20;
+    draagvlak = Math.max(10, Math.min(100, draagvlak));
+
+    const capUnsafe = state.plannedPeople > v.capMax;
+    const safetyMissing = SAFETY_CHECKS.filter(s => !state.safety[s.id]).length;
+    const isSafe = !capUnsafe && safetyMissing === 0;
+
+    // Live table voice reacting directly to current task allocation
+    let tableVoice = 'Bewoners: “Fijne verdeling, wij pakken werving en ontvangst op!”';
+    let tableTone = '#166534';
+    if (state.tasks.t_regie === 'bewoners') {
+      tableVoice = 'Bewoners: “Budgetverantwoording en escalatie zijn ons echt te zwaar!”';
+      tableTone = '#991B1B';
+    } else if (swTasks >= 3) {
+      tableVoice = 'Bewoners: “Als jij bijna alles zelf doet, voelt het niet als ons plan.”';
+      tableTone = '#92400E';
+    } else if (state.tasks.t_zaal !== 'partner') {
+      tableVoice = 'Beheerder De Kade: “Sleutelbeheer en brandcheck horen bij ons.”';
+      tableTone = '#92400E';
+    } else if (bewTasks < 2) {
+      tableVoice = 'Bewoners: “Wij kunnen prima helpen met uitnodigen en ontvangst!”';
+      tableTone = '#0E6BA8';
+    }
+
+    return { hallCost, totalBudget, regie, draagvlak, capUnsafe, safetyMissing, isSafe, swTasks, tableVoice, tableTone };
+  }
+
+  function renderRoomSVG(v, state, m) {
+    const budgetRatio = Math.min(1.15, m.totalBudget / v.budgetMax);
+    const budgetOver = m.totalBudget > v.budgetMax;
+    const budgetColor = budgetOver ? '#991B1B' : (budgetRatio > 0.9 ? '#B45309' : '#166534');
+    const regieColor = m.regie >= 75 ? '#166534' : (m.regie >= 50 ? '#B45309' : '#991B1B');
+    const residentsActive = m.regie >= 70;
+    const swOverloaded = m.swTasks >= 3;
+
+    const seatSlots = Math.min(16, Math.ceil(state.plannedPeople / 4));
+    const maxSafeSlots = Math.floor(v.capMax / 4);
+    let chairsSVG = '';
+    for (let i = 0; i < seatSlots; i++) {
+      const col = i % 8;
+      const row = Math.floor(i / 8);
+      const cx = 42 + col * 28;
+      const cy = 282 + row * 24;
+      const overChair = (i + 1) > maxSafeSlots;
+      chairsSVG += `<rect x="${cx}" y="${cy}" width="18" height="14" rx="4" fill="${overChair ? '#DC2626' : '#0E6BA8'}" stroke="#FFFFFF" stroke-width="1.2"/>`;
+    }
+
+    const chipCoords = { bewoners: [], partner: [], sociaal_werker: [] };
+    TASKS.forEach(t => chipCoords[state.tasks[t.id]].push(t.short));
+    function renderChips(list, startX, y, fill) {
+      return list.map((lbl, idx) => `
+        <rect x="${startX + idx * 62}" y="${y}" width="58" height="18" rx="4" fill="${fill}"/>
+        <text x="${startX + idx * 62 + 29}" y="${y + 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">${SW.esc(lbl)}</text>`).join('');
+    }
+
+    return `<svg viewBox="0 0 740 358" role="img" aria-label="Interactieve zaalopstelling Buurthuis De Kade, tafelreactie en begrotingsklapper">
+      <defs>
+        <linearGradient id="g3Floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6EFE6"/><stop offset="100%" stop-color="#EBDCC9"/></linearGradient>
+        <linearGradient id="g3Table" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D7B38A"/><stop offset="100%" stop-color="#BC9163"/></linearGradient>
+      </defs>
+
+      <rect x="0" y="0" width="480" height="358" fill="url(#g3Floor)"/>
+      <rect x="10" y="10" width="460" height="338" rx="10" fill="none" stroke="#B69B7D" stroke-width="2"/>
+
+      <g class="svg-hit" data-svg-safety="huisregels" tabindex="0" role="button" aria-label="Huisregels-poster ophangen" aria-pressed="${state.safety.huisregels}">
+        <rect x="22" y="18" width="128" height="42" rx="7" fill="${state.safety.huisregels ? '#ECFDF3' : '#FFFFFF'}" stroke="${state.safety.huisregels ? '#166534' : '#B45309'}" stroke-width="1.8" ${state.safety.huisregels ? '' : 'stroke-dasharray="4 3"'}/>
+        <text x="86" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Huisregels-poster</text>
+        <text x="86" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="${state.safety.huisregels ? '#166534' : '#92400E'}">${state.safety.huisregels ? '✓ Zichtbaar op wand' : 'Klik om op te hangen'}</text>
+      </g>
+
+      <g class="svg-hit" data-svg-safety="avg" tabindex="0" role="button" aria-label="AVG-fotobordje borgen" aria-pressed="${state.safety.avg}">
+        <rect x="160" y="18" width="132" height="42" rx="7" fill="${state.safety.avg ? '#ECFDF3' : '#FFFFFF'}" stroke="${state.safety.avg ? '#166534' : '#B45309'}" stroke-width="1.8" ${state.safety.avg ? '' : 'stroke-dasharray="4 3"'}/>
+        <text x="226" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">AVG-fototoestemming</text>
+        <text x="226" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="${state.safety.avg ? '#166534' : '#92400E'}">${state.safety.avg ? '✓ AVG geborgd' : 'Klik om te borgen'}</text>
+      </g>
+
+      <g class="svg-hit" data-svg-safety="brand" tabindex="0" role="button" aria-label="Nooduitgang en EHBO controleren" aria-pressed="${state.safety.brand}">
+        <rect x="302" y="18" width="156" height="42" rx="7" fill="${state.safety.brand ? '#166534' : '#991B1B'}" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="380" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">${state.safety.brand ? '✓ NOODUITGANG &amp; EHBO' : '⚠ CHECK UITGANG/EHBO'}</text>
+        <text x="380" y="50" text-anchor="middle" font-size="9.5" fill="#FFFFFF">${state.safety.brand ? 'Vrij &amp; gecontroleerd' : 'Klik om te controleren'}</text>
+      </g>
+
+      <!-- Praktijkwending-strook -->
+      <rect x="22" y="68" width="436" height="22" rx="5" fill="#EBF5FB" stroke="#89C2E6"/>
+      <text x="240" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#0C4A6E">${SW.esc(v.twistBadge)}</text>
+
+      <!-- Bewoners + live spreekballon -->
+      <g opacity="${residentsActive ? 1 : 0.55}">
+        <g transform="translate(88, 118)">
+          <path d="M-15 16 Q-15 3 0 3 Q15 3 15 16 Z" fill="#0E6BA8"/><circle cx="0" cy="-6" r="9" fill="#F2C89E"/>
+        </g>
+        <g transform="translate(132, 118)">
+          <path d="M-15 16 Q-15 3 0 3 Q15 3 15 16 Z" fill="#0F766E"/><circle cx="0" cy="-6" r="9" fill="#E6B68A"/>
+        </g>
+      </g>
+      <g transform="translate(388, 118)">
+        <path d="M-15 16 Q-15 3 0 3 Q15 3 15 16 Z" fill="${state.tasks.t_zaal === 'partner' ? '#166534' : '#94A3B8'}"/><circle cx="0" cy="-6" r="9" fill="#F2C89E"/>
+      </g>
+
+      <!-- Grote houten Buurtplan-tafel -->
+      <rect x="48" y="136" width="384" height="86" rx="14" fill="url(#g3Table)" stroke="#8B623B" stroke-width="2"/>
+      <text x="240" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Buurtplan-tafel · Taakfiches op tafel</text>
+      ${renderChips(chipCoords.bewoners, 60, 163, '#0E6BA8')}
+      ${renderChips(chipCoords.partner, 294, 163, '#166534')}
+      ${renderChips(chipCoords.sociaal_werker, 114, 194, swOverloaded ? '#991B1B' : '#475569')}
+
+      <!-- Live reactieballon onder tafel -->
+      <rect x="26" y="230" width="428" height="28" rx="7" fill="#FFFFFF" stroke="${m.tableTone}" stroke-width="1.5"/>
+      <text x="240" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="${m.tableTone}">${SW.esc(m.tableVoice)}</text>
+
+      <!-- Zaalstoelen & capaciteit -->
+      <rect x="26" y="264" width="428" height="72" rx="8" fill="#FFFFFF" stroke="${m.capUnsafe ? '#991B1B' : '#CBD5E1'}" stroke-width="${m.capUnsafe ? 2 : 1.2}"/>
+      <text x="38" y="278" font-size="10" font-weight="700" fill="${m.capUnsafe ? '#991B1B' : '#36404D'}">
+        Stoelenopstelling: ${state.plannedPeople} / max ${v.capMax} pers. ${m.capUnsafe ? '⛔ NOODUITGANG GEBLOKKEERD' : '✓ Veilige ruimte'}
+      </text>
+      ${chairsSVG}
+
+      <!-- Rechts: Begrotingsklapper -->
+      <rect x="480" y="0" width="260" height="358" fill="#334155"/>
+      <rect x="494" y="14" width="232" height="330" rx="10" fill="#FFFFFF"/>
+      <text x="510" y="38" font-size="12.5" font-weight="700" fill="#36404D">BEGROTINGSKLAPPER</text>
+
+      <g class="svg-hit" data-svg-agreement tabindex="0" role="button" aria-label="Samenwerkingsafspraak De Kade benutten" aria-pressed="${state.useAgreement}">
+        <rect x="510" y="48" width="200" height="46" rx="8" fill="${state.useAgreement ? '#ECFDF3' : '#FFFBEB'}" stroke="${state.useAgreement ? '#166534' : '#B45309'}" stroke-width="1.8" stroke-dasharray="${state.useAgreement ? '0' : '4 3'}"/>
+        <text x="610" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.useAgreement ? '#166534' : '#92400E'}">
+          ${state.useAgreement ? '✓ AFSPRAKENSTEMPEL: € 0' : 'Klik: Afspraak De Kade'}
+        </text>
+        <text x="610" y="83" text-anchor="middle" font-size="9.5" fill="#5A6675">Zaalhuur: € ${m.hallCost} (i.p.v. € 350)</text>
+      </g>
+
+      <text x="510" y="118" font-size="11.5" font-weight="700" fill="#36404D">Totaal: € ${m.totalBudget} / € ${v.budgetMax}</text>
+      <rect x="510" y="126" width="200" height="12" rx="6" fill="#E2E8F0"/>
+      <rect class="svg-bar-anim" x="510" y="126" width="${Math.min(200, Math.round(200 * budgetRatio))}" height="12" rx="6" fill="${budgetColor}"/>
+      <text x="510" y="152" font-size="10.5" font-weight="700" fill="${budgetColor}">${budgetOver ? '⛔ Herverdeel posten binnen budget' : '✓ Binnen budgetplafond'}</text>
+
+      <text x="510" y="182" font-size="11.5" font-weight="700" fill="#36404D">Eigen regie bewoners: ${m.regie}%</text>
+      <rect x="510" y="190" width="200" height="12" rx="6" fill="#E2E8F0"/>
+      <rect class="svg-bar-anim" x="510" y="190" width="${Math.round(200 * m.regie / 100)}" height="12" rx="6" fill="${regieColor}"/>
+      <text x="510" y="216" font-size="10.5" font-weight="700" fill="${regieColor}">${m.regie >= 75 ? '✓ Sterk gedeeld eigenaarschap' : 'Luister naar tafelreactie'}</text>
+
+      <text x="510" y="246" font-size="11.5" font-weight="700" fill="#36404D">Draagvlak &amp; haalbaarheid: ${m.draagvlak}%</text>
+      <rect x="510" y="254" width="200" height="12" rx="6" fill="#E2E8F0"/>
+      <rect class="svg-bar-anim" x="510" y="254" width="${Math.round(200 * m.draagvlak / 100)}" height="12" rx="6" fill="${m.draagvlak >= 75 ? '#166534' : '#0E6BA8'}"/>
+
+      <rect x="510" y="286" width="200" height="40" rx="7" fill="${m.isSafe ? '#ECFDF3' : '#FEF2F2'}" stroke="${m.isSafe ? '#166534' : '#991B1B'}"/>
+      <text x="610" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="${m.isSafe ? '#166534' : '#991B1B'}">
+        ${m.isSafe ? '✓ Veiligheid &amp; AVG op orde' : '⛔ Veiligheid nog niet rond'}
+      </text>
+    </svg>`;
+  }
+
+  global.mountGame3 = function mountGame3(root, opts) {
+    let variantIdx = (opts && opts.variantIndex) || 0;
+    let state;
+
+    function initState() {
+      const v = VARIANTS[variantIdx % VARIANTS.length];
+      const costs = {};
+      v.items.forEach(it => { costs[it.id] = it.init; });
+      state = {
+        variant: v,
+        useAgreement: false,
+        plannedPeople: v.capMax + 8,
+        costs,
+        tasks: { t_werving: 'sociaal_werker', t_gastheer: 'sociaal_werker', t_zaal: 'sociaal_werker', t_regie: 'sociaal_werker' },
+        safety: { brand: false, avg: false, huisregels: false },
+        mistakes: 0,
+        stepErrors: { tasks: 0, budget: 0, safety: 0 },
+        banner: { type: 'info', title: 'Richt de zaal en het krappe budget in', text: 'Klik direct op wandposters en afsprakenstempel, verdeel de taakfiches (let op de live reactie aan tafel!) en herverdeel de begroting.' },
+        hintText: '',
+        showHint: false,
+        completed: false
+      };
+    }
+
+    function rerender() {
+      SW.preserveFocus(root, render);
+    }
+
+    function render() {
+      const v = state.variant;
+      const m = calcMetrics(v, state);
+
+      const hintBtnHTML = state.hintText && !state.showHint
+        ? `<button type="button" class="btn btn-sm btn-secondary" id="g3-show-hint">Hint bekijken</button>`
+        : '';
+      const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
+
+      const reqSpec = v.items.find(i => i.id === v.requiredItem);
+      const budgetOk = m.totalBudget <= v.budgetMax && reqSpec && (state.costs[v.requiredItem] || 0) >= reqSpec.minNeeded && v.items.every(it => (state.costs[it.id] || 0) >= it.minNeeded);
+
+      const sidebar = SW.sidebarHTML({
+        kd: 'B1-K1-W2 (p. 8–9) & W5 (p. 11)',
+        variantShort: v.short,
+        briefHTML: v.briefHTML,
+        mistakes: state.mistakes,
+        mistakesId: 'g3-mistakes',
+        retryId: 'g3-retry',
+        steps: [
+          { label: 'Taken verdelen (eigen regie ≥ 75%)', done: m.regie >= 75 && state.tasks.t_zaal === 'partner', current: m.regie < 75, errors: state.stepErrors.tasks },
+          { label: `Budget herverdelen ≤ € ${v.budgetMax} + kernwens`, done: budgetOk, current: m.regie >= 75 && !budgetOk, errors: state.stepErrors.budget },
+          { label: `Veiligheid, AVG & max ${v.capMax} pers.`, done: m.isSafe, blocked: !m.isSafe && state.stepErrors.safety > 0, current: budgetOk && !m.isSafe, errors: state.stepErrors.safety },
+          { label: 'Buurtplan vaststellen', done: state.completed, current: m.isSafe && budgetOk && m.regie >= 75 && !state.completed, errors: 0 }
+        ],
+        safetyText: `${v.agreementsText} Overschrijding van zaalcapaciteit of ontbrekende veiligheid/AVG blokkeert het plan.`,
+        terms: [
+          ['Burgerparticipatie', 'Bewoners denken en doen actief mee bij opzet en uitvoering van het buurtplan.'],
+          ['Faciliteren', 'Ondersteunen en mogelijk maken zonder taken volledig van bewoners over te nemen (KD p. 11).'],
+          ['Kostenbewust plannen', 'Middelen, budget en partnerafspraken realistisch op elkaar afstemmen (KD p. 9).']
+        ]
+      });
+
+      root.innerHTML = `
+        <div class="wb-shell">
+          <div class="wb-main">
+            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
+
+            <section class="wb-stage" aria-label="Buurtplan-tafel en zaalopstelling">
+              <div class="wb-stage-top">
+                <h2 class="wb-stage-title">Werkplek: Zaal De Kade &amp; Begrotingsklapper</h2>
+                <span class="pill" id="g3-budget-pill">Budget: € ${m.totalBudget} / € ${v.budgetMax}</span>
+              </div>
+              <div class="svg-box">${renderRoomSVG(v, state, m)}</div>
+              <div style="margin-top:8px;padding:8px 11px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);font-size:13.5px;">
+                <strong>Uitgangspunt bewoners:</strong> ${SW.esc(v.needLabel)}
+              </div>
+            </section>
+
+            <section class="card" aria-label="Buurtplan instellen">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;">
+                <div>
+                  <h3 style="margin:0 0 6px;font-size:15px;">1. Taakfiches verdelen (let op reactie aan tafel)</h3>
+                  ${TASKS.map(t => `
+                    <div style="padding:7px 0;border-bottom:1px solid var(--border);">
+                      <div style="font-weight:700;font-size:13.5px;">${SW.esc(t.label)}</div>
+                      <div style="font-size:12px;color:var(--text-muted);margin-bottom:5px;">${SW.esc(t.desc)}</div>
+                      <div class="seg-group" role="group" aria-label="${SW.esc(t.label)}">
+                        ${ROLES.map(r => `<button type="button" class="seg-btn" data-task="${t.id}" data-role="${r.id}" aria-pressed="${state.tasks[t.id] === r.id}">${SW.esc(r.label)}</button>`).join('')}
+                      </div>
+                    </div>`).join('')}
+                </div>
+
+                <div>
+                  <h3 style="margin:0 0 6px;font-size:15px;">2. Begroting herverdelen, zaallimiet &amp; veiligheid</h3>
+                  <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border-radius:7px;margin-bottom:8px;font-size:13px;font-weight:600;cursor:pointer;">
+                    <input type="checkbox" id="g3-agreement" ${state.useAgreement ? 'checked' : ''} style="width:18px;height:18px;">
+                    Afspraak De Kade benutten (zaalhuur € 0 i.p.v. € 350)
+                  </label>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
+                    <div>
+                      <strong style="font-size:13px;">Max. deelnemers</strong>
+                      <div style="font-size:12px;color:${m.capUnsafe ? 'var(--danger)' : 'var(--text-muted)'};">Limiet: max ${v.capMax} pers.</div>
+                    </div>
+                    <div class="stepper">
+                      <button type="button" id="g3-cap-dec" aria-label="Minder deelnemers">−</button>
+                      <span class="stepper-val" id="g3-cap-val">${state.plannedPeople} pers.</span>
+                      <button type="button" id="g3-cap-inc" aria-label="Meer deelnemers">+</button>
+                    </div>
+                  </div>
+
+                  ${v.items.map(it => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
+                      <span style="font-size:13px;font-weight:600;">${SW.esc(it.label)}</span>
+                      <div class="stepper">
+                        <button type="button" data-cost-dec="${it.id}" aria-label="Verlaag ${SW.esc(it.label)}">−</button>
+                        <span class="stepper-val">€ ${state.costs[it.id]}</span>
+                        <button type="button" data-cost-inc="${it.id}" aria-label="Verhoog ${SW.esc(it.label)}">+</button>
+                      </div>
+                    </div>`).join('')}
+
+                  <div style="margin-top:10px;">
+                    <strong style="font-size:13px;display:block;margin-bottom:5px;">Veiligheid &amp; AVG (ook direct klikbaar op zaalwand):</strong>
+                    ${SAFETY_CHECKS.map(s => `
+                      <label style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" data-safety-chk="${s.id}" ${state.safety[s.id] ? 'checked' : ''} style="width:17px;height:17px;margin-top:2px;flex-shrink:0;">
+                        <span>${SW.esc(s.label)}</span>
+                      </label>`).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="g3-check">Buurtplan vaststellen</button>
+                <span style="font-size:13px;color:var(--text-muted);">Totaal: <strong>€ ${m.totalBudget}</strong> (max € ${v.budgetMax})</span>
+              </div>
+
+              ${state.completed ? SW.feedbackHTML('ok', 'Oefening 3 afgerond!', 'Het buurtplan is realistisch herverdeeld binnen budget, veilig en samen met bewoners en netwerkpartner gedragen.') : ''}
+            </section>
+          </div>
+
+          <aside class="wb-side" aria-label="Opdracht en voortgang">${sidebar}</aside>
+        </div>
+      `;
+
+      root.querySelectorAll('[data-svg-safety]').forEach(el => {
+        const act = () => { state.safety[el.getAttribute('data-svg-safety')] = !state.safety[el.getAttribute('data-svg-safety')]; SW.beep('info'); rerender(); };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      const svgAgr = root.querySelector('[data-svg-agreement]');
+      if (svgAgr) {
+        const act = () => { state.useAgreement = !state.useAgreement; SW.beep('info'); rerender(); };
+        svgAgr.addEventListener('click', act);
+        svgAgr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      }
+
+      root.querySelectorAll('[data-task]').forEach(btn => btn.addEventListener('click', () => { state.tasks[btn.getAttribute('data-task')] = btn.getAttribute('data-role'); rerender(); }));
+      root.querySelector('#g3-agreement').addEventListener('change', e => { state.useAgreement = e.target.checked; rerender(); });
+      root.querySelector('#g3-cap-dec').addEventListener('click', () => { state.plannedPeople = Math.max(12, state.plannedPeople - 4); rerender(); });
+      root.querySelector('#g3-cap-inc').addEventListener('click', () => { state.plannedPeople = Math.min(70, state.plannedPeople + 4); rerender(); });
+
+      v.items.forEach(it => {
+        root.querySelector(`[data-cost-dec="${it.id}"]`).addEventListener('click', () => { state.costs[it.id] = Math.max(it.min, state.costs[it.id] - it.step); rerender(); });
+        root.querySelector(`[data-cost-inc="${it.id}"]`).addEventListener('click', () => { state.costs[it.id] = Math.min(it.max, state.costs[it.id] + it.step); rerender(); });
+      });
+
+      root.querySelectorAll('[data-safety-chk]').forEach(chk => chk.addEventListener('change', () => { state.safety[chk.getAttribute('data-safety-chk')] = chk.checked; rerender(); }));
+      const hintBtn = root.querySelector('#g3-show-hint');
+      if (hintBtn) hintBtn.addEventListener('click', () => { state.showHint = true; rerender(); });
+
+      root.querySelector('#g3-check').addEventListener('click', () => {
+        const cur = calcMetrics(v, state);
+        if (!cur.isSafe) {
+          state.mistakes++; state.stepErrors.safety++;
+          const msgs = [];
+          if (cur.capUnsafe) msgs.push(`De groepsgrootte (${state.plannedPeople}) overschrijdt de zaallimiet (max ${v.capMax}).`);
+          if (cur.safetyMissing > 0) msgs.push('Niet alle verplichte veiligheids- en AVG-posters op de zaalwand zijn geborgd.');
+          state.banner = { type: 'danger', title: 'Veiligheidsblokkade — plan niet vrijgegeven', text: msgs.join(' ') + ' Herstel eerst de veiligheidsvoorwaarden.' };
+          state.hintText = `Verlaag het aantal deelnemers tot ≤ ${v.capMax} en klik alle 3 de veiligheids-/AVG-posters aan (B1-K1-W5, KD p. 11).`;
+          state.showHint = false; SW.beep('danger'); rerender(); return;
+        }
+
+        const issues = [];
+        let hint = '';
+        let budErr = false;
+        let taskErr = false;
+        if (cur.totalBudget > v.budgetMax) {
+          budErr = true;
+          issues.push(`De begroting (€ ${cur.totalBudget}) overschrijdt het budgetplafond (€ ${v.budgetMax}).`);
+          hint = 'Benut de afsprakenstempel De Kade (€ 0 zaalhuur) én verlaag ruime posten zoals catering/materiaal zonder onder het realistische minimum te zakken.';
+        }
+        const rSpec = v.items.find(i => i.id === v.requiredItem);
+        if (rSpec && (state.costs[v.requiredItem] || 0) < rSpec.minNeeded) {
+          budErr = true;
+          issues.push(`Voor de kernwens (${v.requiredItemLabel}) is nog te weinig gereserveerd (min. € ${rSpec.minNeeded}).`);
+          hint = hint || `Zet minstens € ${rSpec.minNeeded} op ‘${rSpec.label}’ en maak elders ruimte vrij.`;
+        }
+        const lowBasic = v.items.find(i => i.id !== v.requiredItem && (state.costs[i.id] || 0) < i.minNeeded);
+        if (lowBasic) {
+          budErr = true;
+          issues.push(`Post ‘${lowBasic.label}’ is te laag voor 6 bijeenkomsten (min. € ${lowBasic.minNeeded}).`);
+          hint = hint || `Zorg dat ‘${lowBasic.label}’ minstens € ${lowBasic.minNeeded} behoudt.`;
+        }
+        if (cur.regie < 75 || state.tasks.t_zaal !== 'partner') {
+          taskErr = true;
+          issues.push('De taakverdeling geeft bewoners nog te weinig regie of legt zaalbeheer niet bij de netwerkpartner.');
+          hint = hint || 'Geef werving & ontvangst aan Bewoners, zaal/brandcheck aan Netwerkpartner en houd proces/budget als Sociaal werker.';
+        }
+        if (budErr) state.stepErrors.budget++;
+        if (taskErr) state.stepErrors.tasks++;
+
+        if (issues.length === 0) {
+          state.completed = true;
+          state.banner = { type: 'ok', title: 'Buurtplan haalbaar en veilig vastgesteld!', text: `Begroting € ${cur.totalBudget} (binnen € ${v.budgetMax}), eigen regie ${cur.regie}% en veiligheid zijn geborgd.` };
+          state.hintText = ''; state.showHint = false; SW.beep('ok');
+          SW.saveProgress('game3', { done: true, mistakes: state.mistakes, variant: v.id });
+          if (opts && opts.onComplete) opts.onComplete();
+        } else {
+          state.mistakes++;
+          state.banner = { type: 'warn', title: 'Buurtplan vraagt bijsturing', text: issues.join(' ') };
+          state.hintText = hint; state.showHint = false; SW.beep('warn');
+        }
+        rerender();
+      });
+
+      root.querySelector('#g3-retry').addEventListener('click', () => {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        initState();
+        render();
+      });
+    }
+
+    initState();
+    render();
+
+    return {
+      help: {
+        steps: [
+          'Verdeel de 4 taakfiches en let op de directe spreekballon van bewoners en beheerder aan tafel.',
+          'Klik de afsprakenstempel De Kade (€ 0 zaalhuur) én herverdeel de begroting zodat de kernwens past binnen het budgetplafond.',
+          'Zet de stoelen binnen de zaallimiet en klik alle 3 de veiligheids-/AVG-posters aan.',
+          'Klik op ‘Buurtplan vaststellen’ en herstel eventuele knelpunten.'
+        ],
+        terms: [
+          ['Burgerparticipatie', 'Bewoners denken en doen actief mee bij opzet en uitvoering van het buurtplan.'],
+          ['Faciliteren', 'Ondersteunen zonder taken volledig van bewoners over te nemen (KD p. 11).'],
+          ['Kostenbewust plannen', 'Middelen, budget en partnerafspraken realistisch afstemmen (KD p. 9).']
+        ],
+        agreements: [
+          'Fictieve samenwerkingsafspraak Buurthuis De Kade: gratis zaal bij mede-organisatie door bewoners.',
+          'Veiligheid: max. zaalcapaciteit, vrije nooduitgang/EHBO en AVG-toestemming voor beeldmateriaal.'
+        ]
+      }
+    };
+  };
+})(window);
+</script>
+  <script>
+    (function () {
+      SW.initEmbed();
+      SW.initSoundToggle(document.getElementById('btn-sound'));
+      const drawer = document.getElementById('help-drawer');
+      const helpBtn = document.getElementById('btn-help');
+      SW.initHelpToggle(helpBtn, drawer);
+      const api = window.mountGame3(document.getElementById('game-root'), {
+        logoUrl: window.COLLEGE_LOGO_URL
+      });
+      if (api && api.help) SW.renderHelpContent(drawer, api.help);
+    })();
+  </script>
+</body>
+</html>

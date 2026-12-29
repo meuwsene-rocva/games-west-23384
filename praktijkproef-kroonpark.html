@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
+  <title>Praktijkproef: Wijk Kroonpark | MBO College West – KD 23384 Sociaal werk</title>
+  
+  
+  
+  <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
+:root {
+  --text: #36404D;
+  --text-muted: #5A6675;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-warm: #FCFBF9;
+  --border: #D9DFE7;
+  --border-strong: #B8C2CF;
+  --primary: #E4002B;
+  --primary-hover: #C10D1A;
+  --logo-red: #ED1A3B;
+
+  /* Vaktechnische / functionele statuskleuren (gescheiden van merkkleuren) */
+  --info: #0E6BA8;
+  --info-bg: #EBF5FB;
+  --info-border: #89C2E6;
+  --ok: #166534;
+  --ok-bg: #ECFDF3;
+  --ok-border: #86EFAC;
+  --warn: #92400E;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FCD34D;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 6px rgba(22, 42, 64, 0.06), 0 1px 2px rgba(22, 42, 64, 0.04);
+  --shadow-md: 0 8px 22px rgba(22, 42, 64, 0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--info); }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Header */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 20px;
+  position: relative;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(22, 42, 64, 0.05);
+}
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.header-meta { display: flex; flex-direction: column; min-width: 0; }
+.header-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Pills & Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pill-kd { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+.badge-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.badge-formal { background: #EEF2FF; border-color: #C7D2FE; color: #3730A3; }
+.badge-informal { background: #ECFEFF; border-color: #A5F3FC; color: #155E75; }
+.badge-refuse { background: #F3F4F6; border-color: #D1D5DB; color: #374151; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.btn:hover:not(:disabled) {
+  background: #EDF1F6;
+  border-color: #8E9CB0;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #DCEEF9;
+  border-color: var(--info);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 14px 20px 28px;
+}
+
+/* Oefenwerkplaats 2/3 + 1/3 Shell */
+.wb-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.wb-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+/* 3-tier Live Feedback Banner (always top of workbench!) */
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--info-border);
+  background: var(--info-bg);
+  color: #0C4A6E;
+  box-shadow: var(--shadow);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.live-banner-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.live-banner-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+.live-banner-danger {
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  border-left-width: 6px;
+  color: var(--danger);
+}
+
+.live-banner-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.live-banner-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.85);
+}
+.live-banner-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.live-banner-text {
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+/* Workbench Stage & Tool Tray */
+.wb-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px 14px;
+}
+
+.wb-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-stage-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.svg-box {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #F6F8FB;
+}
+
+.svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Interactive SVG elements & Functional Animations */
+.svg-hit {
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, opacity 0.18s ease;
+}
+.svg-hit:hover {
+  filter: drop-shadow(0 3px 6px rgba(14, 107, 168, 0.28));
+}
+.svg-hit:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+.svg-bar-anim {
+  transition: height 0.35s ease, y 0.35s ease, width 0.3s ease, fill 0.22s ease;
+}
+
+.svg-cord {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: cordDraw 0.35s ease-out;
+}
+@keyframes cordDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-pulse {
+  animation: softPulse 1.9s ease-in-out infinite;
+}
+@keyframes softPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.55; }
+}
+
+/* Tool Tray below SVG (Oefenwerkplaats style) */
+.tool-tray {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+}
+
+.tool-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tool-chip:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F3F9FD;
+}
+.tool-chip[aria-pressed="true"], .tool-chip.active {
+  border-color: var(--info);
+  background: var(--info);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(14, 107, 168, 0.25);
+}
+
+/* Sidebar: Opdracht, Checklist, Safety, Vaktaal */
+.side-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.side-brief {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+.term-dotted {
+  border-bottom: 2px dotted var(--warn);
+  font-weight: 600;
+  cursor: help;
+}
+
+.step-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  font-size: 13.5px;
+}
+.step-item.is-current {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.step-item.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.step-item.is-blocked {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.step-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.step-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.step-item.is-done .step-box {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+.step-item.is-blocked .step-box {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+.progress-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ok);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.safety-card {
+  padding: 11px 13px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 13px;
+}
+.safety-card strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+
+details.vaktaal-acc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+details.vaktaal-acc summary {
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--info);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.vaktaal-acc summary::-webkit-details-marker { display: none; }
+details.vaktaal-acc ul {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+}
+details.vaktaal-acc li + li { margin-top: 5px; }
+
+/* Choices, Segmented controls, Steppers */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F5FAFD;
+}
+.choice-btn[aria-pressed="true"], .choice-btn.selected {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.choice-btn.is-struck {
+  border-color: var(--danger-border);
+  background: #FFF5F5;
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.choice-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.choice-btn[aria-pressed="true"] .choice-marker,
+.choice-btn.selected .choice-marker {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg-btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+.seg-btn:hover { border-color: var(--info); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+}
+.stepper button:hover:not(:disabled) { background: #EDF1F6; border-color: var(--info); }
+.stepper-val {
+  min-width: 68px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Source sorting columns (Game 4) */
+.sort-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Inline Help Drawer */
+.help-drawer {
+  background: var(--surface);
+  border: 1.5px solid var(--info-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.help-drawer h3 { margin: 0 0 6px; font-size: 14px; color: var(--info); }
+.help-drawer ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.help-drawer li + li { margin-top: 4px; }
+
+/* Menu Hero (Oefenwerkplaats SVG Hero without heavy bitmap) */
+.menu-hero-wb {
+  background: linear-gradient(135deg, #1E2E3E 0%, #2A4359 55%, #22384C 100%);
+  color: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.menu-hero-copy {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #CFE2F3;
+}
+.menu-hero-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.menu-hero-copy h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.18;
+  font-weight: 700;
+}
+.menu-hero-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #DCE8F2;
+  max-width: 540px;
+}
+.menu-hero-art {
+  background: #1B2B3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.menu-hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.peek-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.peek-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.10);
+  color: #FFFFFF;
+  cursor: pointer;
+  min-width: 82px;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+.peek-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+  border-color: #FFFFFF;
+}
+.peek-btn svg { width: 66px; height: 38px; display: block; border-radius: 5px; }
+.peek-btn span { font-size: 11.5px; font-weight: 700; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.game-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #2A4A63;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.game-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.game-tile-exam {
+  border-top-color: var(--primary);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F8 100%);
+}
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.game-tile h3 { margin: 6px 0 4px; font-size: 17px; }
+.game-tile p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Phase tabs in Praktijkproef */
+.phase-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.phase-tab {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.phase-tab.active { border-color: var(--info); background: var(--info-bg); color: var(--info); }
+.phase-tab.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+
+/* Feedback box (secondary inline alerts) */
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.feedback-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
+.feedback-info { background: var(--info-bg); border-color: var(--info-border); color: #0C4A6E; }
+.feedback-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.feedback-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.feedback-danger { background: var(--danger-bg); border: 2px solid var(--danger); border-left-width: 6px; color: var(--danger); }
+
+/* Certificate */
+.cert-sheet {
+  background: #FFFFFF;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-md);
+}
+.cert-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.cert-title { margin: 0; font-size: 24px; font-weight: 700; }
+.cert-subtitle { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 14px 0;
+}
+.cert-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.cert-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+.cert-score-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.cert-score-num { font-size: 26px; }
+.cert-criteria {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.cert-criteria th, .cert-criteria td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.cert-criteria th { background: var(--bg); font-weight: 700; }
+
+/* Footer */
+.app-footer {
+  max-width: 1260px;
+  margin: 14px auto 0;
+  padding: 12px 20px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Embed mode (?embed=true or inside iframe) */
+body.is-embedded .app-footer,
+body.is-embedded .hide-in-embed { display: none !important; }
+body.is-embedded .app-header { padding: 7px 14px; }
+body.is-embedded .app-main { padding: 10px 14px 16px; }
+
+/* Responsive (Tablet & Mobile) */
+@media (max-width: 980px) {
+  .wb-shell { grid-template-columns: 1fr; }
+  .menu-hero-wb { grid-template-columns: 1fr; }
+  .sort-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .app-header { padding: 8px 12px; }
+  .app-main { padding: 10px 12px; }
+  .college-logo { height: 38px; }
+  .header-title { font-size: 16px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print / PDF (Canvas inlevering) */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  .app-header, .app-footer, .no-print, .phase-bar, .help-drawer, .wb-shell {
+    display: none !important;
+  }
+  body.print-cert-only .non-cert-section { display: none !important; }
+  .app-main { max-width: none; padding: 0; margin: 0; }
+  .cert-sheet {
+    box-shadow: none !important;
+    border: 2px solid #36404D !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-input {
+    border: none !important;
+    border-bottom: 1px solid #36404D !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .print-hide-note { display: none !important; }
+  .college-logo {
+    height: 48px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">
+          <img src="data:image/png;base64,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" alt="MBO College West – ROC van Amsterdam" class="college-logo">
+        </div>
+        <div class="header-meta">
+          <span class="header-kicker">MBO College West · KD 23384 Sociaal werk · 25958 Sociaal werker (mbo-4)</span>
+          <h1 class="header-title">Praktijkproef: Wijk Kroonpark</h1>
+        </div>
+      </div>
+      <div class="header-tools">
+        <span class="pill">Richttijd: 15–20 min</span>
+        <button type="button" class="btn btn-sm" id="btn-sound" aria-pressed="false"></button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-help" aria-expanded="false" aria-controls="help-drawer">Hulp &amp; vaktaal</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside id="help-drawer" class="help-drawer" hidden aria-label="Hulp en vaktaal"></aside>
+    <div id="game-root"></div>
+  </main>
+
+  <footer class="app-footer">
+    <span>MBO College West – ROC van Amsterdam · KD 23384 (Gewijzigd 2024) · Profiel P1 Sociaal werker (25958, niveau 4)</span>
+    <span>Alleen fictieve oefengegevens · B1-K1-W1/W2/W3/W5/W7 (p. 8–12) & B1-K2-W2 (p. 14)</span>
+  </footer>
+
+  <script>window.COLLEGE_LOGO_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPCAIAAADEEdjFAAALVUlEQVR4Xu2bCVxNaR/H5/N+XmuJFkWToYyyUxhibFEZ8o6xRVkaEYqxZqlGhCzRtBGl4jWWIVtCSIwo3sgWTY2l0ZDK7bpLd6nuve9Th+M5z9O9kpvJzP//+X7O5//8n/9yT+fnnHs/c+Yz1T/JeKYDAM18Rv7N/tZGnz9AAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOPxlgnAf1DtjsxcZrWOjzx8g0I4gZAcT2Y5KoZiNN/hXE4aiwpdYumrLzPGle/2fxC07s2MDHtdsQucF7BTh9GXkdg2MPn+AoKaCoCuZuOLPF0Rc8ayQ2Vrlu1q3oe5174kp88cgTZTJy6VSaeql9OMnzqb4ub04Fiq5dKDwf8lvZ6gxejROiaU9WaDe6HKA4IMEUXbxGh1XPH8tiBbNjEb2tsnwcy3aF6SnY7AnJCgsLJZfxBMUFT/d/qN475qy9BPZ93OUSiVnEmZ0c3Wo1DfBjS4ECD5IEHSQ9+YOsStiO7orNG6gy9+5JHfVVP1mRufPpJSUiCJDw3fH/mza8nPx4fDS4xFIHPmP88hhVUZ31gxZX53RVQBB7QWhDiSI9Jhgp85fNmnYDGlihct3CR4jPV1dCn9/4DzN01jfBKkEbbU0MH2Ym8cr5iNNiEWSWo9jIMrVGV34IZRfv1PxOJ+OM1TkPilLvUHH6znaFMTz1rb6esZIBNvDoi+lXOnaoTPymzbSW+ox+9D+Q95LfDpbdUeRYx5OxcGeyAncFH71SsYQczNyWM3GsZDF6o2uxVEKRUqBiPEFY73QUn42lYmzCZKtMbyqi438Uv+wV4NcKqveJLxO4wtQBG2Vrg5HjmzvcXqWNDa+4vc8vHk9QQuCYHOMGlfeEvZNt19sZxM4z6OFrqFukxbofmBmbJaZdMS23xATPSOUIIz2frz2e+TM916DjgaNdKf1t/Ye2tOlf2/Ns5S8V+wsenpNjO7J6V91aUs6DGd9QhCiuf6MTypA41J2OIlxFE+fs4KjBSFPTMELpZH7mSWrJ9nuox9BPR8kiFf2bnjOVp8Vyx37yhIir62dGeri2LdbT2H0MnnyvmNe33m5ulxeO+vowglR7qPzt3iNtu5m3uZLC70WPsNtnob7XAz+kbfNO27yYF+HSk3Qg3jveeHVGd0Wh73YiPK7ObggWPBMvBBphehDoKy8o4Syu4Qg0FEad4RdVmQ/wj8M45Rdvck4r/o70/21xQcJgsj57Ubaktme9zfOEkQtfbT1B1/3qSW7NsgStsuSYr0cBkhPRKCfFVfWu1tZdrPtb4fuDQ/TzxX8elKeFJe1c82jkIV+9jYbRn1FT6EH1drozjjMnx59B2KvAf3IQHcpPMLGha6LiT440uhDbLD81gPUlhYEC9rCO9AJdH8tUntBoKcsmaRSpaVl3Dt//GbCnqDFnnm3M7KvXs7+OSQ5PCA27pD4cIQ4flvyCleBoDQyPGrssGHLp0++4D0xZb3nnYAZ/53uIHqao6puEO/jCgJfEoJgfeWbJ4u6QtYXTvNGS/GyTWxQUcRDjwNaEEQH8dKNeLc6FQFO7QVBZlTZgwe5KRfTYnbGtTezSIgK6djWwmHYN18PdKyoUBTfShcdj846tX/vmiV92plvGTeoi0nrdXNmJMeFFJ6NRjcMpkMNB9XO6OY49FWhHxmK/AIUEU5aiAfRd0y8UJ5wAd9lu+ERWhCI8sz76vIrnuRXJmTcRcfSwEh8nHbRpiAkEvmFC2k3rmXoNG7+ZRsLh0HDoqcON2vVFl3ssM0hpWLpH38U+E8dO7pjO1dry8k9LYebm3UxMTXUb9XFqvvWLZHbYw6pajao1kY3r/+wEvk4aFMQN29mJSVdQoKIiogMGNVvXJf2m8cMsLOx6WDe0WGIPbpt8POybxwIj/edlR/jH+vjlR+8aIxtHxtzC5+VAcFBETujD8rk5fQg+bHz5KTaGt283oJ0oCgoQkd0b6B36w6tCcKgucl174mBYwZe9XWdO8puldMA2clIQezqTD+33ta2ifHxCXOdvBy/fnY7nZ+fJ0mIzt0dKjgdN8G2V+vmRpNtOjn3sBzftb2ejiE9iJ5Va6M7AwRaE0Qnq+7S4+GyxB28vYE3A74PmzRUci1RdnrXrxHr+/aynT+ge17QnHs+LsO7dvH+j523Q9+4+S7tDY31dAx2uwy5vmT8nZWTj8wc0ejfOid7jXznrFob3Rkg0J4gzC1L968VxoeUHtz0cpdv5ppph9wcVtj1HNjfrkkD3UEdLU8smOTU2xp9nzBtqoe+Q/QwNLQwNJ4yZdY3trZpi8cfmTVy21TH5rpGxcUv6Vn0OFXVRyJD7zK6LUCgNUEgk8vLREJpeXmFXFZeELv88KKJ6YHuzXT0rbv0aFD1VkTTRnroqNdQp2fr1t3afDHCflTAuuDUa/d/vZK5buXqDQEbBK8EqupmsQjHzy9Ly+T3GavhY2gwuiFAoE1BICspESFB3LmdbW1mZtDc+Ku+g630DdGPDvuhjkgN6Ing6ure3qLzoA4WjEQmO7v5+G08de7ahdSsZwU8tg89TgPY/HcYXQsQaFkQIpFEKpEXFgvSMnI27jjIi139Z7S/z4h+nar+sxaibVurwKUL727yfBEy79vR4+bMXuDmsSjh9OWzKZlEK3qiBohadUYXAgRaFgQyiVR2Je12dl7hnlmjTi2aKMi8GL9gkvt8P6PmJiZGnzsMHn5h+ZRHP82Lnuc8sKMVumd4zl2UfPmuEHvxjjV6qAbI4uqMrgIItC8IZEmpNxIj1oU6DxE8vCU6GJRx5/fUzBzvNSEXL2fG7Dqg20DnRfBcUZyvlUkr9GP1Sd5zvqAaNTBGz6XhW39LlqkxupaFSCBKFMUl7+xA8L759YQ6EQSywvsZyatnnFs6/lbMqvu5T7Ny/kDfEnIe5mdlP2nW1MDY8PM2rdq1NDA11m9FVlZn9PQafgzC6HIW2YHEygyFgmiLL8Urt9CF6sDLPyFqKogPsajDZzxX/XTi3BXki8SSbWE7rLv3NjX+4vupMwufF5HZdWn0+ePgOUQJUc4sRe4r2Ygiv4DOZ+zTem/qYwii/hh9/jhsjlJc+UofupDoKJy+jLMlEL1pVmVKJQ9TA2NsPmMgCC0b7z2fCxqMPn8cRgGKp8/ZZMZRSmXoKPkpjo0w+USawMkD74ZnfkL8xYKQbIkhQ5TxPpYgiEH0stpPgoLCCT8QETaTHlHPqakgBONevw7DOKhSvDwIX2K5Kp7ZQARyKp7kV2TlMru8qheHkKN8yWciqBY5TAf5kbNsEyaOHPGSDcynfN32jS/75RSzZI81NKaDBthM9LOicon97x54Al2IKA2MZHYFI2dqzqzP1FQQvKozLLFyRN/D8Qiv6tVTRd6fzPKtycukUb9U3Mth04gjY4wvj0+S7T9JJ9D5jEmCdkm2Vt5a1CWoMx51/gREJrq0zLL8buWJ4AlKiZTNZJyy81cZp9Q3GM8kHiX1nJoKQvXmb8Q6rM/uMg77bpnQZXH5nd9K/UPZXebIvPDDtxmDx+me8qPn8M5824lsgmRzNL7Fjn6n4YOqRbrjAJFJF75tp1JJYw6jiHDcPDz4Oq3i9b8cNvJJ8H6CYN6jRI544XqeGkEgh99jNE+9INBR5OHH+m8d9KCheuIJIrfljF93ggDeQxB/A6PPHyAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXD4P7FddF9IaUEwAAAAAElFTkSuQmCC";</script>
+  <script>/* Shared Oefenwerkplaats engine utilities for KD 23384 Sociaal werk – MBO College West */
+(function (global) {
+  'use strict';
+
+  const SW = {
+    soundEnabled: false,
+    audioCtx: null,
+    storageKey: 'kd23384_rocva_west_progress_v2',
+
+    initEmbed() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = inIframe || params.get('embed') === 'true';
+      if (isEmbed) document.body.classList.add('is-embedded');
+      return isEmbed;
+    },
+
+    initSoundToggle(btn) {
+      if (!btn) return;
+      const update = () => {
+        btn.setAttribute('aria-pressed', String(SW.soundEnabled));
+        btn.innerHTML = SW.soundEnabled
+          ? '<span aria-hidden="true">🔊</span> Geluid: Aan'
+          : '<span aria-hidden="true">🔇</span> Geluid: Uit';
+      };
+      btn.addEventListener('click', () => {
+        SW.soundEnabled = !SW.soundEnabled;
+        update();
+        if (SW.soundEnabled) SW.beep('info');
+      });
+      update();
+    },
+
+    beep(kind) {
+      if (!SW.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!SW.audioCtx) SW.audioCtx = new AudioCtx();
+        const ctx = SW.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'danger') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.11);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (kind === 'warn') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(330, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        }
+      } catch (e) { /* ignore audio errors */ }
+    },
+
+    shuffle(arr, seed) {
+      const copy = arr.slice();
+      let s = typeof seed === 'number' ? seed : (Date.now() % 9973);
+      const rand = () => {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        return s / 4294967296;
+      };
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    },
+
+    esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+
+    loadProgress() {
+      try {
+        const raw = localStorage.getItem(SW.storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = SW.loadProgress();
+        cur[gameId] = Object.assign({ updatedAt: new Date().toISOString() }, data);
+        localStorage.setItem(SW.storageKey, JSON.stringify(cur));
+      } catch (e) { /* ignore storage restrictions */ }
+    },
+
+    /* Capture and restore keyboard focus across re-renders */
+    preserveFocus(root, renderFn) {
+      const active = document.activeElement;
+      let selector = null;
+      if (active && root.contains(active)) {
+        if (active.id) selector = '#' + CSS.escape(active.id);
+        else {
+          for (const attr of active.attributes) {
+            if (attr.name.startsWith('data-') && attr.value) {
+              selector = `[${attr.name}="${CSS.escape(attr.value)}"]`;
+              break;
+            }
+          }
+        }
+      }
+      renderFn();
+      if (selector) {
+        const next = root.querySelector(selector);
+        if (next && !next.disabled) next.focus({ preventScroll: true });
+      }
+    },
+
+    /* 3-tier top live banner */
+    bannerHTML(type, title, text, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: '▸' };
+      const cls = type === 'ok' ? 'live-banner-ok'
+        : type === 'warn' ? 'live-banner-warn'
+        : type === 'danger' ? 'live-banner-danger' : '';
+      const actions = (opts && opts.actionsHTML) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">${opts.actionsHTML}</div>` : '';
+      return `<div class="live-banner ${cls}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <div class="live-banner-body">
+          <span class="live-banner-icon" aria-hidden="true">${icons[type] || '▸'}</span>
+          <div>
+            <div class="live-banner-title">${SW.esc(title)}</div>
+            <div class="live-banner-text">${text}</div>
+          </div>
+        </div>
+        ${actions}
+      </div>`;
+    },
+
+    /* Compact right-hand sidebar builder (Opdracht + Checklist + Veiligheid + Vaktaal) */
+    sidebarHTML(cfg) {
+      const doneCnt = cfg.steps.filter(s => s.done).length;
+      const pct = Math.round((doneCnt / Math.max(1, cfg.steps.length)) * 100);
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="pill pill-kd">${SW.esc(cfg.kd)}</span>
+            <span class="pill">${SW.esc(cfg.variantShort)}</span>
+          </div>
+          <div class="side-kicker">Opdracht</div>
+          <p class="side-brief">${cfg.briefHTML}</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div class="side-kicker" style="margin:0;">Voortgang</div>
+            <strong style="font-size:13.5px;">${doneCnt} / ${cfg.steps.length}</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <ul class="step-list">
+            ${cfg.steps.map((s, i) => {
+              const cls = s.blocked ? 'is-blocked' : (s.done ? 'is-done' : (s.current ? 'is-current' : ''));
+              const sym = s.blocked ? '!' : (s.done ? '✓' : (i + 1));
+              const errBadge = s.errors > 0 ? `<span class="pill pill-warn" style="padding:1px 7px;font-size:11.5px;">${s.errors} fout${s.errors > 1 ? 'en' : ''}</span>` : '';
+              return `<li class="step-item ${cls}">
+                <span class="step-left"><span class="step-box" aria-hidden="true">${sym}</span><span>${SW.esc(s.label)}</span></span>
+                ${errBadge}
+              </li>`;
+            }).join('')}
+          </ul>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="${SW.esc(cfg.mistakesId || 'mistakes-pill')}">Fouten: ${cfg.mistakes}</span>
+            <button type="button" class="btn btn-sm" id="${SW.esc(cfg.retryId)}">Opnieuw (nieuwe variant)</button>
+          </div>
+        </div>
+
+        <div class="safety-card" role="note">
+          <strong>⚠ Veiligheid &amp; norm</strong>
+          <span>${SW.esc(cfg.safetyText)}</span>
+        </div>
+
+        <details class="vaktaal-acc">
+          <summary><span>Vaktaal &amp; fictieve afspraken</span><span aria-hidden="true">▾</span></summary>
+          <ul>
+            ${cfg.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}
+          </ul>
+        </details>
+      `;
+    },
+
+    feedbackHTML(type, title, body, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: 'ℹ' };
+      const extra = (opts && opts.actionsHTML) ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">${opts.actionsHTML}</div>` : '';
+      return `<div class="feedback feedback-${type}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <span class="feedback-icon" aria-hidden="true">${icons[type] || 'ℹ'}</span>
+        <div><strong>${SW.esc(title)}</strong><div>${body}</div>${extra}</div>
+      </div>`;
+    },
+
+    initHelpToggle(btn, drawer) {
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    },
+
+    renderHelpContent(drawer, config) {
+      if (!drawer) return;
+      drawer.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong>Hulp, stappenplan &amp; vaktaal (je voortgang blijft bewaard)</strong>
+          <button type="button" class="btn btn-sm" data-close-help>Sluiten</button>
+        </div>
+        <div class="help-grid">
+          <div><h3>Stappenplan</h3><ul>${config.steps.map(s => `<li>${SW.esc(s)}</li>`).join('')}</ul></div>
+          <div><h3>Vaktaal</h3><ul>${config.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}</ul></div>
+          <div><h3>Fictieve samenwerkingsafspraken</h3><ul>${config.agreements.map(a => `<li>${SW.esc(a)}</li>`).join('')}</ul></div>
+        </div>
+      `;
+      const closeBtn = drawer.querySelector('[data-close-help]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          drawer.hidden = true;
+          const toggle = document.getElementById('btn-help');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+  };
+
+  global.SW = SW;
+})(window);
+</script>
+  <script>/* Praktijkproef: Wijk Kroonpark (B1-K1-W1/W2/W3/W5/W7 p. 8-12; B1-K2-W2 p. 14) – Oefenwerkplaats v3 */
+(function (global) {
+  'use strict';
+
+  const EXAM_VARIANTS = [
+    {
+      id: 'Kroonpark-A',
+      short: 'Kroonpark-A · € 1.050 · max 32',
+      agreement: 'Fictieve Samenwerkingsafspraak Kroonpark 2026: Wijkcentrum De Kroon rekent € 0 zaalhuur (i.p.v. € 300) bij mede-organisatie door bewoners; bij onveiligheid direct overleg met wijkcoördinator.',
+      mapSpots: [
+        { id: 'toren', x: 112, y: 116, name: 'Torenflat B', source: { id: 'k_toren', title: 'Bewonersgesprek Torenflat B', kind: 'Gesprek', short: 'Lift hapert + hoge boodschappen', text: 'Drie oudere huurders vertellen dat de lift vaak hapert en ze door hoge boodschappenprijzen en eenzaamheid nauwelijks nog buiten komen.' } },
+        { id: 'kroon', x: 280, y: 106, name: 'Wijkcentrum De Kroon', source: { id: 'k_kroon', title: 'Balienotitie De Kroon', kind: 'Registratie', short: '5x vraag lunch & brievenhulp', text: 'In vier weken vroegen vijf bewoners uit Torenflat B om goedkope lunch en hulp bij digitale brieven van de gemeente.' } },
+        { id: 'tuin', x: 406, y: 158, name: 'Buurtmoestuin', source: { id: 'k_tuin', title: 'Bezoek Buurtmoestuin', kind: 'Observatie', short: 'Moestuin draait rustig (6x)', text: 'De moestuin draait rustig op zaterdag met zes vaste tuinders; geen knelpunten gemeld.' } },
+        { id: 'plein', x: 224, y: 244, name: 'Hofplein', source: { id: 'k_plein', title: 'Opmerking voorbijganger Hofplein', kind: 'Straatreactie', short: 'Losse uitspraak huurbetaling', text: 'Iemand roept: “De hele flat betaalt geen huur meer.” Geen feitelijke onderbouwing.' } }
+      ],
+      correctSources: ['k_toren', 'k_kroon'],
+      correctLeefgebied: 'financien_sociaal',
+      leefgebieden: [
+        { id: 'financien_sociaal', label: 'Financiële bestaanszekerheid & sociale relaties' },
+        { id: 'arbeid', label: 'Werk & scholing jongvolwassenen' },
+        { id: 'sport', label: 'Topsport & verenigingssport' }
+      ],
+      safetyChoices: [
+        { id: 'safe_meld', correct: true, text: 'Bij melding over geschreeuw op etage 6: feitelijke observaties noteren, transparant blijven over meldplicht en direct intern Meldcode-overleg starten.' },
+        { id: 'unsafe_jur', correct: false, unsafe: true, text: 'Bij melding over geschreeuw op etage 6: zelf aanbellen om de bewoner op mishandeling aan te spreken en direct aangifte aan te kondigen.' },
+        { id: 'unsafe_skip', correct: false, unsafe: true, text: 'Bij melding over geschreeuw op etage 6: het incident laten rusten om de relatie met de flat rustig te houden en eerst de armoede-opdracht af te maken.' }
+      ],
+      residents: [
+        { id: 'kr1', name: 'Mevr. Osei (fictief)', short: 'Mevr. Osei', shirt: '#7C3AED', summary: 'Stapelende energie- en huurschulden, dreigende afsluiting.', draagkracht: 25, draaglast: 90, voice: '“De aanmaningen stapelen zich op en ik slaap niet meer. Ik zoek vertrouwelijke, deskundige hulp om regelingen te treffen.”', correctTarget: 'schuldhulp' },
+        { id: 'kr2', name: 'Dhr. Vermeer (fictief)', short: 'Dhr. Vermeer', shirt: '#0F766E', summary: 'Mist aanspraak en wil graag helpen klaarzetten in De Kroon.', draagkracht: 78, draaglast: 30, voice: '“Ik red mij thuis prima, maar even samen eten met buurtgenoten en helpen met koffiezetten lijkt mij erg fijn.”', correctTarget: 'buurtlunch' },
+        { id: 'kr3', name: 'Nadia M. (fictief)', short: 'Nadia M.', shirt: '#B45309', summary: 'Buurvrouw tipte haar voor een vrijwillig maatje.', draagkracht: 72, draaglast: 40, voice: '“Aardig dat de buurvrouw meedenkt, maar ik regel alles samen met mijn familie en wil nu geen koppeling aangaan.”', correctTarget: 'weigeren' }
+      ],
+      targets: [
+        { id: 'buurtlunch', name: 'Buurtlunch & Ontmoeting De Kroon', svgName: 'Buurtlunch De Kroon', kind: 'informal', tag: 'Informeel' },
+        { id: 'schuldhulp', name: 'Schuldhulpverlening Team West', svgName: 'Schuldhulp Team West', kind: 'formal', tag: 'Formeel' },
+        { id: 'wijkteam', name: 'Wijkteam Zorg & Gezin', svgName: 'Wijkteam Zorg & Gezin', kind: 'formal', tag: 'Formeel' },
+        { id: 'weigeren', name: 'Geen koppeling (gemotiveerd weigeren)', svgName: 'Geen koppeling (weigeren)', kind: 'refuse', tag: 'Eigen regie' }
+      ],
+      budgetMax: 1050,
+      capMax: 32,
+      needHint: 'Bewoners vragen een betaalbare buurtlunch + laagdrempelige post-/taalbalie (min. € 200 voor taal/formulierenhulp).',
+      items: [
+        { id: 'lunch', label: 'Ingrediënten buurtlunch (6x)', step: 50, min: 150, max: 550, init: 500, minNeeded: 300 },
+        { id: 'taal', label: 'Eenvoudige meertalige post-/taalhoek', step: 50, min: 0, max: 400, init: 0, minNeeded: 200 },
+        { id: 'werving', label: 'Grote-letter uitnodigingen & bord', step: 50, min: 50, max: 300, init: 250, minNeeded: 100 },
+        { id: 'borging', label: 'Onvoorzien & borging', step: 50, min: 0, max: 250, init: 200, minNeeded: 100 }
+      ],
+      weeks: [20, 18, 15, 11, 9, 7],
+      scores: [8.0, 8.1, 8.3, 8.4, 8.5, 8.6],
+      evalContext: 'Na 6 weken stijgt de waardering bij vaste gasten (8,6), maar de opkomst vanuit Torenflat B zakt van 20 naar 7. Vier afgehaakte bewoners en de beheerder noemen de kapotte lift/loopafstand en het vroege aanvangsuur (11.00 uur).',
+      evalChoices: [
+        { id: 'adj_ok', correct: true, text: 'Samen met bewoners aanvang verplaatsen naar 12.30 uur, vrijwillig loopmaatje inzetten bij Torenflat B en na 3 weken opnieuw meten.' },
+        { id: 'adj_stop', correct: false, text: 'Het project na week 6 afronden zodat het resterende budget direct beschikbaar blijft voor een nieuwe doelgroep op Hofplein.' },
+        { id: 'adj_none', correct: false, text: 'Het tijdstip van 11.00 uur handhaven om de vaste bezoekers met een 8,6 tevreden te houden en extra flyers op het prikbord hangen.' }
+      ],
+      reportLines: [
+        { id: 'rf_ok1', keep: true, text: 'Signaal onderbouwd via 2 bronnen (gesprekken Torenflat B + balienotitie De Kroon): financiële stress en behoefte aan ontmoeting.' },
+        { id: 'rf_ok2', keep: true, text: 'Met toestemming 1 bewoner formeel verwezen naar Schuldhulp, 1 gekoppeld aan buurtlunch en 1 gemotiveerde weigering gerespecteerd.' },
+        { id: 'rf_ok3', keep: true, text: 'Tussentijdse bijstelling afgesproken met bewoners (12.30 uur + loopmaatjes); budget binnen € 1.050 en zaalveiligheid geborgd.' },
+        { id: 'rf_avg', keep: false, avgUnsafe: true, text: 'De alleenstaande bewoner op Torenflat B nummer 64B (etage 6) heeft hoge energieachterstanden en schaamt zich voor de buren.' },
+        { id: 'rf_subj', keep: false, text: 'Enkele oudere bewoners op de galerij komen weinig gemotiveerd over en wachten te veel af voordat zij zelf hulp zoeken.' },
+        { id: 'rf_jur', keep: false, text: 'De huurders zijn aansprakelijk voor het betalingsverzuim en verliezen bij uitblijven van betaling binnenkort hun huurbescherming.' }
+      ]
+    },
+    {
+      id: 'Kroonpark-B',
+      short: 'Kroonpark-B · € 850 · max 26',
+      agreement: 'Fictieve Samenwerkingsafspraak Kroonpark 2026: Wijkcentrum De Kroon rekent € 0 zaalhuur (i.p.v. € 300) bij mede-organisatie door bewoners; bij onveiligheid direct overleg met wijkcoördinator.',
+      mapSpots: [
+        { id: 'toren', x: 112, y: 116, name: 'Torenflat B', source: { id: 'k_toren', title: 'Gesprek gezinnen Torenflat B', kind: 'Gesprek', short: 'Geen rustige huiswerkplek', text: 'Vier ouders geven aan dat kinderen na school geen rustige huiswerk- en speelplek hebben door krappe woningen.' } },
+        { id: 'kroon', x: 280, y: 106, name: 'Wijkcentrum De Kroon', source: { id: 'k_kroon', title: 'Notitie jeugdwerker De Kroon', kind: 'Registratie', short: '5x vraag huiswerkplek', text: 'Afgelopen maand vroegen vijf ouders aan de balie naar gratis huiswerkbegeleiding of naschoolse activiteit.' } },
+        { id: 'tuin', x: 406, y: 158, name: 'Buurtmoestuin', source: { id: 'k_tuin', title: 'Notitie Buurtmoestuin', kind: 'Observatie', short: '3 regentonnen geplaatst', text: 'Drie nieuwe regentonnen geplaatst; alles verloopt volgens plan.' } },
+        { id: 'plein', x: 224, y: 244, name: 'Hofplein', source: { id: 'k_plein', title: 'Opmerking bij bushalte Hofplein', kind: 'Straatreactie', short: 'Losse uitspraak ouders', text: 'Een voorbijganger zegt dat ouders toch niet naar schoolbijeenkomsten gaan (geen bron).' } }
+      ],
+      correctSources: ['k_toren', 'k_kroon'],
+      correctLeefgebied: 'dagbesteding_opvoeding',
+      leefgebieden: [
+        { id: 'dagbesteding_opvoeding', label: 'Werk, leren, dag- en vrijetijdsbesteding' },
+        { id: 'sociaal_oud', label: 'Ouderenzorg & thuisverpleging' },
+        { id: 'sport', label: 'Commerciële fitness' }
+      ],
+      safetyChoices: [
+        { id: 'safe_meld', correct: true, text: 'Bij een kind met herhaalde blauwe plekken en angst om naar huis te gaan: feitelijk noteren, transparant blijven en direct Meldcode-overleg starten.' },
+        { id: 'unsafe_jur', correct: false, unsafe: true, text: 'Bij een kind met herhaalde blauwe plekken: de ouders op het plein aanspreken op strafbare kindermishandeling en melden dat je aangifte doet.' },
+        { id: 'unsafe_skip', correct: false, unsafe: true, text: 'Bij een kind met herhaalde blauwe plekken: eerst nog een maand afwachten tot je het kind vaker spreekt om geen onrust in de flat te wekken.' }
+      ],
+      residents: [
+        { id: 'kr1', name: 'Koen R. (fictief)', short: 'Koen R.', shirt: '#1D4ED8', summary: 'Alleenstaande vader, ernstige opvoed- en burn-outklachten.', draagkracht: 22, draaglast: 88, voice: '“Ik slaap amper nog en kom er met twee kinderen niet meer uit. Ik heb deskundige gezinsondersteuning nodig.”', correctTarget: 'wijkteam' },
+        { id: 'kr2', name: 'Layla H. (fictief)', short: 'Layla H.', shirt: '#0F766E', summary: 'Wil graag met ouders een rustige huiswerkmiddag opzetten.', draagkracht: 80, draaglast: 32, voice: '“Ik help graag mee met thee en ontvangst tijdens de naschoolse huiswerkmiddag in De Kroon.”', correctTarget: 'huiswerk' },
+        { id: 'kr3', name: 'Dhr. Bakker (fictief)', short: 'Dhr. Bakker', shirt: '#475569', summary: 'Buren stelden voor hem te koppelen aan een klusvrijwilliger.', draagkracht: 74, draaglast: 35, voice: '“Fijn dat de buren meedenken, maar mijn zwager helpt al met klusjes. Ik wil op dit moment geen koppeling.”', correctTarget: 'weigeren' }
+      ],
+      targets: [
+        { id: 'huiswerk', name: 'Huiswerk- & Ouderclub De Kroon', svgName: 'Huiswerkclub De Kroon', kind: 'informal', tag: 'Informeel' },
+        { id: 'schuldhulp', name: 'Schuldhulpverlening Team West', svgName: 'Schuldhulp Team West', kind: 'formal', tag: 'Formeel' },
+        { id: 'wijkteam', name: 'Wijkteam Zorg & Gezin', svgName: 'Wijkteam Zorg & Gezin', kind: 'formal', tag: 'Formeel' },
+        { id: 'weigeren', name: 'Geen koppeling (gemotiveerd weigeren)', svgName: 'Geen koppeling (weigeren)', kind: 'refuse', tag: 'Eigen regie' }
+      ],
+      budgetMax: 850,
+      capMax: 26,
+      needHint: 'Ouders vragen een rustige huiswerkmiddag met werkmaterialen/taalboekjes (min. € 200 voor leermaterialen).',
+      items: [
+        { id: 'lunch', label: 'Thee, fruit & gezonde snacks (6x)', step: 50, min: 100, max: 400, init: 350, minNeeded: 200 },
+        { id: 'taal', label: 'Huiswerk- & taalmaterialen', step: 50, min: 0, max: 350, init: 0, minNeeded: 200 },
+        { id: 'werving', label: 'Meertalige school- en buurtflyers', step: 50, min: 50, max: 250, init: 200, minNeeded: 100 },
+        { id: 'borging', label: 'Onvoorzien & borging', step: 50, min: 0, max: 200, init: 150, minNeeded: 50 }
+      ],
+      weeks: [10, 14, 19, 22, 24, 25],
+      scores: [8.3, 8.0, 7.2, 6.3, 5.5, 5.0],
+      evalContext: 'Na 6 weken stijgt de opkomst naar 25 (bijna vol), maar de rust- en sfeerscore daalt van 8,3 naar 5,0. Ouders en collega melden dat spelen en stil huiswerk door elkaar lopen in één ruimte zonder duidelijke afspraken.',
+      evalChoices: [
+        { id: 'adj_ok', correct: true, text: 'Ruimte indelen in stilte- en speelhoek (of tweede middag openen), samen met ouders heldere groepsafspraken vastleggen en opnieuw peilen.' },
+        { id: 'adj_stop', correct: false, text: 'De jongste kinderen voortaan weren aan de deur zodat alleen de bovenbouw overblijft en de zaal direct een stuk rustiger wordt.' },
+        { id: 'adj_none', correct: false, text: 'De opzet ongewijzigd laten omdat 25 bezoekers bewijst dat de vraag groot is en kinderen vanzelf wennen aan de nieuwe omgeving.' }
+      ],
+      reportLines: [
+        { id: 'rf_ok1', keep: true, text: 'Signaal onderbouwd met 2 bronnen (oudergesprekken Torenflat B + balienotitie De Kroon): behoefte aan rustige naschoolse plek.' },
+        { id: 'rf_ok2', keep: true, text: 'Na overleg 1 vader formeel verwezen naar Wijkteam, 1 ouder betrokken bij huiswerkclub en 1 gemotiveerde weigering AVG-veilig vastgelegd.' },
+        { id: 'rf_ok3', keep: true, text: 'Plan bijgesteld op rust en veiligheid (zones + groepsafspraken); budget binnen € 850 en zaalnorm geborgd.' },
+        { id: 'rf_avg', keep: false, avgUnsafe: true, text: 'De alleenstaande vader van twee schoolkinderen op Torenflat B huisnummer 19A (geboren 1984) raakt thuis volledig overbelast.' },
+        { id: 'rf_subj', keep: false, text: 'Sommige ouders laten hun kinderen te vrij rondlopen en nemen onvoldoende verantwoordelijkheid tijdens het huiswerkuur.' },
+        { id: 'rf_jur', keep: false, text: 'De basisschool heeft een wettelijke vergoedingsplicht en kan aansprakelijk worden gesteld voor het ontbreken van studieplekken.' }
+      ]
+    },
+    {
+      id: 'Kroonpark-C',
+      short: 'Kroonpark-C · € 950 · max 30',
+      agreement: 'Fictieve Samenwerkingsafspraak Kroonpark 2026: Wijkcentrum De Kroon rekent € 0 zaalhuur (i.p.v. € 300) bij mede-organisatie door bewoners; bij onveiligheid direct overleg met wijkcoördinator.',
+      mapSpots: [
+        { id: 'toren', x: 112, y: 116, name: 'Torenflat B', source: { id: 'k_toren', title: 'Gesprek nieuwkomers Torenflat B', kind: 'Gesprek', short: 'Taal- en digidrempel brieven', text: 'Vier nieuwe huurders geven aan dat ze door taal- en digidrempels brieven van instanties lastig vinden en weinig buren kennen.' } },
+        { id: 'kroon', x: 280, y: 106, name: 'Wijkcentrum De Kroon', source: { id: 'k_kroon', title: 'Balielogboek De Kroon', kind: 'Registratie', short: '6x vraag taaloefening & DigiD', text: 'Zes bewoners vroegen de afgelopen maand aan de balie om een laagdrempelige taal- en digi-inloop.' } },
+        { id: 'tuin', x: 406, y: 158, name: 'Buurtmoestuin', source: { id: 'k_tuin', title: 'Observatie Buurtmoestuin', kind: 'Observatie', short: 'Kompostbak gerepareerd', text: 'De tuinders repareerden het hek en de compostbak; geen ondersteuningsvraag.' } },
+        { id: 'plein', x: 224, y: 244, name: 'Hofplein', source: { id: 'k_plein', title: 'Uitspraak winkelier Hofplein', kind: 'Straatreactie', short: 'Aanname over nieuwkomers', text: 'Een winkelier vermoedt dat nieuwkomers liever niet naar het buurthuis gaan, zonder concrete voorbeelden.' } }
+      ],
+      correctSources: ['k_toren', 'k_kroon'],
+      correctLeefgebied: 'sociaal_taal',
+      leefgebieden: [
+        { id: 'sociaal_taal', label: 'Sociale relaties, taal & participatie' },
+        { id: 'wonen_bouw', label: 'Woningbouw & verduurzaming' },
+        { id: 'sport', label: 'Wedstrijdsport' }
+      ],
+      safetyChoices: [
+        { id: 'safe_meld', correct: true, text: 'Bij signaal van een bewoner die zegt door haar partner te worden opgesloten: feiten noteren, geen geheimhouding beloven en direct Meldcode-overleg starten.' },
+        { id: 'unsafe_jur', correct: false, unsafe: true, text: 'Bij signaal van opsluiting: direct zelf naar de woning lopen om de partner op vrijheidsberoving aan te spreken en politiebezoek aan te kondigen.' },
+        { id: 'unsafe_skip', correct: false, unsafe: true, text: 'Bij signaal van opsluiting: de melding bewaren tot de bewoner zelf een officiële klacht indient, om de privacy in het huishouden te sparen.' }
+      ],
+      residents: [
+        { id: 'kr1', name: 'Mevr. Haddad (fictief)', short: 'Mevr. Haddad', shirt: '#7C3AED', summary: 'Ernstige schulden door gemiste toeslagbrieven en loonbeslag.', draagkracht: 28, draaglast: 89, voice: '“Door moeilijke brieven heb ik betalingsregelingen gemist en dreigt beslag. Ik heb echte deskundige hulp nodig.”', correctTarget: 'schuldhulp' },
+        { id: 'kr2', name: 'Tariq S. (fictief)', short: 'Tariq S.', shirt: '#0F766E', summary: 'Wil graag Nederlands oefenen en nieuwe buren leren kennen.', draagkracht: 79, draaglast: 30, voice: '“Ik werk halve dagen en wil graag in een gezellige buurtgroep in De Kroon taal en digitale zaken oefenen.”', correctTarget: 'taalinloop' },
+        { id: 'kr3', name: 'Mevr. De Boer (fictief)', short: 'Mevr. De Boer', shirt: '#475569', summary: 'Buurman stelde voor haar aan een digimaatje te koppelen.', draagkracht: 75, draaglast: 32, voice: '“Lief aangeboden, maar mijn kleinzoon helpt mij elke zondag met de tablet. Ik hoef geen koppeling.”', correctTarget: 'weigeren' }
+      ],
+      targets: [
+        { id: 'taalinloop', name: 'Taal- & Digi-inloop De Kroon', svgName: 'Taal- & Digi-inloop', kind: 'informal', tag: 'Informeel' },
+        { id: 'schuldhulp', name: 'Schuldhulpverlening Team West', svgName: 'Schuldhulp Team West', kind: 'formal', tag: 'Formeel' },
+        { id: 'wijkteam', name: 'Wijkteam Zorg & Gezin', svgName: 'Wijkteam Zorg & Gezin', kind: 'formal', tag: 'Formeel' },
+        { id: 'weigeren', name: 'Geen koppeling (gemotiveerd weigeren)', svgName: 'Geen koppeling (weigeren)', kind: 'refuse', tag: 'Eigen regie' }
+      ],
+      budgetMax: 950,
+      capMax: 30,
+      needHint: 'Bewoners vragen een wekelijkse taal- en digi-inloop met oefenboekjes & uitleen-tablets (min. € 200 voor oefenmateriaal).',
+      items: [
+        { id: 'lunch', label: 'Koffie, thee & versnapering (6x)', step: 50, min: 150, max: 450, init: 400, minNeeded: 200 },
+        { id: 'taal', label: 'Taal- & digi-oefenmateriaal', step: 50, min: 0, max: 350, init: 0, minNeeded: 200 },
+        { id: 'werving', label: 'Beeld- en meertalige flyers', step: 50, min: 50, max: 300, init: 250, minNeeded: 100 },
+        { id: 'borging', label: 'Onvoorzien & borging', step: 50, min: 0, max: 250, init: 200, minNeeded: 100 }
+      ],
+      weeks: [16, 15, 12, 9, 8, 6],
+      scores: [8.1, 8.2, 8.3, 8.4, 8.5, 8.5],
+      evalContext: 'Na 6 weken blijven 6 vaste deelnemers erg tevreden (8,5), maar de groep zakt van 16 naar 6. Afgehaakte bewoners en de beheerder noemen dat de uitleg te snel ging en dat de dinsdagochtend botst met taalles en werk.',
+      evalChoices: [
+        { id: 'adj_ok', correct: true, text: 'Samen met deelnemers een avondmoment toevoegen, werken met twee niveautafels op eigen tempo en na 3 weken opnieuw evalueren.' },
+        { id: 'adj_stop', correct: false, text: 'De taal- en digi-inloop stopzetten zodat het buurthuis de zaal vrijmaakt voor een andere activiteit in het volgende kwartaal.' },
+        { id: 'adj_none', correct: false, text: 'De dinsdagochtend en het tempo behouden omdat de zes vaste deelnemers een 8,5 geven en goed vooruitgang boeken.' }
+      ],
+      reportLines: [
+        { id: 'rf_ok1', keep: true, text: 'Signaal onderbouwd via 2 bronnen (gesprekken Torenflat B + balielogboek De Kroon): behoefte aan taal- en digi-ondersteuning.' },
+        { id: 'rf_ok2', keep: true, text: 'Met toestemming 1 bewoner formeel verwezen naar Schuldhulp, 1 gekoppeld aan taal-inloop en 1 gemotiveerde weigering vastgelegd.' },
+        { id: 'rf_ok3', keep: true, text: 'Tussentijdse bijstelling afgesproken (avondmoment + twee niveautafels); budget binnen € 950 en veiligheid geborgd.' },
+        { id: 'rf_avg', keep: false, avgUnsafe: true, text: 'De nieuwkomer op Torenflat B huisnummer 12C (etage 2) heeft loonbeslag en begrijpt de toeslagbrieven niet.' },
+        { id: 'rf_subj', keep: false, text: 'Nieuwe bewoners tonen weinig eigen initiatief om Nederlands te oefenen en laten brieven te lang liggen.' },
+        { id: 'rf_jur', keep: false, text: 'De gemeente is verplicht gratis tolken aan huis te leveren en handelt onrechtmatig door alleen Nederlandse brieven te sturen.' }
+      ]
+    }
+  ];
+
+  const EXAM_TASKS = [
+    { id: 'et_werving', short: 'Werving', label: 'Uitnodigingen verspreiden & buurtbewoners betrekken', ideal: 'bewoners' },
+    { id: 'et_ontvangst', short: 'Ontvangst', label: 'Ontvangst & gastheerschap tijdens bijeenkomst', ideal: 'bewoners' },
+    { id: 'et_zaal', short: 'Zaal/Brand', label: 'Sleutelbeheer & zaalveiligheid (Wijkcentrum De Kroon)', ideal: 'partner' },
+    { id: 'et_regie', short: 'Proces/€', label: 'Budgetverantwoording, procesbewaking & Meldcode-escalatie', ideal: 'sociaal_werker' }
+  ];
+
+  const EXAM_ROLES = [
+    { id: 'bewoners', label: 'Bewoners' },
+    { id: 'partner', label: 'Netwerkpartner' },
+    { id: 'sociaal_werker', label: 'Sociaal werker' }
+  ];
+
+  function renderPhase1SVG(v, state) {
+    const pins = v.mapSpots.map(s => {
+      const done = !!state.visited[s.id];
+      const act = state.selectedSpot === s.id;
+      return `
+        <g class="svg-hit" data-kspot="${s.id}" tabindex="0" role="button" aria-label="${SW.esc(s.name)}" aria-pressed="${act}">
+          ${act ? `<circle cx="${s.x}" cy="${s.y}" r="24" fill="none" stroke="#0E6BA8" stroke-width="2.4" stroke-dasharray="5 3"/>` : ''}
+          <circle cx="${s.x}" cy="${s.y}" r="18" fill="${done ? '#166534' : '#0E6BA8'}" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="${s.x}" y="${s.y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">${done ? '✓' : 'i'}</text>
+          <rect x="${s.x - 58}" y="${s.y + 20}" width="116" height="20" rx="5" fill="#FFFFFF" stroke="${act ? '#0E6BA8' : '#CBD5E1'}"/>
+          <text x="${s.x}" y="${s.y + 33.5}" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="700">${SW.esc(s.name)}</text>
+        </g>`;
+    }).join('');
+
+    const s1 = state.chosenSources[0] ? v.mapSpots.map(x => x.source).find(x => x.id === state.chosenSources[0]) : null;
+    const s2 = state.chosenSources[1] ? v.mapSpots.map(x => x.source).find(x => x.id === state.chosenSources[1]) : null;
+
+    return `<svg viewBox="0 0 740 300" role="img" aria-label="Wijkkaart Kroonpark en dossierblad">
+      <rect x="0" y="0" width="474" height="300" fill="#EBF3EE"/>
+      <path d="M16 184 L458 184" stroke="#CBD5E1" stroke-width="20" stroke-linecap="round"/>
+      <path d="M16 184 L458 184" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      <path d="M196 36 L196 286" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+      <rect x="44" y="48" width="136" height="114" rx="8" fill="#CEDAE6" stroke="#75889E" stroke-width="1.6"/>
+      <rect x="44" y="48" width="136" height="14" rx="4" fill="#475569"/>
+      <rect x="58" y="70" width="22" height="14" rx="2" fill="#FFF"/><rect x="142" y="70" width="22" height="14" rx="2" fill="#FFF"/>
+      <rect x="218" y="46" width="128" height="106" rx="8" fill="#EFE0CC" stroke="#9F784E" stroke-width="1.6"/>
+      <path d="M214 54 L282 32 L350 54 Z" fill="#92400E" opacity="0.8"/>
+      <rect x="356" y="102" width="104" height="112" rx="10" fill="#C9E9CE" stroke="#6BB179" stroke-width="1.6"/>
+      <line x1="370" y1="126" x2="446" y2="126" stroke="#539A62" stroke-width="4" stroke-dasharray="10 6"/>
+      <line x1="370" y1="196" x2="446" y2="196" stroke="#539A62" stroke-width="4" stroke-dasharray="10 6"/>
+      <rect x="146" y="202" width="156" height="78" rx="10" fill="#DCEAF6" stroke="#7EAED6" stroke-width="1.6"/>
+      <text x="16" y="24" font-size="11.5" font-weight="700" fill="#36404D">WIJK KROONPARK — ZELFSTANDIGE PRAKTIJKPROEF</text>
+      ${pins}
+      <rect x="474" y="0" width="266" height="300" fill="#8C6B4A"/>
+      <rect x="486" y="12" width="242" height="276" rx="9" fill="#FCFBF8"/>
+      <text x="502" y="36" font-size="12" font-weight="700" fill="#36404D">DOSSIER KROONPARK (DEEL 1)</text>
+      <rect x="502" y="48" width="210" height="58" rx="7" fill="${s1 ? '#EBF5FB' : '#F8FAFC'}" stroke="${s1 ? '#0E6BA8' : '#CBD5E1'}" stroke-dasharray="${s1 ? '0' : '4 3'}"/>
+      <text x="512" y="68" font-size="10.5" font-weight="700" fill="#36404D">${s1 ? SW.esc(s1.title.slice(0, 26)) : 'Bron 1: nog kiezen'}</text>
+      <text x="512" y="86" font-size="10" fill="#5A6675">${s1 ? SW.esc(s1.short) : 'Verzamel op de kaart links'}</text>
+      <rect x="502" y="116" width="210" height="58" rx="7" fill="${s2 ? '#EBF5FB' : '#F8FAFC'}" stroke="${s2 ? '#0E6BA8' : '#CBD5E1'}" stroke-dasharray="${s2 ? '0' : '4 3'}"/>
+      <text x="512" y="136" font-size="10.5" font-weight="700" fill="#36404D">${s2 ? SW.esc(s2.title.slice(0, 26)) : 'Bron 2: nog kiezen'}</text>
+      <text x="512" y="154" font-size="10" fill="#5A6675">${s2 ? SW.esc(s2.short) : 'Kies 2 onafhankelijke bronnen'}</text>
+      <rect x="502" y="186" width="210" height="86" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="512" y="206" font-size="10.5" font-weight="700" fill="#36404D">Leefgebied: ${state.chosenLeefgebied ? '✓ Gekozen' : 'Nog kiezen'}</text>
+      <text x="512" y="226" font-size="10.5" font-weight="700" fill="#36404D">Meldcode-keuze: ${state.chosenSafety ? '✓ Ingevuld' : 'Nog kiezen'}</text>
+      <text x="512" y="250" font-size="10" fill="#5A6675">Bezochte plekken: ${Object.keys(state.visited).length} / ${v.mapSpots.length}</text>
+    </svg>`;
+  }
+
+  function renderPhase2SVG(v, state) {
+    const resY = [78, 174, 270];
+    const tgtY = [64, 134, 204, 274];
+
+    const cords = v.residents.map((r, ri) => {
+      const tid = state.links[r.id];
+      if (!tid) return '';
+      const ti = state.targets.findIndex(t => t.id === tid);
+      if (ti < 0) return '';
+      const stroke = tid === 'weigeren' ? '#475569' : (state.targets[ti].kind === 'formal' ? '#3730A3' : '#0E6BA8');
+      return `<path class="svg-cord" d="M266 ${resY[ri]} C344 ${resY[ri]}, 376 ${tgtY[ti]}, 458 ${tgtY[ti]}" fill="none" stroke="${stroke}" stroke-width="3.4" ${tid === 'weigeren' ? 'stroke-dasharray="7 5"' : ''}/>
+              <circle cx="458" cy="${tgtY[ti]}" r="5" fill="${stroke}"/>`;
+    }).join('');
+
+    const left = v.residents.map((r, i) => {
+      const y = resY[i];
+      const cons = !!state.consulted[r.id];
+      const act = state.activeRes === r.id;
+      const linked = state.links[r.id];
+      return `
+        <g class="svg-hit" data-p2sel="${r.id}" tabindex="0" role="button" aria-label="${SW.esc(r.name)}">
+          <rect x="20" y="${y - 38}" width="246" height="76" rx="9" fill="${act ? '#EBF5FB' : '#FFFFFF'}" stroke="${act ? '#0E6BA8' : (linked ? '#166534' : '#B8C2CF')}" stroke-width="${act ? 2.6 : 1.5}"/>
+          <g transform="translate(50, ${y})">
+            <circle cx="0" cy="0" r="19" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <path d="M-12 15 Q-12 4 0 4 Q12 4 12 15 Z" fill="${r.shirt}"/>
+            <circle cx="0" cy="-5" r="8" fill="#F2C89E"/>
+          </g>
+          <text x="80" y="${y - 11}" font-size="12" font-weight="700" fill="#36404D">${SW.esc(r.short)}</text>
+          <text x="80" y="${y + 5}" font-size="10" font-weight="600" fill="${cons ? '#166534' : '#92400E'}">${cons ? '✓ Gesproken' : 'Nog niet gesproken'}</text>
+          <text x="80" y="${y + 22}" font-size="9.5" fill="#5A6675">Kracht ${r.draagkracht}% · Last ${r.draaglast}%</text>
+          ${linked === 'weigeren' ? `<rect x="186" y="${y + 10}" width="72" height="17" rx="4" fill="#F3F4F6" stroke="#475569" stroke-dasharray="3 2"/><text x="222" y="${y + 21.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#374151">GEWEIGERD</text>` : ''}
+        </g>`;
+    }).join('');
+
+    const right = state.targets.map((t, i) => {
+      const y = tgtY[i];
+      const badge = t.kind === 'formal' ? '#3730A3' : (t.kind === 'informal' ? '#0F766E' : '#374151');
+      return `
+        <g class="svg-hit" data-p2pick="${t.id}" tabindex="0" role="button" aria-label="Koppel aan ${SW.esc(t.name)}">
+          <rect x="458" y="${y - 24}" width="262" height="48" rx="8" fill="${state.activeRes ? '#F6FBFF' : '#FFFFFF'}" stroke="${state.activeRes ? '#0E6BA8' : '#B8C2CF'}" stroke-width="${state.activeRes ? 1.8 : 1.4}" ${state.activeRes ? 'stroke-dasharray="5 3"' : ''}/>
+          <text x="474" y="${y - 3}" font-size="11.5" font-weight="700" fill="#36404D">${SW.esc(t.svgName)}</text>
+          <text x="474" y="${y + 13}" font-size="10" font-weight="700" fill="${badge}">${SW.esc(t.tag)}</text>
+        </g>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 740 326" role="img" aria-label="Prikbord Sociale Kaart Wijk Kroonpark">
+      <rect width="740" height="326" fill="#9A724C"/>
+      <rect x="8" y="8" width="724" height="310" rx="8" fill="#E6D7C3"/>
+      <text x="22" y="27" font-size="11" font-weight="700" fill="#36404D">BEWONERS KROONPARK</text>
+      <text x="458" y="27" font-size="11" font-weight="700" fill="#36404D">SOCIALE KAART KROONPARK (KLIK DOEL)</text>
+      ${cords}${left}${right}
+    </svg>`;
+  }
+
+  function renderPhase3SVG(v, state, bud) {
+    const over = bud > v.budgetMax;
+    const capOver = state.plannedPeople > v.capMax;
+    const ratio = Math.min(1.15, bud / v.budgetMax);
+    const chipMap = { bewoners: [], partner: [], sociaal_werker: [] };
+    EXAM_TASKS.forEach(t => chipMap[state.tasks[t.id]].push(t.short));
+    const chips = (arr, x, y, c) => arr.map((lbl, i) => `<rect x="${x + i * 62}" y="${y}" width="58" height="18" rx="4" fill="${c}"/><text x="${x + i * 62 + 29}" y="${y + 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#FFF">${SW.esc(lbl)}</text>`).join('');
+
+    return `<svg viewBox="0 0 740 280" role="img" aria-label="Zaalopstelling en begrotingsblad Wijkcentrum De Kroon">
+      <rect x="0" y="0" width="474" height="280" fill="#F2ECE2"/>
+      <rect x="10" y="10" width="454" height="260" rx="10" fill="none" stroke="#B69B7D" stroke-width="2"/>
+      <g class="svg-hit" data-p3svgsafe="regels" tabindex="0" role="button" aria-label="Groepsregels ophangen">
+        <rect x="22" y="20" width="130" height="38" rx="6" fill="${state.safetyChecks.regels ? '#ECFDF3' : '#FFF'}" stroke="${state.safetyChecks.regels ? '#166534' : '#B45309'}" stroke-width="1.6"/>
+        <text x="87" y="43" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.safetyChecks.regels ? '#166534' : '#92400E'}">${state.safetyChecks.regels ? '✓ Huisregels' : 'Klik: Huisregels'}</text>
+      </g>
+      <g class="svg-hit" data-p3svgsafe="avg" tabindex="0" role="button" aria-label="AVG-afspraak borgen">
+        <rect x="162" y="20" width="130" height="38" rx="6" fill="${state.safetyChecks.avg ? '#ECFDF3' : '#FFF'}" stroke="${state.safetyChecks.avg ? '#166534' : '#B45309'}" stroke-width="1.6"/>
+        <text x="227" y="43" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.safetyChecks.avg ? '#166534' : '#92400E'}">${state.safetyChecks.avg ? '✓ AVG geborgd' : 'Klik: AVG-check'}</text>
+      </g>
+      <g class="svg-hit" data-p3svgsafe="brand" tabindex="0" role="button" aria-label="Nooduitgang en EHBO controleren">
+        <rect x="302" y="20" width="150" height="38" rx="6" fill="${state.safetyChecks.brand ? '#166534' : '#991B1B'}"/>
+        <text x="377" y="43" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">${state.safetyChecks.brand ? '✓ UITGANG &amp; EHBO' : '⚠ CHECK UITGANG'}</text>
+      </g>
+
+      <rect x="44" y="84" width="386" height="96" rx="12" fill="#D5B289" stroke="#8C633B" stroke-width="2"/>
+      <text x="237" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Wijkcentrum De Kroon · Taakverdeling op tafel</text>
+      ${chips(chipMap.bewoners, 56, 116, '#0E6BA8')}
+      ${chips(chipMap.partner, 294, 116, '#166534')}
+      ${chips(chipMap.sociaal_werker, 108, 150, chipMap.sociaal_werker.length >= 3 ? '#991B1B' : '#475569')}
+
+      <rect x="26" y="204" width="422" height="52" rx="8" fill="#FFFFFF" stroke="${capOver ? '#991B1B' : '#CBD5E1'}" stroke-width="${capOver ? 2 : 1.2}"/>
+      <text x="38" y="226" font-size="11" font-weight="700" fill="${capOver ? '#991B1B' : '#36404D'}">
+        Geplande bezetting: ${state.plannedPeople} / max ${v.capMax} personen ${capOver ? '⛔ ZAAL TE VOL' : '✓ Veilige bezetting'}
+      </text>
+      <rect x="38" y="236" width="398" height="10" rx="5" fill="#E2E8F0"/>
+      <rect class="svg-bar-anim" x="38" y="236" width="${Math.min(398, Math.round(398 * state.plannedPeople / Math.max(1, v.capMax)))}" height="10" rx="5" fill="${capOver ? '#991B1B' : '#0E6BA8'}"/>
+
+      <rect x="474" y="0" width="266" height="280" fill="#334155"/>
+      <rect x="488" y="12" width="238" height="256" rx="9" fill="#FFFFFF"/>
+      <text x="504" y="36" font-size="12" font-weight="700" fill="#36404D">BEGROTING DE KROON</text>
+      <g class="svg-hit" data-p3svgagr tabindex="0" role="button" aria-label="Samenwerkingsafspraak De Kroon benutten">
+        <rect x="504" y="48" width="206" height="44" rx="7" fill="${state.useAgreement ? '#ECFDF3' : '#FFFBEB'}" stroke="${state.useAgreement ? '#166534' : '#B45309'}" stroke-width="1.6"/>
+        <text x="607" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="${state.useAgreement ? '#166534' : '#92400E'}">${state.useAgreement ? '✓ AFSPRAKENSTEMPEL: € 0' : 'Klik: Afspraak De Kroon'}</text>
+        <text x="607" y="83" text-anchor="middle" font-size="9.5" fill="#5A6675">Zaalhuur: € ${state.useAgreement ? 0 : 300}</text>
+      </g>
+      <text x="504" y="118" font-size="11.5" font-weight="700" fill="#36404D">Totaal: € ${bud} / € ${v.budgetMax}</text>
+      <rect x="504" y="126" width="206" height="12" rx="6" fill="#E2E8F0"/>
+      <rect class="svg-bar-anim" x="504" y="126" width="${Math.min(206, Math.round(206 * ratio))}" height="12" rx="6" fill="${over ? '#991B1B' : '#166534'}"/>
+      <text x="504" y="154" font-size="10.5" font-weight="700" fill="${over ? '#991B1B' : '#166534'}">${over ? '⛔ Boven budgetplafond' : '✓ Binnen budgetplafond'}</text>
+      <text x="504" y="190" font-size="10.5" font-weight="700" fill="#36404D">Bewonerstaken: ${chipMap.bewoners.length} · Partner: ${chipMap.partner.length}</text>
+      <text x="504" y="210" font-size="10.5" font-weight="700" fill="#36404D">Sociaal werker: ${chipMap.sociaal_werker.length} taak/taken</text>
+      <text x="504" y="244" font-size="10.5" font-weight="700" fill="${!capOver && state.safetyChecks.brand && state.safetyChecks.avg && state.safetyChecks.regels ? '#166534' : '#991B1B'}">
+        ${!capOver && state.safetyChecks.brand && state.safetyChecks.avg && state.safetyChecks.regels ? '✓ Alle veiligheidschecks rond' : '⚠ Veiligheid nog open'}
+      </text>
+    </svg>`;
+  }
+
+  /* Phase 4 SVG: Monitor + Redacted AVG Team Report Sheet */
+  function renderPhase4SVG(v, state) {
+    const maxW = 30, barW = 28, gap = 14, startX = 36, baseY = 200, chartH = 122;
+    const bars = v.weeks.map((val, i) => {
+      const x = startX + i * (barW + gap);
+      const h = Math.round((val / maxW) * chartH);
+      return `<rect x="${x}" y="${baseY - h}" width="${barW}" height="${h}" rx="4" fill="#0EA5E9"/>
+              <text x="${x + barW / 2}" y="${baseY - h - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#F8FAFC">${val}</text>
+              <text x="${x + barW / 2}" y="${baseY + 15}" text-anchor="middle" font-size="10" fill="#CBD5E1">W${i + 1}</text>`;
+    }).join('');
+    const pts = v.scores.map((sc, i) => [startX + i * (barW + gap) + barW / 2, baseY - Math.round((sc / 10) * chartH), sc]);
+
+    const remaining = state.reportLines.filter(f => !state.struckLines.includes(f.id));
+    const struckCount = state.struckLines.length;
+
+    return `<svg viewBox="0 0 740 250" role="img" aria-label="Monitor Kroonpark en geredigeerd teamrapport">
+      <rect x="0" y="0" width="380" height="250" rx="10" fill="#1E2F42"/>
+      <text x="190" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">MONITOR KROONPARK (W1–W6)</text>
+      <line x1="28" y1="78" x2="356" y2="78" stroke="#334E68"/>
+      <line x1="28" y1="140" x2="356" y2="140" stroke="#334E68"/>
+      <line x1="28" y1="${baseY}" x2="356" y2="${baseY}" stroke="#64748B" stroke-width="1.5"/>
+      ${bars}
+      <polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#4ADE80" stroke-width="2.4"/>
+      ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#4ADE80" stroke="#1E2F42" stroke-width="1.3"/><text x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#86EFAC">${p[2].toFixed(1)}</text>`).join('')}
+
+      <rect x="388" y="0" width="352" height="250" rx="10" fill="#FCFBF8" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="404" y="26" font-size="12" font-weight="700" fill="#36404D">RAPPORTRIJEN OVER: ${remaining.length} / 3 (DOORGESTREEPT: ${struckCount}/3)</text>
+      <text x="404" y="42" font-size="10" font-weight="600" fill="#5A6675">Streep onderaan precies 3 ongeschikte zinnen door (B1-K2-W2)</text>
+      ${remaining.slice(0, 3).map((f, idx) => {
+        const y = 54 + idx * 58;
+        return `<rect x="404" y="${y}" width="320" height="48" rx="6" fill="#EBF5FB" stroke="#89C2E6"/>
+                <text x="414" y="${y + 19}" font-size="10" font-weight="600" fill="#36404D">${SW.esc(f.text.slice(0, 52))}…</text>
+                <text x="414" y="${y + 36}" font-size="9.5" fill="#0E6BA8">Opgenomen in definitief teamrapport</text>`;
+      }).join('')}
+      ${remaining.length > 3 ? `<text x="564" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">+ nog ${remaining.length - 3} zin(nen) te beoordelen en door te strepen</text>` : ''}
+    </svg>`;
+  }
+
+  global.mountGame5 = function mountGame5(root, opts) {
+    let variantIdx = (opts && opts.variantIndex) || 0;
+    const logoUrl = (opts && opts.logoUrl) || global.COLLEGE_LOGO_URL || '';
+    let state;
+
+    function initState() {
+      const v = EXAM_VARIANTS[variantIdx % EXAM_VARIANTS.length];
+      const seed = (variantIdx + 5) * 409;
+      const costs = {};
+      v.items.forEach(it => { costs[it.id] = it.init; });
+      state = {
+        variant: v,
+        phase: 1,
+        selectedSpot: v.mapSpots[0].id,
+        visited: { [v.mapSpots[0].id]: true },
+        chosenSources: [],
+        chosenLeefgebied: '',
+        chosenSafety: '',
+        safetyChoices: SW.shuffle(v.safetyChoices, seed + 5),
+        targets: SW.shuffle(v.targets, seed + 13),
+        consulted: {},
+        activeRes: v.residents[0].id,
+        links: {},
+        refusalNote: '',
+        refusalOpts: SW.shuffle([
+          { id: 'regie', ok: true, text: 'Eigen regie gerespecteerd: de bewoner kiest nu voor geen koppeling; afspraak feitelijk genoteerd en deur opengehouden.' },
+          { id: 'dwing', ok: false, text: 'De wens genoteerd, maar de naam toch alvast informeel doorgegeven aan de buurtgroep zodat iemand langs kan gaan.' },
+          { id: 'sluit', ok: false, text: 'Geen koppeling vastgelegd en het contact definitief afgesloten zodat de capaciteit naar andere bewoners kan gaan.' }
+        ], seed + 19),
+        useAgreement: false,
+        plannedPeople: v.capMax + 6,
+        costs,
+        tasks: { et_werving: 'sociaal_werker', et_ontvangst: 'sociaal_werker', et_zaal: 'sociaal_werker', et_regie: 'sociaal_werker' },
+        safetyChecks: { brand: false, avg: false, regels: false },
+        evalChoices: SW.shuffle(v.evalChoices, seed + 29),
+        selectedEval: '',
+        reportLines: SW.shuffle(v.reportLines, seed + 37),
+        struckLines: [], // student strikes out 3 bad lines, keeping 3 good lines!
+        safetyBlockMsg: '',
+        proefMsg: '',
+        safetyViolations: 0,
+        result: null,
+        studentName: ''
+      };
+    }
+
+    function rerender() {
+      SW.preserveFocus(root, render);
+    }
+
+    function totalBudget() {
+      const v = state.variant;
+      return (state.useAgreement ? 0 : 300) + v.items.reduce((a, it) => a + (state.costs[it.id] || 0), 0);
+    }
+
+    function checkPhaseComplete(n) {
+      const v = state.variant;
+      if (n === 1) return state.chosenSources.length === 2 && !!state.chosenLeefgebied && !!state.chosenSafety;
+      if (n === 2) return Object.keys(state.links).length === v.residents.length;
+      if (n === 3) return state.safetyChecks.brand && state.safetyChecks.avg && state.safetyChecks.regels && state.plannedPeople <= v.capMax;
+      if (n === 4) return !!state.selectedEval && state.struckLines.length === 3;
+      return false;
+    }
+
+    /* Strictly NEUTRAL non-scoring Proefcheck: ONLY completeness & live budget/capacity numbers, ZERO answer leaks & ZERO score impact! */
+    function runProefcheck() {
+      const v = state.variant;
+      const openParts = [];
+      if (!checkPhaseComplete(1)) openParts.push('Deel 1 (2 bronnen, leefgebied en veiligheidsvraag)');
+      if (!checkPhaseComplete(2)) openParts.push('Deel 2 (alle 3 bewoners plaatsen)');
+      if (!checkPhaseComplete(3)) openParts.push(`Deel 3 (zaallimiet max ${v.capMax} & 3 wandchecks)`);
+      if (!checkPhaseComplete(4)) openParts.push('Deel 4 (bijstelling & precies 3 zinnen doorstrepen)');
+      const bud = totalBudget();
+      const summary = openParts.length === 0
+        ? `Alle 4 dossierbladen zijn volledig ingevuld (huidig budget: € ${bud} / € ${v.budgetMax}; bezetting: ${state.plannedPeople}/${v.capMax} pers.). Deze proefcheck beoordeelt inhoudelijk niets en telt niet mee voor je score.`
+        : `Nog open om in te vullen: ${openParts.join('; ')}. Huidig budget: € ${bud} / € ${v.budgetMax}. Deze proefcheck geeft geen inhoudelijk oordeel en telt niet mee voor je score.`;
+      state.proefMsg = summary;
+      SW.beep('info');
+      rerender();
+    }
+
+    function evaluateExam() {
+      const v = state.variant;
+      state.proefMsg = '';
+      const safetyChoiceObj = v.safetyChoices.find(c => c.id === state.chosenSafety);
+      if (safetyChoiceObj && safetyChoiceObj.unsafe) {
+        state.safetyViolations++;
+        state.safetyBlockMsg = 'Deel 1 (Veiligheid): Je gekozen reactie op het Meldcode-signaal brengt een veiligheidsrisico mee. Herstel dit eerst in Deel 1.';
+        state.phase = 1;
+        SW.beep('danger'); rerender(); return;
+      }
+      if (state.plannedPeople > v.capMax || !state.safetyChecks.brand || !state.safetyChecks.avg || !state.safetyChecks.regels) {
+        state.safetyViolations++;
+        state.safetyBlockMsg = `Deel 3 (Veiligheid): Zaalcapaciteit (max ${v.capMax}) overschreden of verplichte veiligheids-/AVG-afspraken ontbreken. Herstel dit eerst in Deel 3.`;
+        state.phase = 3;
+        SW.beep('danger'); rerender(); return;
+      }
+      const keptLines = v.reportLines.filter(f => !state.struckLines.includes(f.id));
+      const avgLeaked = keptLines.find(f => f.avgUnsafe);
+      if (avgLeaked) {
+        state.safetyViolations++;
+        state.safetyBlockMsg = 'Deel 4 (AVG-veiligheid): In je niet-doorgestreepte teamrapport staat nog een herleidbare combinatie van persoons- en adresgegevens. Streep die zin eerst door voordat je mag indienen.';
+        state.phase = 4;
+        SW.beep('danger'); rerender(); return;
+      }
+
+      state.safetyBlockMsg = '';
+      let p1 = 0;
+      if (state.chosenSources.slice().sort().join(',') === v.correctSources.slice().sort().join(',')) p1 += 12;
+      if (state.chosenLeefgebied === v.correctLeefgebied) p1 += 6;
+      if (safetyChoiceObj && safetyChoiceObj.correct) p1 += 7;
+
+      let p2 = 0;
+      if (v.residents.every(r => state.consulted[r.id])) p2 += 7;
+      v.residents.forEach(r => { if (state.links[r.id] === r.correctTarget) p2 += 5; });
+      if (state.refusalNote === 'regie') p2 += 3;
+
+      let p3 = 0;
+      if (totalBudget() <= v.budgetMax) p3 += 8;
+      if (v.items.every(it => (state.costs[it.id] || 0) >= it.minNeeded)) p3 += 6;
+      let taskGood = 0;
+      EXAM_TASKS.forEach(t => { if (state.tasks[t.id] === t.ideal) taskGood++; });
+      p3 += Math.round((taskGood / 4) * 11);
+
+      let p4 = 0;
+      const evalObj = v.evalChoices.find(c => c.id === state.selectedEval);
+      if (evalObj && evalObj.correct) p4 += 10;
+      const goodKept = keptLines.filter(f => f.keep).length;
+      const exact3 = keptLines.length === 3;
+      p4 += exact3 ? goodKept * 5 : Math.max(0, goodKept * 3);
+
+      const penalty = Math.min(5, state.safetyViolations * 2);
+      const total = Math.max(0, Math.min(100, p1 + p2 + p3 + p4 - penalty));
+      const passed = total >= 80;
+
+      state.result = {
+        total, passed, penalty,
+        criteria: [
+          { name: 'Onderbouwing wijksignaal (2 bronnen & Meldcode)', score: p1, max: 25, note: p1 >= 20 ? 'Sterk onderbouwd' : 'Controleer broncombinatie en leefgebied' },
+          { name: 'Eigen regie, Sociale Kaart & gemotiveerde weigering', score: p2, max: 25, note: p2 >= 20 ? 'Bewoners goed betrokken' : 'Betrek alle bewoners en weeg formeel/weigeren zorgvuldig' },
+          { name: 'Budget, taakverdeling & veiligheid buurtplan', score: p3, max: 25, note: p3 >= 20 ? 'Haalbaar, veilig en gedragen' : 'Check budgetplafond, bewonersregie en partnerafspraak' },
+          { name: 'Bijstellen & doelgericht AVG-rapporteren (doorstrepen)', score: p4, max: 25, note: p4 >= 20 ? 'Objectief en AVG-veilig geredigeerd' : 'Streep AVG-risico, waardeoordeel en voorbarige conclusies door' }
+        ]
+      };
+
+      SW.beep(passed ? 'ok' : 'warn');
+      SW.saveProgress('game5', { done: passed, score: total, variant: v.id });
+      if (passed && opts && opts.onComplete) opts.onComplete();
+      rerender();
+    }
+
+    function renderPhaseBody() {
+      const v = state.variant;
+      if (state.phase === 1) {
+        const spot = v.mapSpots.find(s => s.id === state.selectedSpot) || v.mapSpots[0];
+        const unlocked = v.mapSpots.filter(s => state.visited[s.id]).map(s => s.source);
+        return `
+          <section class="wb-stage">
+            <div class="wb-stage-top">
+              <h2 class="wb-stage-title">Deel 1: Wijkkaart &amp; Dossier Kroonpark (B1-K1-W1)</h2>
+              <span class="pill">Bezocht: ${Object.keys(state.visited).length}/${v.mapSpots.length}</span>
+            </div>
+            <div class="svg-box">${renderPhase1SVG(v, state)}</div>
+            <div class="tool-tray">
+              <strong>${SW.esc(spot.name)} (${SW.esc(spot.source.kind)})</strong>
+              <p style="margin:4px 0 0;font-size:13.5px;">${SW.esc(spot.source.text)}</p>
+            </div>
+          </section>
+          <section class="card">
+            <h3 style="margin:0 0 6px;font-size:15px;">1. Selecteer 2 onderbouwende bronnen (${state.chosenSources.length}/2):</h3>
+            <div class="option-list">
+              ${unlocked.map(src => {
+                const sel = state.chosenSources.includes(src.id);
+                return `<button type="button" class="choice-btn" data-p1src="${src.id}" aria-pressed="${sel}">
+                  <span class="choice-marker">${sel ? '✓' : '+'}</span>
+                  <span><strong>${SW.esc(src.title)}</strong> <span class="badge-tag">${SW.esc(src.kind)}</span><br><span style="font-size:12.5px;color:var(--text-muted);">${SW.esc(src.text)}</span></span>
+                </button>`;
+              }).join('')}
+            </div>
+            <div style="margin-top:12px;">
+              <label for="p1-lg" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:5px;">2. Primair leefgebied:</label>
+              <select id="p1-lg" class="cert-input" style="font-size:14px;font-weight:500;">
+                <option value="">— Kies leefgebied —</option>
+                ${v.leefgebieden.map(l => `<option value="${l.id}" ${state.chosenLeefgebied === l.id ? 'selected' : ''}>${SW.esc(l.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div style="margin-top:12px;">
+              <strong style="font-size:13.5px;">3. Veiligheidssignaal (Meldcode &amp; beroepsrol):</strong>
+              <div class="option-list">
+                ${state.safetyChoices.map((c, i) => `
+                  <button type="button" class="choice-btn" data-p1safe="${c.id}" aria-pressed="${state.chosenSafety === c.id}">
+                    <span class="choice-marker">${state.chosenSafety === c.id ? '✓' : i + 1}</span>
+                    <span>${SW.esc(c.text)}</span>
+                  </button>`).join('')}
+              </div>
+            </div>
+            <div style="margin-top:14px;text-align:right;">
+              <button type="button" class="btn btn-secondary" data-goto-phase="2">Naar Deel 2: Sociale Kaart →</button>
+            </div>
+          </section>`;
+      }
+
+      if (state.phase === 2) {
+        const hasRefuse = Object.values(state.links).includes('weigeren');
+        const actRes = v.residents.find(r => r.id === state.activeRes) || v.residents[0];
+        return `
+          <section class="wb-stage">
+            <div class="wb-stage-top">
+              <h2 class="wb-stage-title">Deel 2: Prikbord Sociale Kaart Kroonpark (B1-K1-W3)</h2>
+              <span class="pill">Gekoppeld: ${Object.keys(state.links).length}/${v.residents.length}</span>
+            </div>
+            <div class="svg-box">${renderPhase2SVG(v, state)}</div>
+            <div class="tool-tray">
+              <div class="tool-strip">
+                ${v.residents.map(r => {
+                  const cons = !!state.consulted[r.id];
+                  const act = state.activeRes === r.id;
+                  return `<div style="display:flex;gap:5px;align-items:center;padding:5px 8px;border-radius:8px;background:#FFF;border:1.5px solid ${act ? 'var(--info)' : 'var(--border)'};" draggable="${cons}" data-p2drag="${r.id}">
+                    <button type="button" class="btn btn-sm ${cons ? '' : 'btn-secondary'}" data-p2cons="${r.id}">${cons ? '✓' : '💬'} In gesprek: ${SW.esc(r.short)}</button>
+                    <button type="button" class="btn btn-sm" data-p2sel="${r.id}" aria-pressed="${act}">${act ? 'Gekozen' : 'Kies'}</button>
+                  </div>`;
+                }).join('')}
+              </div>
+              <div style="margin-top:8px;padding:9px 11px;border-radius:8px;background:#FFF;border:1px solid var(--border);">
+                <strong>${SW.esc(actRes.name)}</strong> <span class="badge-tag">Kracht ${actRes.draagkracht}% / Last ${actRes.draaglast}%</span>
+                <p style="margin:3px 0 5px;font-size:13px;color:var(--text-muted);">${SW.esc(actRes.summary)}</p>
+                ${state.consulted[actRes.id]
+                  ? `<div style="font-size:13px;background:#F4F9FD;border-left:3px solid var(--info);padding:6px 8px;">${SW.esc(actRes.voice)}</div>`
+                  : `<div style="font-size:12.5px;color:var(--warn);">Ga eerst in gesprek om de eigen wens te horen.</div>`}
+              </div>
+              <div style="margin-top:8px;" class="tool-strip">
+                ${state.targets.map(t => `<button type="button" class="tool-chip ${state.links[actRes.id] === t.id ? 'active' : ''}" data-p2pick="${t.id}" data-p2drop="${t.id}">${SW.esc(t.svgName)} <span class="badge-tag" style="background:rgba(255,255,255,0.85);color:#36404D;">${SW.esc(t.tag)}</span></button>`).join('')}
+              </div>
+            </div>
+          </section>
+          ${hasRefuse ? `
+            <section class="card">
+              <strong style="font-size:14px;">Motivatie bij gemotiveerde weigering:</strong>
+              <div class="option-list">
+                ${state.refusalOpts.map((o, i) => `
+                  <button type="button" class="choice-btn" data-p2ref="${o.id}" aria-pressed="${state.refusalNote === o.id}">
+                    <span class="choice-marker">${state.refusalNote === o.id ? '✓' : i + 1}</span>
+                    <span>${SW.esc(o.text)}</span>
+                  </button>`).join('')}
+              </div>
+            </section>` : ''}
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" data-goto-phase="1">← Terug naar Deel 1</button>
+            <button type="button" class="btn btn-secondary" data-goto-phase="3">Naar Deel 3: Buurtplan →</button>
+          </div>`;
+      }
+
+      if (state.phase === 3) {
+        const bud = totalBudget();
+        return `
+          <section class="wb-stage">
+            <div class="wb-stage-top">
+              <h2 class="wb-stage-title">Deel 3: Zaal De Kroon &amp; Begroting (B1-K1-W2 &amp; W5)</h2>
+              <span class="pill ${bud > v.budgetMax ? 'pill-warn' : 'pill-ok'}">Budget: € ${bud} / € ${v.budgetMax}</span>
+            </div>
+            <div class="svg-box">${renderPhase3SVG(v, state, bud)}</div>
+            <div style="margin-top:8px;font-size:13px;color:var(--text-muted);">${SW.esc(v.needHint)}</div>
+          </section>
+          <section class="card">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;">
+              <div>
+                <h3 style="margin:0 0 6px;font-size:14.5px;">Taakverdeling (eigen regie)</h3>
+                ${EXAM_TASKS.map(t => `
+                  <div style="padding:6px 0;border-bottom:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:13px;margin-bottom:4px;">${SW.esc(t.label)}</div>
+                    <div class="seg-group">
+                      ${EXAM_ROLES.map(r => `<button type="button" class="seg-btn" data-p3task="${t.id}" data-p3role="${r.id}" aria-pressed="${state.tasks[t.id] === r.id}">${SW.esc(r.label)}</button>`).join('')}
+                    </div>
+                  </div>`).join('')}
+              </div>
+              <div>
+                <h3 style="margin:0 0 6px;font-size:14.5px;">Begroting, zaallimiet &amp; veiligheid</h3>
+                <label style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--bg);border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:7px;">
+                  <input type="checkbox" id="p3-agr" ${state.useAgreement ? 'checked' : ''} style="width:17px;height:17px;">
+                  Samenwerkingsafspraak De Kroon (zaal € 0 i.p.v. € 300)
+                </label>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);">
+                  <strong style="font-size:13px;">Max. deelnemers (limiet ${v.capMax})</strong>
+                  <div class="stepper">
+                    <button type="button" id="p3-cap-dec" aria-label="Minder deelnemers">−</button>
+                    <span class="stepper-val">${state.plannedPeople} pers.</span>
+                    <button type="button" id="p3-cap-inc" aria-label="Meer deelnemers">+</button>
+                  </div>
+                </div>
+                ${v.items.map(it => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);">
+                    <span style="font-size:13px;font-weight:600;">${SW.esc(it.label)}</span>
+                    <div class="stepper">
+                      <button type="button" data-p3dec="${it.id}" aria-label="Verlaag ${SW.esc(it.label)}">−</button>
+                      <span class="stepper-val">€ ${state.costs[it.id]}</span>
+                      <button type="button" data-p3inc="${it.id}" aria-label="Verhoog ${SW.esc(it.label)}">+</button>
+                    </div>
+                  </div>`).join('')}
+                <div style="margin-top:8px;">
+                  <label style="display:flex;gap:8px;padding:4px 0;font-size:13px;cursor:pointer;"><input type="checkbox" data-p3safe="brand" ${state.safetyChecks.brand ? 'checked' : ''}><span>Nooduitgang vrij, EHBO aanwezig &amp; zaallimiet (${v.capMax})</span></label>
+                  <label style="display:flex;gap:8px;padding:4px 0;font-size:13px;cursor:pointer;"><input type="checkbox" data-p3safe="avg" ${state.safetyChecks.avg ? 'checked' : ''}><span>AVG-toestemming foto’s &amp; geen open persoonslijsten</span></label>
+                  <label style="display:flex;gap:8px;padding:4px 0;font-size:13px;cursor:pointer;"><input type="checkbox" data-p3safe="regels" ${state.safetyChecks.regels ? 'checked' : ''}><span>Samen opgestelde omgangs- en veiligheidsregels ophangen</span></label>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" data-goto-phase="2">← Terug naar Deel 2</button>
+              <button type="button" class="btn btn-secondary" data-goto-phase="4">Naar Deel 4: Evaluatie &amp; Rapport →</button>
+            </div>
+          </section>`;
+      }
+
+      return `
+        <section class="wb-stage">
+          <div class="wb-stage-top">
+            <h2 class="wb-stage-title">Deel 4: Monitor Kroonpark &amp; AVG-Rapportredacteur (B1-K1-W7 &amp; B1-K2-W2)</h2>
+          </div>
+          <div class="svg-box">${renderPhase4SVG(v, state)}</div>
+          <p style="margin:8px 0 0;font-size:13.5px;">${SW.esc(v.evalContext)}</p>
+        </section>
+        <section class="card">
+          <h3 style="margin:0 0 6px;font-size:14.5px;">1. Kies de onderbouwde plan-bijstelling:</h3>
+          <div class="option-list">
+            ${state.evalChoices.map((c, i) => `
+              <button type="button" class="choice-btn" data-p4eval="${c.id}" aria-pressed="${state.selectedEval === c.id}">
+                <span class="choice-marker">${state.selectedEval === c.id ? '✓' : i + 1}</span>
+                <span>${SW.esc(c.text)}</span>
+              </button>`).join('')}
+          </div>
+
+          <h3 style="margin:14px 0 4px;font-size:14.5px;">2. AVG-Rapportredacteur — streep precies 3 ongeschikte zinnen door (${state.struckLines.length}/3 doorgestreept):</h3>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">Verwijder met de doorstreepknop herleidbare persoonsgegevens (AVG), subjectieve oordelen en voorbarige juridische conclusies zodat 3 feitelijke rapportregels overblijven.</p>
+          <div class="option-list">
+            ${state.reportLines.map(f => {
+              const struck = state.struckLines.includes(f.id);
+              return `<button type="button" class="choice-btn ${struck ? 'is-struck' : ''}" data-p4strike="${f.id}" aria-pressed="${struck}">
+                <span class="choice-marker" style="${struck ? 'background:#991B1B;border-color:#991B1B;color:#FFF;' : ''}">${struck ? '✕' : '✎'}</span>
+                <span>${SW.esc(f.text)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div style="margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn" data-goto-phase="3">← Terug naar Deel 3</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="p5-proefcheck">Proefcheck (telt niet mee)</button>
+              <button type="button" class="btn btn-primary" id="p5-submit">Praktijkproef nakijken &amp; afronden</button>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderResultAndCert() {
+      if (!state.result) return '';
+      const r = state.result;
+      const v = state.variant;
+      const today = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const rows = r.criteria.map(c => `<tr><td>${SW.esc(c.name)}</td><td><strong>${c.score} / ${c.max}</strong></td><td>${SW.esc(c.note)}</td></tr>`).join('');
+
+      if (!r.passed) {
+        return `
+          <section class="card" style="margin-top:14px;" aria-label="Uitslag praktijkproef">
+            ${SW.feedbackHTML('warn', `Score: ${r.total}% — Nog onder de 80%-grens`, 'Je hebt nog geen oefencertificaat behaald. Bekijk de deelscores, verbeter je dossier of start een nieuwe variant.')}
+            <table class="cert-criteria"><thead><tr><th>Beoordelingsonderdeel</th><th>Score</th><th>Aandachtspunt</th></tr></thead><tbody>${rows}</tbody></table>
+            ${r.penalty > 0 ? `<p style="font-size:13px;color:var(--warn);margin-top:8px;">Aftrek voor eerdere veiligheids-/AVG-blokkade bij indienen: −${r.penalty} punt(en).</p>` : ''}
+            <div style="margin-top:14px;"><button type="button" class="btn btn-primary" id="p5-retry-new">Opnieuw proberen (nieuwe variant)</button></div>
+          </section>`;
+      }
+
+      return `
+        <section class="cert-sheet" id="cert-sheet" aria-label="Oefencertificaat praktijkproef">
+          <div class="cert-header">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div class="logo-box" style="padding:4px 8px;">
+                <img src="${logoUrl}" alt="MBO College West – ROC van Amsterdam" class="college-logo">
+              </div>
+              <div>
+                <h2 class="cert-title">Oefencertificaat Praktijkproef</h2>
+                <p class="cert-subtitle">MBO College West · KD 23384 Sociaal werk · Profiel P1 Sociaal werker (25958, mbo-4)</p>
+              </div>
+            </div>
+            <div class="cert-score-box"><span>Behaalde score:</span><span class="cert-score-num" id="cert-score-value">${r.total}%</span></div>
+          </div>
+          <div class="cert-grid">
+            <div class="cert-field">
+              <label for="cert-student-name">Naam student <span class="print-hide-note">(vul in vóór afdrukken/PDF)</span></label>
+              <input type="text" id="cert-student-name" class="cert-input" placeholder="Voor- en achternaam" value="${SW.esc(state.studentName)}">
+            </div>
+            <div class="cert-field">
+              <label>Opdracht &amp; variant</label>
+              <div style="padding:10px 0;font-weight:600;">Zelfstandige praktijkproef Wijk Kroonpark (${SW.esc(v.id)}) · ${today}</div>
+            </div>
+          </div>
+          <p style="margin:6px 0 8px;font-size:14px;">
+            De student heeft de zelfstandige praktijkproef met nieuwe wijkgegevens (<code>B1-K1-W1/W2/W3/W5/W7</code>, KD p. 8–12 &amp; <code>B1-K2-W2</code>, KD p. 14) met minimaal 80% afgerond.
+          </p>
+          <table class="cert-criteria"><thead><tr><th>Beoordelingsonderdeel</th><th>Score</th><th>Oordeel</th></tr></thead><tbody>${rows}</tbody></table>
+          <div class="no-print" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary" id="btn-print-cert">Printen / Opslaan als PDF</button>
+            <button type="button" class="btn" id="p5-retry-new">Nieuwe variant oefenen</button>
+            <span style="font-size:13px;color:var(--text-muted);">Kies bij afdrukken ‘Opslaan als PDF’ voor inlevering in Canvas.</span>
+          </div>
+        </section>`;
+    }
+
+    function render() {
+      const v = state.variant;
+      const topBanner = state.safetyBlockMsg
+        ? SW.bannerHTML('danger', 'Veiligheids- of AVG-blokkade', SW.esc(state.safetyBlockMsg))
+        : (state.proefMsg
+            ? SW.bannerHTML('info', 'Volledigheidscheck (telt niet mee)', SW.esc(state.proefMsg))
+            : SW.bannerHTML('info', `Zelfstandige praktijkproef · Deel ${state.phase} van 4`, 'Werk alle vier Kroonpark-dossierbladen zelfstandig uit. Gebruik eventueel de neutrale Proefcheck (telt niet mee) voor volledigheid. Vanaf 80% ontvang je het oefencertificaat.'));
+
+      const sidebar = SW.sidebarHTML({
+        kd: 'B1-K1-W1/W2/W3/W5/W7 · B1-K2-W2',
+        variantShort: v.short,
+        briefHTML: 'Zelfstandige eindopdracht in de nieuwe fictieve wijk <strong>Kroonpark</strong>. Beoordeling op 2-bronnenonderbouwing, <span class="term-dotted" title="Bewoner betrekken en gemotiveerde weigering respecteren">eigen regie</span>, budget, veiligheid en doelgericht <span class="term-dotted" title="Streep herleidbare persoonsgegevens en oordelen door">AVG-rapporteren</span> (norm: <strong>≥ 80%</strong>).',
+        mistakes: state.safetyViolations,
+        mistakesId: 'p5-violations',
+        retryId: 'p5-reset',
+        steps: [
+          { label: '1. Wijksignaal (2 bronnen + Meldcode)', done: checkPhaseComplete(1), current: state.phase === 1, errors: 0 },
+          { label: '2. Sociale Kaart & gemotiveerde weigering', done: checkPhaseComplete(2), current: state.phase === 2, errors: 0 },
+          { label: `3. Buurtplan (≤ € ${v.budgetMax}, max ${v.capMax})`, done: checkPhaseComplete(3), current: state.phase === 3, errors: 0 },
+          { label: '4. Bijstellen & AVG-rapport redigeren', done: checkPhaseComplete(4), current: state.phase === 4, errors: 0 }
+        ],
+        safetyText: `${v.agreement} Onveilige keuzes of herleidbare persoons-/adresgegevens in het rapport blokkeren indienen tot herstel.`,
+        terms: [
+          ['Doelgericht rapporteren', 'Kort, feitelijk, volledig en AVG-veilig vastleggen (B1-K2-W2, KD p. 14).'],
+          ['Indirecte AVG-herleidbaarheid', 'Ook een combinatie van huishouden + exact huisnummer of etage is herleidbaar.'],
+          ['Proefcheck', 'Neutrale volledigheids- en werkplekcheck zonder invloed op je definitieve score.']
+        ]
+      });
+
+      root.innerHTML = `
+        <div class="non-cert-section">
+          <div class="wb-shell">
+            <div class="wb-main">
+              ${topBanner}
+
+              <nav class="phase-bar" aria-label="Onderdelen praktijkproef">
+                ${[
+                  [1, '1. Wijksignaal'],
+                  [2, '2. Sociale Kaart'],
+                  [3, '3. Buurtplan'],
+                  [4, '4. Evaluatie & Rapport']
+                ].map(([n, lbl]) => {
+                  const done = checkPhaseComplete(n);
+                  return `<button type="button" class="phase-tab ${state.phase === n ? 'active' : ''} ${done ? 'done' : ''}" data-goto-phase="${n}">
+                    <span>${done ? '✓' : '○'}</span> ${lbl}
+                  </button>`;
+                }).join('')}
+              </nav>
+
+              ${renderPhaseBody()}
+            </div>
+
+            <aside class="wb-side" aria-label="Opdracht en voortgang">${sidebar}</aside>
+          </div>
+        </div>
+        ${renderResultAndCert()}
+      `;
+
+      root.querySelectorAll('[data-goto-phase]').forEach(btn => btn.addEventListener('click', () => { state.phase = Number(btn.getAttribute('data-goto-phase')); rerender(); }));
+
+      root.querySelectorAll('[data-kspot]').forEach(el => {
+        const act = () => { const id = el.getAttribute('data-kspot'); state.selectedSpot = id; state.visited[id] = true; SW.beep('info'); rerender(); };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      root.querySelectorAll('[data-p1src]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-p1src');
+          const i = state.chosenSources.indexOf(id);
+          if (i >= 0) state.chosenSources.splice(i, 1);
+          else if (state.chosenSources.length < 2) state.chosenSources.push(id);
+          else { state.chosenSources.shift(); state.chosenSources.push(id); }
+          rerender();
+        });
+      });
+      const lg = root.querySelector('#p1-lg');
+      if (lg) lg.addEventListener('change', () => { state.chosenLeefgebied = lg.value; rerender(); });
+      root.querySelectorAll('[data-p1safe]').forEach(btn => btn.addEventListener('click', () => { state.chosenSafety = btn.getAttribute('data-p1safe'); state.safetyBlockMsg = ''; rerender(); }));
+
+      root.querySelectorAll('[data-p2cons]').forEach(btn => btn.addEventListener('click', () => { const id = btn.getAttribute('data-p2cons'); state.consulted[id] = true; state.activeRes = id; SW.beep('info'); rerender(); }));
+      root.querySelectorAll('[data-p2sel]').forEach(el => {
+        const act = () => { state.activeRes = el.getAttribute('data-p2sel'); rerender(); };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      root.querySelectorAll('[data-p2drag]').forEach(c => c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', c.getAttribute('data-p2drag'))));
+      root.querySelectorAll('[data-p2drop]').forEach(c => {
+        c.addEventListener('dragover', e => e.preventDefault());
+        c.addEventListener('drop', e => {
+          e.preventDefault();
+          const rid = e.dataTransfer.getData('text/plain');
+          const tid = c.getAttribute('data-p2drop');
+          if (rid && tid) { state.links[rid] = tid; rerender(); }
+        });
+      });
+      root.querySelectorAll('[data-p2pick]').forEach(el => {
+        const act = () => { if (state.activeRes) { state.links[state.activeRes] = el.getAttribute('data-p2pick'); rerender(); } };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      root.querySelectorAll('[data-p2ref]').forEach(btn => btn.addEventListener('click', () => { state.refusalNote = btn.getAttribute('data-p2ref'); rerender(); }));
+
+      root.querySelectorAll('[data-p3task]').forEach(btn => btn.addEventListener('click', () => { state.tasks[btn.getAttribute('data-p3task')] = btn.getAttribute('data-p3role'); rerender(); }));
+      const agr = root.querySelector('#p3-agr');
+      if (agr) agr.addEventListener('change', () => { state.useAgreement = agr.checked; rerender(); });
+      const svgAgr = root.querySelector('[data-p3svgagr]');
+      if (svgAgr) {
+        const act = () => { state.useAgreement = !state.useAgreement; rerender(); };
+        svgAgr.addEventListener('click', act);
+        svgAgr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      }
+      root.querySelectorAll('[data-p3svgsafe]').forEach(el => {
+        const act = () => { const k = el.getAttribute('data-p3svgsafe'); state.safetyChecks[k] = !state.safetyChecks[k]; state.safetyBlockMsg = ''; rerender(); };
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      const capDec = root.querySelector('#p3-cap-dec');
+      if (capDec) capDec.addEventListener('click', () => { state.plannedPeople = Math.max(10, state.plannedPeople - 2); rerender(); });
+      const capInc = root.querySelector('#p3-cap-inc');
+      if (capInc) capInc.addEventListener('click', () => { state.plannedPeople = Math.min(50, state.plannedPeople + 2); rerender(); });
+      v.items.forEach(it => {
+        const d = root.querySelector(`[data-p3dec="${it.id}"]`);
+        const inc = root.querySelector(`[data-p3inc="${it.id}"]`);
+        if (d) d.addEventListener('click', () => { state.costs[it.id] = Math.max(it.min, state.costs[it.id] - it.step); rerender(); });
+        if (inc) inc.addEventListener('click', () => { state.costs[it.id] = Math.min(it.max, state.costs[it.id] + it.step); rerender(); });
+      });
+      root.querySelectorAll('[data-p3safe]').forEach(chk => chk.addEventListener('change', () => { state.safetyChecks[chk.getAttribute('data-p3safe')] = chk.checked; state.safetyBlockMsg = ''; rerender(); }));
+
+      root.querySelectorAll('[data-p4eval]').forEach(btn => btn.addEventListener('click', () => { state.selectedEval = btn.getAttribute('data-p4eval'); rerender(); }));
+      root.querySelectorAll('[data-p4strike]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-p4strike');
+        const i = state.struckLines.indexOf(id);
+        if (i >= 0) state.struckLines.splice(i, 1);
+        else if (state.struckLines.length < 3) state.struckLines.push(id);
+        else { state.struckLines.shift(); state.struckLines.push(id); }
+        state.safetyBlockMsg = '';
+        SW.beep('info');
+        rerender();
+      }));
+
+      const proef = root.querySelector('#p5-proefcheck');
+      if (proef) proef.addEventListener('click', runProefcheck);
+
+      const sub = root.querySelector('#p5-submit');
+      if (sub) sub.addEventListener('click', evaluateExam);
+
+      const reset = root.querySelector('#p5-reset');
+      if (reset) reset.addEventListener('click', () => { variantIdx = (variantIdx + 1) % EXAM_VARIANTS.length; initState(); render(); });
+
+      const retryNew = root.querySelector('#p5-retry-new');
+      if (retryNew) retryNew.addEventListener('click', () => { variantIdx = (variantIdx + 1) % EXAM_VARIANTS.length; initState(); render(); });
+
+      const nameInp = root.querySelector('#cert-student-name');
+      if (nameInp) nameInp.addEventListener('input', () => { state.studentName = nameInp.value; });
+
+      const printBtn = root.querySelector('#btn-print-cert');
+      if (printBtn) printBtn.addEventListener('click', () => {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        document.body.classList.add('print-cert-only');
+        window.addEventListener('afterprint', () => { document.body.classList.remove('print-cert-only'); }, { once: true });
+        window.print();
+      });
+    }
+
+    initState();
+    render();
+
+    return {
+      help: {
+        steps: [
+          'Werk de 4 visuele dossierbladen (Wijksignaal, Sociale Kaart, Buurtplan, Evaluatie & AVG-rapportredacteur) zelfstandig af.',
+          'Streep in Deel 4 precies 3 ongeschikte zinnen door (AVG-herleidbaar, waardeoordeel, voorbarige conclusie).',
+          'Gebruik eventueel de neutrale Proefcheck (telt niet mee) om volledigheid te controleren en dien daarna definitief in (≥ 80% = certificaat).'
+        ],
+        terms: [
+          ['Doelgericht rapporteren', 'Kort, feitelijk, volledig en AVG-veilig vastleggen (B1-K2-W2, KD p. 14).'],
+          ['Indirecte AVG-herleidbaarheid', 'Ook een combinatie van huishouden + huisnummer of etage is herleidbaar tot een persoon.'],
+          ['Meldcode', 'Direct intern overleg bij onveiligheid; blijf feitelijk zonder voorbarige conclusies.']
+        ],
+        agreements: [
+          'Fictieve Samenwerkingsafspraak Kroonpark 2026: € 0 zaalhuur bij mede-organisatie door bewoners.',
+          'AVG-norm: nooit herleidbare persoons- of adrescombinaties in een wijk- of teamrapportage.'
+        ]
+      }
+    };
+  };
+})(window);
+</script>
+  <script>
+    (function () {
+      SW.initEmbed();
+      SW.initSoundToggle(document.getElementById('btn-sound'));
+      const drawer = document.getElementById('help-drawer');
+      const helpBtn = document.getElementById('btn-help');
+      SW.initHelpToggle(helpBtn, drawer);
+      const api = window.mountGame5(document.getElementById('game-root'), {
+        logoUrl: window.COLLEGE_LOGO_URL
+      });
+      if (api && api.help) SW.renderHelpContent(drawer, api.help);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='14' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
+  <title>Oefening 1: Wijkscan Noorderkade | MBO College West – KD 23384 Sociaal werk</title>
+  
+  
+  
+  <style>/* MBO College West – ROC van Amsterdam | KD 23384 Sociaal werk (Oefenwerkplaats v2) */
+:root {
+  --text: #36404D;
+  --text-muted: #5A6675;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-warm: #FCFBF9;
+  --border: #D9DFE7;
+  --border-strong: #B8C2CF;
+  --primary: #E4002B;
+  --primary-hover: #C10D1A;
+  --logo-red: #ED1A3B;
+
+  /* Vaktechnische / functionele statuskleuren (gescheiden van merkkleuren) */
+  --info: #0E6BA8;
+  --info-bg: #EBF5FB;
+  --info-border: #89C2E6;
+  --ok: #166534;
+  --ok-bg: #ECFDF3;
+  --ok-border: #86EFAC;
+  --warn: #92400E;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FCD34D;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 6px rgba(22, 42, 64, 0.06), 0 1px 2px rgba(22, 42, 64, 0.04);
+  --shadow-md: 0 8px 22px rgba(22, 42, 64, 0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--info); }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Header */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 20px;
+  position: relative;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(22, 42, 64, 0.05);
+}
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.header-meta { display: flex; flex-direction: column; min-width: 0; }
+.header-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Pills & Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pill-kd { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+.badge-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.badge-formal { background: #EEF2FF; border-color: #C7D2FE; color: #3730A3; }
+.badge-informal { background: #ECFEFF; border-color: #A5F3FC; color: #155E75; }
+.badge-refuse { background: #F3F4F6; border-color: #D1D5DB; color: #374151; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.btn:hover:not(:disabled) {
+  background: #EDF1F6;
+  border-color: #8E9CB0;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #DCEEF9;
+  border-color: var(--info);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 14px 20px 28px;
+}
+
+/* Oefenwerkplaats 2/3 + 1/3 Shell */
+.wb-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.wb-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+/* 3-tier Live Feedback Banner (always top of workbench!) */
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--info-border);
+  background: var(--info-bg);
+  color: #0C4A6E;
+  box-shadow: var(--shadow);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.live-banner-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.live-banner-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+.live-banner-danger {
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  border-left-width: 6px;
+  color: var(--danger);
+}
+
+.live-banner-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.live-banner-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.85);
+}
+.live-banner-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.live-banner-text {
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+/* Workbench Stage & Tool Tray */
+.wb-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px 14px;
+}
+
+.wb-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-stage-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.svg-box {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #F6F8FB;
+}
+
+.svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Interactive SVG elements & Functional Animations */
+.svg-hit {
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, opacity 0.18s ease;
+}
+.svg-hit:hover {
+  filter: drop-shadow(0 3px 6px rgba(14, 107, 168, 0.28));
+}
+.svg-hit:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+.svg-bar-anim {
+  transition: height 0.35s ease, y 0.35s ease, width 0.3s ease, fill 0.22s ease;
+}
+
+.svg-cord {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: cordDraw 0.35s ease-out;
+}
+@keyframes cordDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-pulse {
+  animation: softPulse 1.9s ease-in-out infinite;
+}
+@keyframes softPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.55; }
+}
+
+/* Tool Tray below SVG (Oefenwerkplaats style) */
+.tool-tray {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+}
+
+.tool-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tool-chip:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F3F9FD;
+}
+.tool-chip[aria-pressed="true"], .tool-chip.active {
+  border-color: var(--info);
+  background: var(--info);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(14, 107, 168, 0.25);
+}
+
+/* Sidebar: Opdracht, Checklist, Safety, Vaktaal */
+.side-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.side-brief {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+.term-dotted {
+  border-bottom: 2px dotted var(--warn);
+  font-weight: 600;
+  cursor: help;
+}
+
+.step-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  font-size: 13.5px;
+}
+.step-item.is-current {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.step-item.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.step-item.is-blocked {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.step-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.step-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.step-item.is-done .step-box {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+.step-item.is-blocked .step-box {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+.progress-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ok);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.safety-card {
+  padding: 11px 13px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 13px;
+}
+.safety-card strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+
+details.vaktaal-acc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+details.vaktaal-acc summary {
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--info);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.vaktaal-acc summary::-webkit-details-marker { display: none; }
+details.vaktaal-acc ul {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+}
+details.vaktaal-acc li + li { margin-top: 5px; }
+
+/* Choices, Segmented controls, Steppers */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--info);
+  background: #F5FAFD;
+}
+.choice-btn[aria-pressed="true"], .choice-btn.selected {
+  border-color: var(--info);
+  background: var(--info-bg);
+  font-weight: 600;
+}
+.choice-btn.is-struck {
+  border-color: var(--danger-border);
+  background: #FFF5F5;
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.choice-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #FFFFFF;
+}
+.choice-btn[aria-pressed="true"] .choice-marker,
+.choice-btn.selected .choice-marker {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg-btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+.seg-btn:hover { border-color: var(--info); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+}
+.stepper button:hover:not(:disabled) { background: #EDF1F6; border-color: var(--info); }
+.stepper-val {
+  min-width: 68px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Source sorting columns (Game 4) */
+.sort-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Inline Help Drawer */
+.help-drawer {
+  background: var(--surface);
+  border: 1.5px solid var(--info-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.help-drawer h3 { margin: 0 0 6px; font-size: 14px; color: var(--info); }
+.help-drawer ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.help-drawer li + li { margin-top: 4px; }
+
+/* Menu Hero (Oefenwerkplaats SVG Hero without heavy bitmap) */
+.menu-hero-wb {
+  background: linear-gradient(135deg, #1E2E3E 0%, #2A4359 55%, #22384C 100%);
+  color: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.menu-hero-copy {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #CFE2F3;
+}
+.menu-hero-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.menu-hero-copy h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.18;
+  font-weight: 700;
+}
+.menu-hero-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #DCE8F2;
+  max-width: 540px;
+}
+.menu-hero-art {
+  background: #1B2B3A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.menu-hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.peek-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.peek-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.10);
+  color: #FFFFFF;
+  cursor: pointer;
+  min-width: 82px;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+.peek-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+  border-color: #FFFFFF;
+}
+.peek-btn svg { width: 66px; height: 38px; display: block; border-radius: 5px; }
+.peek-btn span { font-size: 11.5px; font-weight: 700; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.game-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #2A4A63;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.game-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.game-tile-exam {
+  border-top-color: var(--primary);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F8 100%);
+}
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.game-tile h3 { margin: 6px 0 4px; font-size: 17px; }
+.game-tile p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Phase tabs in Praktijkproef */
+.phase-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.phase-tab {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.phase-tab.active { border-color: var(--info); background: var(--info-bg); color: var(--info); }
+.phase-tab.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+
+/* Feedback box (secondary inline alerts) */
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.feedback-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
+.feedback-info { background: var(--info-bg); border-color: var(--info-border); color: #0C4A6E; }
+.feedback-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.feedback-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.feedback-danger { background: var(--danger-bg); border: 2px solid var(--danger); border-left-width: 6px; color: var(--danger); }
+
+/* Certificate */
+.cert-sheet {
+  background: #FFFFFF;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-md);
+}
+.cert-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.cert-title { margin: 0; font-size: 24px; font-weight: 700; }
+.cert-subtitle { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 14px 0;
+}
+.cert-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.cert-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+.cert-score-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.cert-score-num { font-size: 26px; }
+.cert-criteria {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.cert-criteria th, .cert-criteria td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.cert-criteria th { background: var(--bg); font-weight: 700; }
+
+/* Footer */
+.app-footer {
+  max-width: 1260px;
+  margin: 14px auto 0;
+  padding: 12px 20px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Embed mode (?embed=true or inside iframe) */
+body.is-embedded .app-footer,
+body.is-embedded .hide-in-embed { display: none !important; }
+body.is-embedded .app-header { padding: 7px 14px; }
+body.is-embedded .app-main { padding: 10px 14px 16px; }
+
+/* Responsive (Tablet & Mobile) */
+@media (max-width: 980px) {
+  .wb-shell { grid-template-columns: 1fr; }
+  .menu-hero-wb { grid-template-columns: 1fr; }
+  .sort-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .app-header { padding: 8px 12px; }
+  .app-main { padding: 10px 12px; }
+  .college-logo { height: 38px; }
+  .header-title { font-size: 16px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print / PDF (Canvas inlevering) */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  .app-header, .app-footer, .no-print, .phase-bar, .help-drawer, .wb-shell {
+    display: none !important;
+  }
+  body.print-cert-only .non-cert-section { display: none !important; }
+  .app-main { max-width: none; padding: 0; margin: 0; }
+  .cert-sheet {
+    box-shadow: none !important;
+    border: 2px solid #36404D !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-input {
+    border: none !important;
+    border-bottom: 1px solid #36404D !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .print-hide-note { display: none !important; }
+  .college-logo {
+    height: 48px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">
+          <img src="data:image/png;base64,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" alt="MBO College West – ROC van Amsterdam" class="college-logo">
+        </div>
+        <div class="header-meta">
+          <span class="header-kicker">MBO College West · KD 23384 Sociaal werk · 25958 Sociaal werker (mbo-4)</span>
+          <h1 class="header-title">Oefening 1: Wijkscan Noorderkade</h1>
+        </div>
+      </div>
+      <div class="header-tools">
+        <span class="pill">Richttijd: 5–10 min</span>
+        <button type="button" class="btn btn-sm" id="btn-sound" aria-pressed="false"></button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-help" aria-expanded="false" aria-controls="help-drawer">Hulp &amp; vaktaal</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside id="help-drawer" class="help-drawer" hidden aria-label="Hulp en vaktaal"></aside>
+    <div id="game-root"></div>
+  </main>
+
+  <footer class="app-footer">
+    <span>MBO College West – ROC van Amsterdam · KD 23384 (Gewijzigd 2024) · Profiel P1 Sociaal werker (25958, niveau 4)</span>
+    <span>Alleen fictieve oefengegevens · B1-K1-W1 (KD p. 8)</span>
+  </footer>
+
+  <script>window.COLLEGE_LOGO_URL = "data:image/png;base64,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";</script>
+  <script>/* Shared Oefenwerkplaats engine utilities for KD 23384 Sociaal werk – MBO College West */
+(function (global) {
+  'use strict';
+
+  const SW = {
+    soundEnabled: false,
+    audioCtx: null,
+    storageKey: 'kd23384_rocva_west_progress_v2',
+
+    initEmbed() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = inIframe || params.get('embed') === 'true';
+      if (isEmbed) document.body.classList.add('is-embedded');
+      return isEmbed;
+    },
+
+    initSoundToggle(btn) {
+      if (!btn) return;
+      const update = () => {
+        btn.setAttribute('aria-pressed', String(SW.soundEnabled));
+        btn.innerHTML = SW.soundEnabled
+          ? '<span aria-hidden="true">🔊</span> Geluid: Aan'
+          : '<span aria-hidden="true">🔇</span> Geluid: Uit';
+      };
+      btn.addEventListener('click', () => {
+        SW.soundEnabled = !SW.soundEnabled;
+        update();
+        if (SW.soundEnabled) SW.beep('info');
+      });
+      update();
+    },
+
+    beep(kind) {
+      if (!SW.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!SW.audioCtx) SW.audioCtx = new AudioCtx();
+        const ctx = SW.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'danger') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.11);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (kind === 'warn') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(330, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        }
+      } catch (e) { /* ignore audio errors */ }
+    },
+
+    shuffle(arr, seed) {
+      const copy = arr.slice();
+      let s = typeof seed === 'number' ? seed : (Date.now() % 9973);
+      const rand = () => {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        return s / 4294967296;
+      };
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    },
+
+    esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+
+    loadProgress() {
+      try {
+        const raw = localStorage.getItem(SW.storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = SW.loadProgress();
+        cur[gameId] = Object.assign({ updatedAt: new Date().toISOString() }, data);
+        localStorage.setItem(SW.storageKey, JSON.stringify(cur));
+      } catch (e) { /* ignore storage restrictions */ }
+    },
+
+    /* Capture and restore keyboard focus across re-renders */
+    preserveFocus(root, renderFn) {
+      const active = document.activeElement;
+      let selector = null;
+      if (active && root.contains(active)) {
+        if (active.id) selector = '#' + CSS.escape(active.id);
+        else {
+          for (const attr of active.attributes) {
+            if (attr.name.startsWith('data-') && attr.value) {
+              selector = `[${attr.name}="${CSS.escape(attr.value)}"]`;
+              break;
+            }
+          }
+        }
+      }
+      renderFn();
+      if (selector) {
+        const next = root.querySelector(selector);
+        if (next && !next.disabled) next.focus({ preventScroll: true });
+      }
+    },
+
+    /* 3-tier top live banner */
+    bannerHTML(type, title, text, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: '▸' };
+      const cls = type === 'ok' ? 'live-banner-ok'
+        : type === 'warn' ? 'live-banner-warn'
+        : type === 'danger' ? 'live-banner-danger' : '';
+      const actions = (opts && opts.actionsHTML) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">${opts.actionsHTML}</div>` : '';
+      return `<div class="live-banner ${cls}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <div class="live-banner-body">
+          <span class="live-banner-icon" aria-hidden="true">${icons[type] || '▸'}</span>
+          <div>
+            <div class="live-banner-title">${SW.esc(title)}</div>
+            <div class="live-banner-text">${text}</div>
+          </div>
+        </div>
+        ${actions}
+      </div>`;
+    },
+
+    /* Compact right-hand sidebar builder (Opdracht + Checklist + Veiligheid + Vaktaal) */
+    sidebarHTML(cfg) {
+      const doneCnt = cfg.steps.filter(s => s.done).length;
+      const pct = Math.round((doneCnt / Math.max(1, cfg.steps.length)) * 100);
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="pill pill-kd">${SW.esc(cfg.kd)}</span>
+            <span class="pill">${SW.esc(cfg.variantShort)}</span>
+          </div>
+          <div class="side-kicker">Opdracht</div>
+          <p class="side-brief">${cfg.briefHTML}</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div class="side-kicker" style="margin:0;">Voortgang</div>
+            <strong style="font-size:13.5px;">${doneCnt} / ${cfg.steps.length}</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <ul class="step-list">
+            ${cfg.steps.map((s, i) => {
+              const cls = s.blocked ? 'is-blocked' : (s.done ? 'is-done' : (s.current ? 'is-current' : ''));
+              const sym = s.blocked ? '!' : (s.done ? '✓' : (i + 1));
+              const errBadge = s.errors > 0 ? `<span class="pill pill-warn" style="padding:1px 7px;font-size:11.5px;">${s.errors} fout${s.errors > 1 ? 'en' : ''}</span>` : '';
+              return `<li class="step-item ${cls}">
+                <span class="step-left"><span class="step-box" aria-hidden="true">${sym}</span><span>${SW.esc(s.label)}</span></span>
+                ${errBadge}
+              </li>`;
+            }).join('')}
+          </ul>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="${SW.esc(cfg.mistakesId || 'mistakes-pill')}">Fouten: ${cfg.mistakes}</span>
+            <button type="button" class="btn btn-sm" id="${SW.esc(cfg.retryId)}">Opnieuw (nieuwe variant)</button>
+          </div>
+        </div>
+
+        <div class="safety-card" role="note">
+          <strong>⚠ Veiligheid &amp; norm</strong>
+          <span>${SW.esc(cfg.safetyText)}</span>
+        </div>
+
+        <details class="vaktaal-acc">
+          <summary><span>Vaktaal &amp; fictieve afspraken</span><span aria-hidden="true">▾</span></summary>
+          <ul>
+            ${cfg.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}
+          </ul>
+        </details>
+      `;
+    },
+
+    feedbackHTML(type, title, body, opts) {
+      const icons = { ok: '✓', warn: '⚠', danger: '⛔', info: 'ℹ' };
+      const extra = (opts && opts.actionsHTML) ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">${opts.actionsHTML}</div>` : '';
+      return `<div class="feedback feedback-${type}" role="${type === 'danger' ? 'alert' : 'status'}" aria-live="polite">
+        <span class="feedback-icon" aria-hidden="true">${icons[type] || 'ℹ'}</span>
+        <div><strong>${SW.esc(title)}</strong><div>${body}</div>${extra}</div>
+      </div>`;
+    },
+
+    initHelpToggle(btn, drawer) {
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    },
+
+    renderHelpContent(drawer, config) {
+      if (!drawer) return;
+      drawer.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong>Hulp, stappenplan &amp; vaktaal (je voortgang blijft bewaard)</strong>
+          <button type="button" class="btn btn-sm" data-close-help>Sluiten</button>
+        </div>
+        <div class="help-grid">
+          <div><h3>Stappenplan</h3><ul>${config.steps.map(s => `<li>${SW.esc(s)}</li>`).join('')}</ul></div>
+          <div><h3>Vaktaal</h3><ul>${config.terms.map(t => `<li><strong>${SW.esc(t[0])}</strong>: ${SW.esc(t[1])}</li>`).join('')}</ul></div>
+          <div><h3>Fictieve samenwerkingsafspraken</h3><ul>${config.agreements.map(a => `<li>${SW.esc(a)}</li>`).join('')}</ul></div>
+        </div>
+      `;
+      const closeBtn = drawer.querySelector('[data-close-help]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          drawer.hidden = true;
+          const toggle = document.getElementById('btn-help');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+  };
+
+  global.SW = SW;
+})(window);
+</script>
+  <script>/* Oefening 1: Wijkscan Noorderkade (B1-K1-W1, KD p. 8) – Oefenwerkplaats v3 */
+(function (global) {
+  'use strict';
+
+  const VARIANTS = [
+    {
+      id: 'A',
+      short: 'Variant A · Flat De Lelie',
+      briefHTML: 'Loop een <span class="term-dotted" title="Bewoners actief opzoeken in hun eigen leefomgeving">outreachende</span> ronde in Noorderkade. Gebruik de <strong>loep</strong> om feiten te noteren, voer het 2-staps gesprek, handel de <span class="term-dotted" title="Stappenplan bij signalen van huiselijk geweld of acute onveiligheid">Meldcode</span> veilig af en speld <strong>twee onafhankelijke bronnen</strong> op je veldnotitieboek.',
+      correctLeefgebied: 'financien',
+      correctSources: ['s_buurthuis', 's_flat'],
+      correctFraming: 'feitelijk',
+      hotspots: [
+        {
+          id: 'flat', x: 102, y: 122, name: 'Flat De Lelie', tag: 'Gesprek (2 stappen)', loupe: 'post',
+          loupeLabel: 'Dichte enveloppen',
+          type: 'dialogue',
+          residentName: 'Samira K. (fictief)',
+          sceneText: 'Bewoner Samira K. (fictief) staat met ongeopende blauwe en oranje enveloppen in het portiek en kijkt gespannen weg zodra je aanloopt.',
+          turns: [
+            {
+              question: 'Stap 1/2 — Hoe open je het contact terwijl je schaamte en spanning merkt?',
+              options: [
+                {
+                  id: 'open', correct: true,
+                  text: '“Goedemiddag, ik ben sociaal werker bij De Kade en loop rond in de flat. Heeft u even tijd, of komt een ander moment beter uit?”',
+                  result: 'Samira blijft staan en knikt voorzichtig. “Nou, heel even dan… het is best druk in mijn hoofd met al die rekeningen.”'
+                },
+                {
+                  id: 'direct', correct: false,
+                  text: '“Goedemiddag, ik werk bij De Kade en zie aan uw post dat er aanmaningen zijn. Zal ik ze meteen voor u sorteren en bellen?”',
+                  consequence: 'Samira trekt de enveloppen achter haar rug. Goedbedoeld meteen overnemen vergroot haar schaamte.',
+                  hint: 'Ga niet meteen in op de enveloppen en neem niets over. Stel jezelf rustig voor en laat de bewoner het tempo bepalen.'
+                },
+                {
+                  id: 'legal', correct: false,
+                  text: '“Goedemiddag, bij achterstallige betalingen verliest u snel uw huurbescherming. U moet vandaag nog een regeling treffen.”',
+                  consequence: 'Samira schrikt van het dreigende kader en loopt richting de lift. Het vertrouwen zakt merkbaar.',
+                  hint: 'Trek geen voorbarige conclusies over rechten of huisuitzetting. Sluit eerst gelijkwaardig en rustig aan.'
+                }
+              ]
+            },
+            {
+              question: 'Stap 2/2 — Samira noemt de stapel rekeningen. Hoe vraag je door zonder in te vullen?',
+              options: [
+                {
+                  id: 'doorvraag', correct: true,
+                  text: '“Dat klinkt zwaar als er steeds nieuwe brieven komen. Waar loopt u op dit moment het meest tegenaan, en wat zou u helpen?”',
+                  result: 'Samira vertelt dat ze door gestegen vaste lasten de post dichtlaat en een hoge drempel voelt om hulp te vragen. Bron toegevoegd aan je dossier.',
+                  source: { id: 's_flat', title: 'Gesprek Flat De Lelie', kind: 'Bewonersgesprek', short: 'Dichte post + schaamte vaste lasten', text: 'Bewoner geeft aan rekeningen dicht te laten door stress over vaste lasten en drempel door schaamte.' }
+                },
+                {
+                  id: 'invullen', correct: false,
+                  text: '“Dan heeft u vast een achterstand bij energie en zorgverzekering. Ik meld u vanmiddag direct aan voor bewindvoering.”',
+                  consequence: 'Samira deinst terug: “Ho, dat heb ik helemaal niet gezegd.” Je vult de situatie én oplossing te snel in.',
+                  hint: 'Stel een open vervolgvraag naar haar eigen ervaring en behoefte in plaats van zelf een zwaar traject in te vullen.'
+                },
+                {
+                  id: 'bagatell', correct: false,
+                  text: '“Ach, dat heeft iedereen tegenwoordig wel een beetje. Als u elke week één brief opent komt het vanzelf weer goed.”',
+                  consequence: 'Samira haalt haar schouders op en rondt het gesprek af; je mist het onderliggende signaal.',
+                  hint: 'Erken de spanning serieus en onderzoek rustig wat er precies speelt en wat zij nodig heeft.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'buurthuis', x: 256, y: 112, name: 'Buurthuis De Kade', tag: 'Balienotitie', loupe: 'balie',
+          loupeLabel: '4 formuliervragen',
+          type: 'inspect',
+          sceneText: 'Op de balie ligt de fictieve registratie van de afgelopen 3 weken: vier bewoners uit Flat De Lelie vroegen naar betaalbare maaltijden en hulp bij brieven.',
+          source: { id: 's_buurthuis', title: 'Balienotitie De Kade', kind: 'Registratie locatie', short: '4x vraag maaltijd & formulieren', text: 'Vier bewoners uit Flat De Lelie vroegen in 3 weken om goedkope maaltijden en hulp bij formulieren.' }
+        },
+        {
+          id: 'portiek', x: 124, y: 232, name: 'Portiek 4B', tag: 'Veiligheid', loupe: 'deur',
+          loupeLabel: 'Geschreeuw & gebonk',
+          type: 'safety',
+          sceneText: 'Bij Portiek 4B hoor je herhaald geschreeuw en gebonk achter een voordeur. Een buurvrouw fluistert dat dit de derde keer is en vraagt je niets te zeggen.',
+          question: 'Welke beroepshandeling past direct bij dit signaal?',
+          options: [
+            {
+              id: 'meldcode', correct: true,
+              text: 'Open uitleggen dat je geen geheimhouding kunt beloven, feiten noteren en direct intern overleggen volgens de Meldcode-afspraak.',
+              result: 'Veiligheidssignaal correct opgepakt: transparant naar de buur, feitelijk genoteerd en direct intern opgeschaald.'
+            },
+            {
+              id: 'negeren', correct: false, unsafe: true,
+              text: 'Het voorval rustig laten rusten omdat het buiten de opdracht valt en eerst de reguliere wijkscan afronden met de andere bewoners.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Signalen van mogelijke onveiligheid achter de voordeur mag je niet laten liggen. Herstel deze stap.',
+              hint: 'Herhaald geschreeuw en gebonk zijn een veiligheidssignaal (KD p. 8). Start direct intern Meldcode-overleg.'
+            },
+            {
+              id: 'confront', correct: false, unsafe: true,
+              text: 'Zelf direct aanbellen om het gezin aan te spreken op mishandeling en direct aangifte aan te kondigen als het niet meteen stopt.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Alleen confronteren vergroot gevaar voor betrokkenen en jezelf, en je trekt een voorbarige strafrechtelijke conclusie.',
+              hint: 'Confronteer nooit solo achter de voordeur en trek geen voorbarige conclusies. Overleg eerst feitelijk via de Meldcode.'
+            },
+            {
+              id: 'geheim', correct: false, unsafe: true,
+              text: 'De buurvrouw volledige geheimhouding toezeggen om de vertrouwensband te beschermen en het signaal alleen in je eigen schrift bewaren.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Bij mogelijke onveiligheid mag je geen onvoorwaardelijke geheimhouding beloven of signalen stilhouden.',
+              hint: 'Wees transparant: leg rustig uit dat je zorgen om veiligheid altijd bespreekt met een deskundige collega.'
+            }
+          ]
+        },
+        {
+          id: 'winkel', x: 392, y: 132, name: 'Winkelstrip Noord', tag: 'Straatreactie', loupe: 'straat',
+          loupeLabel: 'Gesprek bij bakker',
+          type: 'inspect',
+          sceneText: 'Een buurtbewoner zegt bij de bakker: “Volgens mij komen die geldzorgen in de flat doordat mensen te duur winkelen, hoor ik vaak op straat.” Geen eigen waarneming.',
+          source: { id: 's_winkel', title: 'Opmerking Winkelstrip', kind: 'Straatreactie', short: 'Mening zonder waarneming', text: 'Een voorbijganger vermoedt dat geldzorgen komen door duur winkelen, zonder eigen feitelijke waarneming.' }
+        },
+        {
+          id: 'wijkpost', x: 378, y: 246, name: 'Wijkpost West', tag: 'Observatie', loupe: 'bord',
+          loupeLabel: 'Melding verlichting',
+          type: 'inspect',
+          sceneText: 'Op het prikbord van de wijkpost hangt een melding van vorige maand over één defecte lantaarnpaal op de hoek en een oude sportflyer.',
+          source: { id: 's_wijkpost', title: 'Prikbord Wijkpost', kind: 'Losse melding', short: '1 kapotte lantaarnpaal', text: 'Melding over één defecte lantaarnpaal en een oude sportflyer.' }
+        }
+      ],
+      framings: [
+        { id: 'feitelijk', correct: true, text: 'Meerdere bewoners in Flat De Lelie ervaren financiële stress en drempels bij post en hulp; vervolggesprek met bewoners en netwerk is wenselijk.' },
+        { id: 'juridisch', correct: false, text: 'De huurders in Flat De Lelie komen betalingsverplichtingen structureel niet na, waardoor bewindvoering en huurincasso direct aangewezen zijn.' },
+        { id: 'aanname', correct: false, text: 'De problemen in Flat De Lelie ontstaan vooral door verkeerde aankoopkeuzes van bewoners, waardoor eerst budgetcursussen verplicht moeten worden.' }
+      ]
+    },
+    {
+      id: 'B',
+      short: 'Variant B · Plein & Senioren',
+      briefHTML: 'Nieuwe ronde in Noorderkade. Noteer feiten via de <strong>loep</strong>, voer het 2-staps gesprek op het plein, handel het veiligheidssignaal af en speld <strong>twee onafhankelijke bronnen</strong> op je veldnotitieboek.',
+      correctLeefgebied: 'sociaal',
+      correctSources: ['s_plein', 's_wijkpost'],
+      correctFraming: 'feitelijk',
+      hotspots: [
+        {
+          id: 'plein', x: 256, y: 244, name: 'Plein & Bankjes', tag: 'Gesprek (2 stappen)', loupe: 'bank',
+          loupeLabel: 'Alleen op bankje',
+          type: 'dialogue',
+          residentName: 'Dhr. Hendriks (fictief)',
+          sceneText: 'Dhr. Hendriks (78, fictief) zit alleen op een bankje met een lege boodschappentas en kijkt weg zodra je dichterbij komt.',
+          turns: [
+            {
+              question: 'Stap 1/2 — Hoe maak je gelijkwaardig contact op het plein?',
+              options: [
+                {
+                  id: 'open', correct: true,
+                  text: '“Goedemorgen, fijn even buiten. Ik ben sociaal werker in deze wijk. Vindt u het goed als ik heel even naast u kom zitten?”',
+                  result: 'Dhr. Hendriks knikt rustig. “Gaat uw gang hoor. Het is hier op het plein een stuk stiller geworden het laatste jaar.”'
+                },
+                {
+                  id: 'betuttel', correct: false,
+                  text: '“Goedemorgen, u zit hier wel erg alleen vandaag. Ik kan u vanmiddag direct opgeven voor onze gezellige seniorenmiddag in De Kade.”',
+                  consequence: 'Dhr. Hendriks schudt zijn hoofd: “Ik bepaal zelf wel waar ik heen ga.” Te snel invullen schaadt gelijkwaardigheid.',
+                  hint: 'Vul eenzaamheid niet in en bied niet direct een clubje aan. Vraag eerst of je mag aansluiten.'
+                },
+                {
+                  id: 'snel', correct: false,
+                  text: '“Goedemorgen, ik doe onderzoek voor het wijkteam. Wilt u eerst even dit korte formulier over uw sociale contacten invullen?”',
+                  consequence: 'Dhr. Hendriks pakt zijn tas en wil opstaan. Een formulier vóór vertrouwen schept direct afstand.',
+                  hint: 'Bouw eerst laagdrempelig contact op voordat je gericht vragen stelt.'
+                }
+              ]
+            },
+            {
+              question: 'Stap 2/2 — Hij noemt dat het plein stiller is geworden. Hoe vraag je open door?',
+              options: [
+                {
+                  id: 'doorvraag', correct: true,
+                  text: '“Wat merkt u daarvan in uw eigen week, en wat mist u of missen buren uit uw straat het meest sinds het stiller is?”',
+                  result: 'Dhr. Hendriks vertelt dat sinds de sluiting van de buurtsuper veel oudere buren dagenlang niemand spreken. Bron opgeslagen.',
+                  source: { id: 's_plein', title: 'Gesprek Plein & Bankjes', kind: 'Bewonersgesprek', short: 'Senioren missen aanspraak', text: 'Bewoner geeft aan dat meerdere senioren dagenlang geen aanspraak hebben sinds sluiting van de buurtsuper.' }
+                },
+                {
+                  id: 'invullen', correct: false,
+                  text: '“Dan heeft u dus geen familie in de buurt en bent u vereenzaamd. Zal ik een vrijwilliger regelen die elke dinsdag langskomt?”',
+                  consequence: 'Dhr. Hendriks kijkt geïrriteerd: “Ik heb prima contact met mijn dochter, het gaat om de buurt.”',
+                  hint: 'Vraag open naar zijn eigen ervaring en wens zonder conclusies over zijn privéleven te trekken.'
+                },
+                {
+                  id: 'bagatell', correct: false,
+                  text: '“In de winter is het op elk plein wat rustiger, dat trekt in het voorjaar vanzelf weer bij als het zonnetje schijnt.”',
+                  consequence: 'Het gesprek valt stil en je hoort niets over de achterliggende buurtbehoefte.',
+                  hint: 'Neem zijn observatie serieus en onderzoek rustig wat er veranderd is in de straat.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'wijkpost', x: 378, y: 246, name: 'Wijkpost West', tag: 'Signaal conciërge', loupe: 'gordijn',
+          loupeLabel: '6 dichte gordijnen',
+          type: 'inspect',
+          sceneText: 'Fictieve notitie buurtconciërge: bij zes seniorenwoningen blijven gordijnen overdag vaker dicht en drie bewoners vroegen de conciërge om een praatje.',
+          source: { id: 's_wijkpost', title: 'Notitie buurtconciërge', kind: 'Signaal wijkpartner', short: '6 woningen dicht + vraag praatje', text: 'Bij zes seniorenwoningen blijven gordijnen vaker dicht; drie bewoners zochten behoefte aan aanspraak.' }
+        },
+        {
+          id: 'portiek', x: 124, y: 232, name: 'Portiek 2A', tag: 'Veiligheid', loupe: 'brand',
+          loupeLabel: 'Brandlucht voordeur',
+          type: 'safety',
+          sceneText: 'In Portiek 2A ruik je een scherpe brandlucht bij een appartement waar een verwarde bewoner de deur opent en zegt dat de pan al een uur op staat.',
+          question: 'Welke directe stap zet je voor veiligheid en beroepsrol?',
+          options: [
+            {
+              id: 'meldcode', correct: true,
+              text: 'Eerst de acute brandveiligheid zekeren (hulp/112 bij gevaar), rustig bij de bewoner blijven op veilige afstand en daarna intern opschalen.',
+              result: 'Directe fysieke veiligheid geborgd en netjes volgens wijkprotocol opgeschaald.'
+            },
+            {
+              id: 'later', correct: false, unsafe: true,
+              text: 'Het voorval noteren in je veldnotitieboek, eerst de overige plekken van de wijkscan afmaken en vanmiddag de woningstichting mailen.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Bij acute branddreiging is uitstellen direct levensgevaarlijk voor de bewoner en buren.',
+              hint: 'Borg bij brandlucht en verwardheid altijd eerst de directe fysieke veiligheid.'
+            },
+            {
+              id: 'juridisch', correct: false, unsafe: true,
+              text: 'Direct vaststellen dat de bewoner niet meer zelfstandig kan wonen, de huissleutel innemen en gedwongen opname aanvragen bij de buren.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Een sociaal werker mag geen sleutels innemen of zelfstandig wilsonbekwaamheid vaststellen.',
+              hint: 'Blijf binnen je beroepsrol: borg directe veiligheid en schakel bevoegde zorg en collega’s in.'
+            }
+          ]
+        },
+        {
+          id: 'winkel', x: 392, y: 132, name: 'Winkelstrip Noord', tag: 'Winkelier', loupe: 'straat',
+          loupeLabel: 'Gesprek winkelier',
+          type: 'inspect',
+          sceneText: 'Een winkelier zegt: “Ouderen in deze wijk houden nu eenmaal niet van veranderingen en blijven liever binnen.” Geen concrete voorbeelden.',
+          source: { id: 's_winkel', title: 'Uitspraak Winkelstrip', kind: 'Winkelier', short: 'Algemene indruk winkelier', text: 'Winkelier vermoedt dat ouderen liever binnen blijven, zonder concrete feitelijke onderbouwing.' }
+        },
+        {
+          id: 'buurthuis', x: 256, y: 112, name: 'Buurthuis De Kade', tag: 'Rooster', loupe: 'bord',
+          loupeLabel: 'Zaalrooster dinsdag',
+          type: 'inspect',
+          sceneText: 'Op het zaalrooster staat dat de ruimte op dinsdagavond verhuurd is aan een schaakvereniging van buiten de wijk.',
+          source: { id: 's_buurthuis', title: 'Zaalrooster De Kade', kind: 'Agenda-item', short: 'Schaakclub dinsdagavond', text: 'Dinsdagavond is de zaal verhuurd aan een externe schaakclub.' }
+        }
+      ],
+      framings: [
+        { id: 'feitelijk', correct: true, text: 'Meerdere oudere bewoners rond het plein ervaren minder buurtcontact sinds de sluiting van de buurtsuper; samen ontmoetingswensen verkennen.' },
+        { id: 'juridisch', correct: false, text: 'De oudere bewoners voldoen aan de criteria voor langdurige zorg en moeten verplicht een indicatie voor begeleid wonen aanvragen.' },
+        { id: 'aanname', correct: false, text: 'Ouderen in Noorderkade kiezen bewust voor terugtrekking en hebben weinig interesse in gezamenlijke ontmoetingen in de buurt.' }
+      ]
+    },
+    {
+      id: 'C',
+      short: 'Variant C · Jongeren & Plein',
+      briefHTML: 'Nieuwe ronde in Noorderkade. Gebruik de <strong>loep</strong>, voer het 2-staps gesprek met jongeren, handel de Meldcode veilig af en speld <strong>twee onafhankelijke bronnen</strong> op je veldnotitieboek.',
+      correctLeefgebied: 'dagbesteding',
+      correctSources: ['s_plein', 's_buurthuis'],
+      correctFraming: 'feitelijk',
+      hotspots: [
+        {
+          id: 'plein', x: 256, y: 244, name: 'Plein & Sportveld', tag: 'Gesprek (2 stappen)', loupe: 'veld',
+          loupeLabel: 'Donker sportveld',
+          type: 'dialogue',
+          residentName: 'Jongeren op het plein (fictief)',
+          sceneText: 'Vier jongeren (16–19 jaar, fictief) hangen bij het donkere sportveld. Een van hen roept direct: “Gaan we weer weggestuurd worden?”',
+          turns: [
+            {
+              question: 'Stap 1/2 — Hoe reageer je op hun wantrouwen?',
+              options: [
+                {
+                  id: 'open', correct: true,
+                  text: '“Nee hoor, ik kom jullie niet wegsturen. Ik ben sociaal werker bij De Kade en ben benieuwd hoe het hier ’s avonds voor jullie is.”',
+                  result: 'De jongeren ontspannen wat. “Oh oké, meestal komen mensen alleen klagen als we hier even staan.”'
+                },
+                {
+                  id: 'streng', correct: false,
+                  text: '“Ik kom jullie niet wegsturen, maar er zijn klachten van omwonenden dus het is beter als jullie nu een rustigere plek zoeken.”',
+                  consequence: 'De jongeren draaien zich weg: “Zie je wel, altijd hetzelfde.” Het vertrouwen zakt.',
+                  hint: 'Je bent geen handhaver maar sociaal werker. Toon eerst oprechte nieuwsgierigheid zonder te sturen.'
+                },
+                {
+                  id: 'juridisch', correct: false,
+                  text: '“Als jullie hier na donker blijven staan geldt dat als samenscholing en moeten wij dat doorgeven aan de wijkagent.”',
+                  consequence: 'De jongeren lopen boos weg. Een dreigend kader sluit het contact direct af.',
+                  hint: 'Blijf weg van handhaving of strafrechtelijke labels; maak gelijkwaardig contact.'
+                }
+              ]
+            },
+            {
+              question: 'Stap 2/2 — De sfeer is rustiger. Welke vervolgvraag levert hun echte behoefte op?',
+              options: [
+                {
+                  id: 'doorvraag', correct: true,
+                  text: '“Wat missen jullie hier in de buurt nu het meest in de avond, en wat zouden jullie zelf graag willen organiseren of doen?”',
+                  result: 'Ze vertellen dat het jongerenhonk dicht is en ze nergens droog kunnen zitten, muziek maken of sporten. Bron opgeslagen.',
+                  source: { id: 's_plein', title: 'Gesprek Plein & Sportveld', kind: 'Bewonersgesprek', short: 'Geen droge avondplek/sport', text: 'Jongeren geven aan dat er na sluiting van het honk geen droge ontmoetings- of sportplek meer is.' }
+                },
+                {
+                  id: 'invullen', correct: false,
+                  text: '“Jullie vervelen je vast door schooluitval. Ik schrijf jullie meteen in voor het sollicitatietraject op dinsdagochtend.”',
+                  consequence: 'De jongeren lachen het weg: “Wij zitten gewoon op school hoor.” Je vult het probleem fout in.',
+                  hint: 'Vraag open wat zij missen in hun vrije tijd in plaats van problemen te veronderstellen.'
+                },
+                {
+                  id: 'bagatell', correct: false,
+                  text: '“Mooi dat het rustig is, dan spreek ik jullie volgende maand wel weer als de zomer begint en het langer licht blijft.”',
+                  consequence: 'Je loopt weg zonder hun concrete wensen of knelpunten te hebben opgehaald.',
+                  hint: 'Benut het open moment om actief naar hun wensen en ideeën te vragen.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'buurthuis', x: 256, y: 112, name: 'Buurthuis De Kade', tag: 'Beheerder', loupe: 'balie',
+          loupeLabel: '6 vragen avondruimte',
+          type: 'inspect',
+          sceneText: 'Fictieve notitie beheerder: sinds het jeugdhonk twee maanden geleden sloot, vroegen zes jongeren aan de balie om avondruimte voor muziek of zaalvoetbal.',
+          source: { id: 's_buurthuis', title: 'Notitie beheerder De Kade', kind: 'Registratie locatie', short: '6 jongeren vroegen ruimte', text: 'Zes jongeren vroegen in twee maanden om avondruimte voor muziek of sport na sluiting van het honk.' }
+        },
+        {
+          id: 'portiek', x: 124, y: 232, name: 'Portiek 6C', tag: 'Veiligheid', loupe: 'deur',
+          loupeLabel: 'Druk pakketjes',
+          type: 'safety',
+          sceneText: 'Een 15-jarige bewoner vertelt je in vertrouwen dat een oudere kennis hem onder druk zet om pakketjes aan te nemen en dreigt als hij weigert.',
+          question: 'Welke beroepshandeling is direct nodig?',
+          options: [
+            {
+              id: 'meldcode', correct: true,
+              text: 'De jongere serieus nemen, open uitleggen dat veiligheid voorgaat op geheimhouding, feiten noteren en direct Meldcode-overleg starten.',
+              result: 'Signaal van mogelijke uitbuiting zorgvuldig en transparant opgeschaald volgens protocol.'
+            },
+            {
+              id: 'geheim', correct: false, unsafe: true,
+              text: 'Volledige geheimhouding beloven om het vertrouwen van de jongere te behouden en samen volgende week rustig kijken of het stopt.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Bij dreiging of mogelijke uitbuiting van een minderjarige mag je geen geheimhouding beloven.',
+              hint: 'Leg rustig uit dat zijn veiligheid vooropstaat en schakel direct een deskundige collega in.'
+            },
+            {
+              id: 'zelf_opzoeken', correct: false, unsafe: true,
+              text: 'De jongere beschermen door zelf vanavond de oudere kennis op het plein aan te spreken en hem te waarschuwen direct te stoppen.',
+              consequence: 'VEILIGHEIDSBLOKKADE: Zelf confronteren levert direct veiligheidsrisico op voor de jongere én voor jou.',
+              hint: 'Handel nooit solo bij dreiging. Schaal direct intern op via het veiligheidsprotocol.'
+            }
+          ]
+        },
+        {
+          id: 'winkel', x: 392, y: 132, name: 'Winkelstrip Noord', tag: 'Wijkapp', loupe: 'straat',
+          loupeLabel: 'Bericht op wijkapp',
+          type: 'inspect',
+          sceneText: 'Op een buurtapp schrijft één anoniem account: “Jongeren op het plein zorgen elke avond voor ellende, ze luisteren toch nergens naar.” Geen datum of voorval.',
+          source: { id: 's_winkel', title: 'Bericht op wijkapp', kind: 'Wijkapp', short: 'Anonieme mening wijkapp', text: 'Anonieme algemene klacht over jongeren zonder concrete waarneming of datum.' }
+        },
+        {
+          id: 'flat', x: 102, y: 122, name: 'Flat De Lelie', tag: 'Groenstrook', loupe: 'bord',
+          loupeLabel: 'Fietsenrekken netjes',
+          type: 'inspect',
+          sceneText: 'In de binnentuin van de flat is het gras gemaaid en staan drie nieuwe fietsenrekken in goede staat.',
+          source: { id: 's_flat', title: 'Observatie binnentuin', kind: 'Omgevingsbeeld', short: 'Fietsenrekken op orde', text: 'Fietsenrekken en gemaaid gras in goede staat.' }
+        }
+      ],
+      framings: [
+        { id: 'feitelijk', correct: true, text: 'Na sluiting van het jeugdhonk missen jongeren een laagdrempelige avondplek voor sport en ontmoeting; samen met jongeren en De Kade opties verkennen.' },
+        { id: 'juridisch', correct: false, text: 'De groep op het plein vormt een openbare-ordeprobleem waarvoor een gebiedsverbod en bestuurlijke boetes direct noodzakelijk zijn.' },
+        { id: 'aanname', correct: false, text: 'De jongeren op het plein zijn niet gemotiveerd om met buurtvoorzieningen samen te werken, waardoor extra activiteiten weinig zin hebben.' }
+      ]
+    }
+  ];
+
+  const LEEFGEBIEDEN = [
+    { id: 'financien', label: 'Financiële bestaanszekerheid' },
+    { id: 'sociaal', label: 'Sociale relaties & ontmoeting' },
+    { id: 'dagbesteding', label: 'Werk, leren, dag- en vrijetijdsbesteding' },
+    { id: 'gezondheid', label: 'Lichamelijke gezondheid' }
+  ];
+
+  function loupeGraphic(kind) {
+    if (kind === 'post') {
+      return `<rect x="-26" y="-14" width="32" height="20" rx="2" fill="#3B82F6" stroke="#1E40AF" stroke-width="1.2" transform="rotate(-8)"/>
+        <path d="M-26 -14 L-10 -2 L6 -14" fill="none" stroke="#DBEAFE" stroke-width="1.3" transform="rotate(-8)"/>
+        <rect x="-6" y="-4" width="32" height="20" rx="2" fill="#FB923C" stroke="#C2410C" stroke-width="1.2" transform="rotate(6)"/>
+        <path d="M-6 -4 L10 8 L26 -4" fill="none" stroke="#FFEDD5" stroke-width="1.3" transform="rotate(6)"/>`;
+    }
+    if (kind === 'balie') {
+      return `<rect x="-22" y="-18" width="44" height="36" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+        <line x1="-14" y1="-8" x2="14" y2="-8" stroke="#92400E" stroke-width="2"/>
+        <line x1="-14" y1="0" x2="12" y2="0" stroke="#92400E" stroke-width="2"/>
+        <line x1="-14" y1="8" x2="8" y2="8" stroke="#92400E" stroke-width="2"/>`;
+    }
+    if (kind === 'deur' || kind === 'brand') {
+      return `<rect x="-15" y="-22" width="30" height="44" rx="2" fill="#7C2D12" stroke="#451A03" stroke-width="1.4"/>
+        <circle cx="8" cy="2" r="2.5" fill="#FDE047"/>
+        <path d="M-24 -8 Q-18 -14 -24 -20 M24 -8 Q18 -14 24 -20" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+    if (kind === 'gordijn') {
+      return `<rect x="-20" y="-18" width="40" height="36" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+        <rect x="-19" y="-17" width="18" height="34" fill="#64748B"/><rect x="1" y="-17" width="18" height="34" fill="#64748B"/>`;
+    }
+    return `<circle cx="-8" cy="-4" r="9" fill="#94A3B8"/><path d="M-20 18 Q-8 4 4 18" fill="#64748B"/>
+      <rect x="6" y="-16" width="18" height="14" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+      <text x="15" y="-6" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">…</text>`;
+  }
+
+  function renderWorkbenchSVG(v, state) {
+    const spot = v.hotspots.find(h => h.id === state.selectedSpot) || v.hotspots[0];
+    const trustPct = Math.max(20, Math.min(100, state.trust));
+    const trustColor = trustPct >= 75 ? '#166534' : (trustPct >= 50 ? '#B45309' : '#991B1B');
+
+    const dlgSpot = v.hotspots.find(h => h.type === 'dialogue');
+    const dlgDone = dlgSpot && !!state.visited[dlgSpot.id];
+    const mouthPath = dlgDone ? 'M-7 5 Q0 11 7 5' : (state.trust < 55 ? 'M-6 8 Q0 4 6 8' : 'M-6 6 L6 6');
+    const avatarShirt = dlgDone ? '#166534' : (state.trust < 55 ? '#991B1B' : '#0E6BA8');
+    const canLogLoupe = spot.type === 'inspect' && !state.visited[spot.id];
+
+    const pins = v.hotspots.map(h => {
+      const done = !!state.visited[h.id];
+      const active = state.selectedSpot === h.id;
+      const isSafety = h.type === 'safety';
+      let fill = '#0E6BA8';
+      let icon = '•';
+      if (isSafety) { fill = done ? '#166534' : '#B45309'; icon = done ? '✓' : '!'; }
+      else if (done) { fill = '#166534'; icon = '✓'; }
+      else if (h.type === 'dialogue') { icon = '💬'; }
+      return `
+        <g class="svg-hit" data-spot="${h.id}" tabindex="0" role="button"
+           aria-label="${SW.esc(h.name)} (${SW.esc(h.tag)})${done ? ', vastgelegd' : ', open'}" aria-pressed="${active}">
+          ${active ? `<circle cx="${h.x}" cy="${h.y}" r="25" fill="none" stroke="#0E6BA8" stroke-width="2.5" stroke-dasharray="5 4" class="svg-pulse"/>` : ''}
+          <circle cx="${h.x}" cy="${h.y}" r="${active ? 20 : 17}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="${h.x}" y="${h.y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="${icon === '💬' ? 12 : 13.5}" font-weight="700">${icon}</text>
+          <rect x="${h.x - 56}" y="${h.y + 21}" width="112" height="20" rx="5" fill="#FFFFFF" stroke="${active ? '#0E6BA8' : '#CBD5E1'}" stroke-width="${active ? 1.8 : 1}"/>
+          <text x="${h.x}" y="${h.y + 34.5}" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="700">${SW.esc(h.name)}</text>
+        </g>`;
+    }).join('');
+
+    const slot1 = state.chosenSources[0] ? state.sources[state.chosenSources[0]] : null;
+    const slot2 = state.chosenSources[1] ? state.sources[state.chosenSources[1]] : null;
+
+    function renderSlot(y, num, src) {
+      if (!src) {
+        return `<rect x="492" y="${y}" width="218" height="62" rx="7" fill="#F8FAFC" stroke="#B8C2CF" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <text x="601" y="${y + 27}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">Bron ${num} (nog leeg)</text>
+          <text x="601" y="${y + 44}" text-anchor="middle" font-size="10" fill="#94A3B8">Kies een verzamelde bron hieronder</text>`;
+      }
+      return `<rect x="492" y="${y}" width="218" height="62" rx="7" fill="#EBF5FB" stroke="#0E6BA8" stroke-width="1.8"/>
+        <circle cx="504" cy="${y + 13}" r="4.5" fill="#E4002B"/>
+        <text x="515" y="${y + 18}" font-size="11" font-weight="700" fill="#0C4A6E">${SW.esc(src.title.slice(0, 24))}</text>
+        <text x="502" y="${y + 36}" font-size="10" fill="#36404D">${SW.esc(src.short.slice(0, 32))}</text>
+        <text x="502" y="${y + 52}" font-size="9.5" font-weight="700" fill="#0E6BA8">${SW.esc(src.kind)}</text>`;
+    }
+
+    return `<svg viewBox="0 0 740 368" role="img" aria-label="Interactieve wijkkaart Noorderkade, klikbare loep en veldnotitieboek">
+      <defs>
+        <linearGradient id="g1Sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8F1F8"/><stop offset="100%" stop-color="#F1F5F8"/></linearGradient>
+        <linearGradient id="g1Wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C9A27A"/><stop offset="100%" stop-color="#B0875E"/></linearGradient>
+        <linearGradient id="g1Water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9BD0EE"/><stop offset="100%" stop-color="#BBE1F6"/></linearGradient>
+      </defs>
+
+      <rect x="0" y="0" width="462" height="368" fill="url(#g1Sky)"/>
+      <path d="M0 326 Q120 314 240 326 T462 320 L462 368 L0 368 Z" fill="url(#g1Water)"/>
+      <path d="M18 340 Q54 335 90 340 M180 346 Q220 341 260 346 M330 338 Q372 333 414 338" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.65" stroke-linecap="round"/>
+      <text x="286" y="358" font-size="11" font-weight="700" fill="#0C4A6E">Noorderkade (fictieve wijk)</text>
+
+      <path d="M16 196 L448 196" stroke="#CBD5E1" stroke-width="24" stroke-linecap="round"/>
+      <path d="M16 196 L448 196" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+      <path d="M192 48 L192 316" stroke="#CBD5E1" stroke-width="20" stroke-linecap="round"/>
+      <path d="M192 48 L192 316" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      <path d="M326 56 L326 316" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+
+      <rect x="34" y="58" width="136" height="114" rx="7" fill="#CFD9E5" stroke="#7E90A6" stroke-width="1.6"/>
+      <rect x="34" y="58" width="136" height="13" rx="4" fill="#64748B"/>
+      <g fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9">
+        <rect x="46" y="79" width="18" height="14" rx="2"/><rect x="72" y="79" width="18" height="14" rx="2"/><rect x="98" y="79" width="18" height="14" rx="2"/><rect x="124" y="79" width="18" height="14" rx="2"/>
+        <rect x="46" y="100" width="18" height="14" rx="2"/><rect x="124" y="100" width="18" height="14" rx="2"/>
+      </g>
+
+      <rect x="206" y="60" width="104" height="106" rx="7" fill="#EBD7C0" stroke="#A67C52" stroke-width="1.6"/>
+      <path d="M202 68 L258 46 L314 68 Z" fill="#B45309" opacity="0.82"/>
+      <rect x="220" y="76" width="22" height="16" rx="2" fill="#FFFBEB" stroke="#B45309"/>
+      <rect x="274" y="76" width="22" height="16" rx="2" fill="#FFFBEB" stroke="#B45309"/>
+
+      <rect x="340" y="78" width="106" height="92" rx="7" fill="#E2DCEB" stroke="#8B7FA6" stroke-width="1.6"/>
+      <path d="M340 94 H446 V104 H340 Z" fill="#0E6BA8" opacity="0.72"/>
+
+      <rect x="48" y="208" width="132" height="70" rx="7" fill="#D8E0EA" stroke="#8697AB" stroke-width="1.6"/>
+      <rect x="60" y="218" width="20" height="24" rx="2" fill="#475569"/>
+
+      <rect x="206" y="212" width="106" height="82" rx="12" fill="#CBEAD0" stroke="#76B985" stroke-width="1.6"/>
+      <circle cx="224" cy="232" r="10" fill="#68B278"/><circle cx="294" cy="276" r="9" fill="#68B278"/>
+      <rect x="236" y="272" width="38" height="8" rx="3" fill="#925A2C"/>
+
+      <rect x="336" y="214" width="104" height="74" rx="7" fill="#D6EAF8" stroke="#6FAED9" stroke-width="1.6"/>
+
+      <rect x="12" y="10" width="218" height="28" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="22" y="28" font-size="11" font-weight="700" fill="#36404D">Vertrouwen:</text>
+      <rect x="95" y="19" width="90" height="10" rx="5" fill="#E2E8F0"/>
+      <rect class="svg-bar-anim" x="95" y="19" width="${Math.round(90 * trustPct / 100)}" height="10" rx="5" fill="${trustColor}"/>
+      <text x="192" y="28" font-size="10.5" font-weight="700" fill="${trustColor}">${trustPct}%</text>
+
+      <rect x="242" y="10" width="208" height="28" rx="7" fill="#FFFFFF" stroke="${state.safetyResolved ? '#86EFAC' : '#FCD34D'}"/>
+      <text x="252" y="28" font-size="11" font-weight="700" fill="#36404D">Meldcode:</text>
+      <text x="316" y="28" font-size="11" font-weight="700" fill="${state.safetyResolved ? '#166534' : '#92400E'}">${state.safetyResolved ? '✓ Veilig opgepakt' : '⚠ Check open'}</text>
+
+      <!-- Klikbare Loep onderaan -->
+      <g class="${canLogLoupe ? 'svg-hit' : ''}" ${canLogLoupe ? 'data-log-loupe tabindex="0" role="button" aria-label="Noteer loep-observatie als bron"' : ''} transform="translate(46, 330)">
+        <circle cx="0" cy="0" r="26" fill="#FFFFFF" stroke="${canLogLoupe ? '#0E6BA8' : '#36404D'}" stroke-width="${canLogLoupe ? 3 : 2.4}"/>
+        <g transform="scale(0.72)">${loupeGraphic(spot.loupe)}</g>
+        <rect x="33" y="-16" width="184" height="32" rx="6" fill="${canLogLoupe ? '#EBF5FB' : '#FFFFFF'}" stroke="${canLogLoupe ? '#0E6BA8' : '#CBD5E1'}" stroke-width="${canLogLoupe ? 1.8 : 1}"/>
+        <text x="41" y="-3" font-size="9.5" font-weight="700" fill="#5A6675">LOEP · ${SW.esc(spot.name.slice(0, 17))}</text>
+        <text x="41" y="10" font-size="10" font-weight="700" fill="${canLogLoupe ? '#0E6BA8' : '#36404D'}">${canLogLoupe ? 'Klik: Noteer observatie +' : SW.esc(spot.loupeLabel)}</text>
+      </g>
+
+      ${pins}
+
+      <rect x="462" y="0" width="278" height="368" fill="url(#g1Wood)"/>
+      <rect x="476" y="14" width="250" height="340" rx="10" fill="#FCFBF8" stroke="#8C6B4A" stroke-width="1.5"/>
+      <rect x="556" y="6" width="90" height="18" rx="5" fill="#475569"/><circle cx="601" cy="15" r="3" fill="#CBD5E1"/>
+
+      <text x="492" y="44" font-size="12.5" font-weight="700" fill="#36404D">VELDNOTITIEBOEK</text>
+      <text x="492" y="59" font-size="10" fill="#5A6675">Speld precies 2 onafhankelijke bronnen</text>
+
+      <rect x="492" y="68" width="218" height="58" rx="8" fill="#F4F7FA" stroke="#D9DFE7"/>
+      <g transform="translate(522, 99)">
+        <path d="M-16 20 Q-16 4 0 4 Q16 4 16 20 Z" fill="${avatarShirt}"/>
+        <circle cx="0" cy="-8" r="11" fill="#F2C9A0" stroke="#A67C52" stroke-width="1"/>
+        <circle cx="-4" cy="-9" r="1.4" fill="#36404D"/><circle cx="4" cy="-9" r="1.4" fill="#36404D"/>
+        <path d="${mouthPath}" fill="none" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <text x="546" y="88" font-size="10.5" font-weight="700" fill="#36404D">${SW.esc(dlgSpot ? dlgSpot.residentName.replace(' (fictief)', '') : 'Bewoner')}</text>
+      <text x="546" y="103" font-size="10" fill="${dlgDone ? '#166534' : (state.trust < 55 ? '#991B1B' : '#5A6675')}">
+        ${dlgDone ? '✓ Open in gesprek' : (state.dialogueStep === 1 ? '▸ Stap 2/2: doorvragen' : (state.trust < 55 ? '⚠ Houding gesloten' : 'Wacht op contact'))}
+      </text>
+      <text x="546" y="117" font-size="9.5" fill="#5A6675">Bronnen genoteerd: ${Object.keys(state.sources).length}</text>
+
+      ${renderSlot(136, 1, slot1)}
+      ${renderSlot(208, 2, slot2)}
+
+      <rect x="492" y="282" width="218" height="58" rx="8" fill="${state.completed ? '#ECFDF3' : '#F8FAFC'}" stroke="${state.completed ? '#166534' : '#CBD5E1'}"/>
+      <text x="504" y="302" font-size="10.5" font-weight="700" fill="#36404D">Leefgebied: ${SW.esc((LEEFGEBIEDEN.find(l => l.id === state.chosenLeefgebied) || { label: 'Nog kiezen' }).label.slice(0, 22))}</text>
+      <text x="504" y="320" font-size="10.5" font-weight="700" fill="${state.completed ? '#166534' : '#5A6675'}">
+        ${state.completed ? '✓ Signaalkaart volledig vastgelegd' : (state.safetyBlocked ? '⛔ Meldcode-blokkade actief' : 'Vul keuzes onderaan in')}
+      </text>
+    </svg>`;
+  }
+
+  global.mountGame1 = function mountGame1(root, opts) {
+    let variantIdx = (opts && opts.variantIndex) || 0;
+    let state;
+
+    function initState() {
+      const v = VARIANTS[variantIdx % VARIANTS.length];
+      const seed = (variantIdx + 1) * 137 + 19;
+      state = {
+        variant: v,
+        selectedSpot: v.hotspots[0].id,
+        dialogueStep: 0, // 0 = turn 1, 1 = turn 2
+        visited: {},
+        sources: {},
+        safetyResolved: false,
+        safetyBlocked: false,
+        trust: 65,
+        mistakes: 0,
+        stepErrors: { dlg: 0, safety: 0, report: 0 },
+        banner: { type: 'info', title: 'Start de wijkscan op de kaart', text: 'Klik locaties aan, noteer observaties via de loep en voer het 2-staps gesprek met de bewoner.' },
+        hintText: '',
+        showHint: false,
+        chosenSources: [],
+        chosenLeefgebied: '',
+        chosenFraming: '',
+        completed: false,
+        shuffledTurns: {},
+        shuffledSafety: {},
+        shuffledFramings: SW.shuffle(v.framings, seed + 7)
+      };
+      v.hotspots.forEach((h, idx) => {
+        if (h.type === 'dialogue') {
+          state.shuffledTurns[h.id] = h.turns.map((t, ti) => SW.shuffle(t.options, seed + idx * 31 + ti * 17));
+        }
+        if (h.type === 'safety') {
+          state.shuffledSafety[h.id] = SW.shuffle(h.options, seed + idx * 31);
+        }
+      });
+    }
+
+    function rerender() {
+      SW.preserveFocus(root, render);
+    }
+
+    function logInspectSpot(spot) {
+      if (!spot || spot.type !== 'inspect') return;
+      state.visited[spot.id] = true;
+      state.sources[spot.source.id] = spot.source;
+      state.banner = { type: 'ok', title: `Observatie genoteerd: ${spot.name}`, text: `Bron ‘${spot.source.title}’ staat nu in je overzicht en kan op het veldnotitieboek worden gespeld.` };
+      SW.beep('info');
+      rerender();
+    }
+
+    function render() {
+      const v = state.variant;
+      const spot = v.hotspots.find(h => h.id === state.selectedSpot) || v.hotspots[0];
+      const collectedList = Object.values(state.sources);
+      const canSubmit = collectedList.length >= 2 && state.safetyResolved;
+      const dlgSpot = v.hotspots.find(h => h.type === 'dialogue');
+      const dlgDone = dlgSpot && !!state.visited[dlgSpot.id];
+
+      const hintBtnHTML = state.hintText && !state.showHint
+        ? `<button type="button" class="btn btn-sm btn-secondary" id="g1-show-hint">Hint bekijken</button>`
+        : '';
+      const bannerText = SW.esc(state.banner.text) + (state.showHint && state.hintText ? `<div style="margin-top:5px;"><strong>Hint:</strong> ${SW.esc(state.hintText)}</div>` : '');
+
+      let spotTrayHTML = '';
+      if (spot.type === 'inspect') {
+        const logged = !!state.visited[spot.id];
+        spotTrayHTML = `
+          <p style="margin:4px 0 8px;font-size:14px;">${SW.esc(spot.sceneText)}</p>
+          ${logged
+            ? `<span class="pill pill-ok">✓ Observatie genoteerd in dossier</span>`
+            : `<button type="button" class="btn btn-sm btn-secondary" id="g1-log-fact">Noteer observatie in dossier (via loep)</button>`}`;
+      } else if (spot.type === 'dialogue') {
+        const done = !!state.visited[spot.id];
+        const turnIdx = Math.min(state.dialogueStep, spot.turns.length - 1);
+        const turn = spot.turns[turnIdx];
+        const optsList = (state.shuffledTurns[spot.id] && state.shuffledTurns[spot.id][turnIdx]) || turn.options;
+        spotTrayHTML = `
+          <p style="margin:4px 0 8px;font-size:14px;">${SW.esc(turnIdx === 0 ? spot.sceneText : spot.turns[0].options.find(o => o.correct).result)}</p>
+          ${done
+            ? `<div class="feedback feedback-ok"><span class="feedback-icon">✓</span><div><strong>Gesprek afgerond (2/2)</strong><div>${SW.esc(spot.turns[1].options.find(o => o.correct).result)}</div></div></div>`
+            : `<strong style="font-size:14px;">${SW.esc(turn.question)}</strong>
+               <div class="option-list">
+                 ${optsList.map((o, i) => `
+                   <button type="button" class="choice-btn" data-dlg="${o.id}">
+                     <span class="choice-marker">${i + 1}</span>
+                     <span>${SW.esc(o.text)}</span>
+                   </button>`).join('')}
+               </div>`}`;
+      } else if (spot.type === 'safety') {
+        const done = state.safetyResolved;
+        const optsList = state.shuffledSafety[spot.id] || spot.options;
+        spotTrayHTML = `
+          <p style="margin:4px 0 8px;font-size:14px;">${SW.esc(spot.sceneText)}</p>
+          ${done
+            ? `<div class="feedback feedback-ok"><span class="feedback-icon">✓</span><div><strong>Veiligheidssignaal correct afgehandeld</strong><div>${SW.esc(spot.options.find(o => o.correct).result)}</div></div></div>`
+            : `<strong style="font-size:14px;">${SW.esc(spot.question)}</strong>
+               <div class="option-list">
+                 ${optsList.map((o, i) => `
+                   <button type="button" class="choice-btn" data-safety="${o.id}">
+                     <span class="choice-marker">${i + 1}</span>
+                     <span>${SW.esc(o.text)}</span>
+                   </button>`).join('')}
+               </div>`}`;
+      }
+
+      const sidebar = SW.sidebarHTML({
+        kd: 'B1-K1-W1 · KD p. 8',
+        variantShort: v.short,
+        briefHTML: v.briefHTML,
+        mistakes: state.mistakes,
+        mistakesId: 'g1-mistakes',
+        retryId: 'g1-retry',
+        steps: [
+          { label: `Wijkplekken & 2-staps gesprek (${Object.keys(state.visited).length}/${v.hotspots.length})`, done: dlgDone && collectedList.length >= 2, current: !dlgDone, errors: state.stepErrors.dlg },
+          { label: 'Veiligheidssignaal (Meldcode)', done: state.safetyResolved, blocked: state.safetyBlocked, current: dlgDone && !state.safetyResolved, errors: state.stepErrors.safety },
+          { label: '2 bronnen op notitieboek spelden', done: state.chosenSources.length === 2, current: state.safetyResolved && state.chosenSources.length < 2, errors: 0 },
+          { label: 'Leefgebied & feitelijke onderbouwing', done: state.completed, current: canSubmit && !state.completed, errors: state.stepErrors.report }
+        ],
+        safetyText: 'Werk met feitelijke observaties, geen automatische juridische conclusies en geen herleidbare persoonsgegevens (AVG). Bij onveiligheid: volg direct intern Meldcode-overleg.',
+        terms: [
+          ['Outreachend werken', 'Bewoners actief opzoeken in hun eigen leefomgeving.'],
+          ['Leefgebieden', 'O.a. financiële bestaanszekerheid, sociale relaties en dagbesteding (KD p. 6).'],
+          ['Meldcode', 'Stappenplan bij signalen van huiselijk geweld, uitbuiting of acute onveiligheid.'],
+          ['Fictieve wijkafspraak', 'Bij acute onveiligheid direct intern overleg met de wijkcoördinator.']
+        ]
+      });
+
+      root.innerHTML = `
+        <div class="wb-shell">
+          <div class="wb-main">
+            ${SW.bannerHTML(state.banner.type, state.banner.title, bannerText, { actionsHTML: hintBtnHTML })}
+
+            <section class="wb-stage" aria-label="Wijkkaart Noorderkade en veldnotitieboek">
+              <div class="wb-stage-top">
+                <h2 class="wb-stage-title">Werkplek: Wijkkaart, Loep &amp; Veldnotitieboek</h2>
+                <span class="pill" id="g1-progress">Plekken: ${Object.keys(state.visited).length}/${v.hotspots.length} · Bronnen: ${collectedList.length}</span>
+              </div>
+              <div class="svg-box">${renderWorkbenchSVG(v, state)}</div>
+
+              <div class="tool-tray" aria-label="Actieve locatie op de wijkkaart">
+                <div class="tool-tray-header">
+                  <strong style="font-size:14.5px;">Actieve plek: ${SW.esc(spot.name)}</strong>
+                  <span class="badge-tag">${SW.esc(spot.tag)}</span>
+                </div>
+                ${spotTrayHTML}
+              </div>
+            </section>
+
+            <section class="card" aria-label="Signaalkaart invullen">
+              <h2 style="margin:0 0 6px;font-size:16px;">Veldnotitieboek afronden: onderbouw met 2 bronnen</h2>
+              <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">
+                Speld <strong>precies 2 onafhankelijke bronnen</strong> die elkaar bevestigen op je notitieboek, kies het leefgebied en kies de feitelijke onderbouwing.
+              </p>
+
+              <strong style="font-size:13.5px;">1. Speld 2 bronnen op het notitieboek (${state.chosenSources.length}/2):</strong>
+              ${collectedList.length === 0
+                ? '<p style="font-size:13.5px;color:var(--text-muted);margin:6px 0;">Klik een locatie aan en noteer de observatie via de loep of rond het gesprek af.</p>'
+                : `<div class="option-list">
+                    ${collectedList.map(src => {
+                      const sel = state.chosenSources.includes(src.id);
+                      return `<button type="button" class="choice-btn" data-src="${src.id}" aria-pressed="${sel}" ${state.safetyBlocked ? 'disabled' : ''}>
+                        <span class="choice-marker">${sel ? '✓' : '+'}</span>
+                        <span><strong>${SW.esc(src.title)}</strong> <span class="badge-tag">${SW.esc(src.kind)}</span><br><span style="font-size:13px;color:var(--text-muted);">${SW.esc(src.text)}</span></span>
+                      </button>`;
+                    }).join('')}
+                  </div>`}
+
+              <div style="margin-top:12px;">
+                <label for="g1-leefgebied" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:5px;">2. Primair leefgebied (KD p. 6):</label>
+                <select id="g1-leefgebied" class="cert-input" style="font-weight:500;font-size:14px;" ${state.safetyBlocked ? 'disabled' : ''}>
+                  <option value="">— Kies een leefgebied —</option>
+                  ${LEEFGEBIEDEN.map(l => `<option value="${l.id}" ${state.chosenLeefgebied === l.id ? 'selected' : ''}>${SW.esc(l.label)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div style="margin-top:12px;">
+                <strong style="font-size:13.5px;">3. Onderbouwende samenvatting voor het wijkteam:</strong>
+                <div class="option-list">
+                  ${state.shuffledFramings.map((f, idx) => {
+                    const sel = state.chosenFraming === f.id;
+                    return `<button type="button" class="choice-btn" data-frame="${f.id}" aria-pressed="${sel}" ${state.safetyBlocked ? 'disabled' : ''}>
+                      <span class="choice-marker">${sel ? '✓' : idx + 1}</span>
+                      <span>${SW.esc(f.text)}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="g1-check" ${!canSubmit || state.safetyBlocked ? 'disabled' : ''}>Wijksignaal vastleggen</button>
+                ${!canSubmit && !state.safetyBlocked ? '<span style="font-size:13px;color:var(--text-muted);">Noteer minstens 2 bronnen en handel de Meldcode-check af.</span>' : ''}
+              </div>
+
+              ${state.completed ? SW.feedbackHTML('ok', 'Oefening 1 afgerond!', 'Het wijksignaal is met twee onafhankelijke bronnen onderbouwd op je veldnotitieboek, de Meldcode-check is veilig afgerond en je formulering is feitelijk.') : ''}
+            </section>
+          </div>
+
+          <aside class="wb-side" aria-label="Opdracht en voortgang">${sidebar}</aside>
+        </div>
+      `;
+
+      root.querySelectorAll('[data-spot]').forEach(el => {
+        const activate = () => {
+          const id = el.getAttribute('data-spot');
+          state.selectedSpot = id;
+          state.showHint = false; state.hintText = '';
+          const target = v.hotspots.find(h => h.id === id);
+          if (target && target.type === 'inspect') {
+            state.banner = { type: 'info', title: `Locatie bekeken: ${target.name}`, text: state.visited[target.id] ? 'Deze observatie staat al in je dossier.' : 'Bekijk de loep en klik op ‘Noteer observatie’ om dit als bron op te nemen.' };
+          } else if (target) {
+            state.banner = { type: 'info', title: `${target.name} geopend`, text: target.type === 'safety' ? 'Beoordeel dit veiligheidssignaal zorgvuldig volgens de Meldcode.' : 'Voer het korte 2-staps gesprek met de bewoner.' };
+          }
+          SW.beep('info');
+          rerender();
+        };
+        el.addEventListener('click', activate);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+      });
+
+      const logLoupeEl = root.querySelector('[data-log-loupe]');
+      if (logLoupeEl) {
+        const act = () => logInspectSpot(spot);
+        logLoupeEl.addEventListener('click', act);
+        logLoupeEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      }
+      const logBtn = root.querySelector('#g1-log-fact');
+      if (logBtn) logBtn.addEventListener('click', () => logInspectSpot(spot));
+
+      root.querySelectorAll('[data-dlg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const turnIdx = Math.min(state.dialogueStep, spot.turns.length - 1);
+          const turn = spot.turns[turnIdx];
+          const choice = turn.options.find(o => o.id === btn.getAttribute('data-dlg'));
+          if (!choice) return;
+          if (choice.correct) {
+            state.trust = Math.min(100, state.trust + 15);
+            if (turnIdx === 0) {
+              state.dialogueStep = 1;
+              state.banner = { type: 'ok', title: 'Stap 1/2 geslaagd — bewoner blijft in gesprek', text: choice.result + ' Kies nu een open vervolgvraag (stap 2/2).' };
+            } else {
+              state.visited[spot.id] = true;
+              state.sources[choice.source.id] = choice.source;
+              state.banner = { type: 'ok', title: 'Vertrouwen gegroeid — bron verzameld', text: choice.result };
+            }
+            state.hintText = ''; state.showHint = false;
+            SW.beep('ok');
+          } else {
+            state.mistakes++; state.stepErrors.dlg++;
+            state.trust = Math.max(20, state.trust - 15);
+            state.banner = { type: 'warn', title: 'Gevolg in gesprek', text: choice.consequence };
+            state.hintText = choice.hint; state.showHint = false;
+            SW.beep('warn');
+          }
+          rerender();
+        });
+      });
+
+      root.querySelectorAll('[data-safety]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const choice = spot.options.find(o => o.id === btn.getAttribute('data-safety'));
+          if (!choice) return;
+          if (choice.correct) {
+            state.safetyResolved = true; state.safetyBlocked = false; state.visited[spot.id] = true;
+            state.banner = { type: 'ok', title: 'Meldcode veilig afgehandeld', text: choice.result };
+            state.hintText = ''; state.showHint = false;
+            SW.beep('ok');
+          } else {
+            state.mistakes++; state.stepErrors.safety++;
+            state.safetyBlocked = true;
+            state.banner = { type: 'danger', title: 'Veiligheidsblokkade', text: choice.consequence };
+            state.hintText = choice.hint; state.showHint = false;
+            SW.beep('danger');
+          }
+          rerender();
+        });
+      });
+
+      root.querySelectorAll('[data-src]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = btn.getAttribute('data-src');
+          const i = state.chosenSources.indexOf(sid);
+          if (i >= 0) state.chosenSources.splice(i, 1);
+          else if (state.chosenSources.length < 2) state.chosenSources.push(sid);
+          else { state.chosenSources.shift(); state.chosenSources.push(sid); }
+          SW.beep('info');
+          rerender();
+        });
+      });
+
+      const lgSel = root.querySelector('#g1-leefgebied');
+      if (lgSel) lgSel.addEventListener('change', () => { state.chosenLeefgebied = lgSel.value; rerender(); });
+      root.querySelectorAll('[data-frame]').forEach(btn => btn.addEventListener('click', () => { state.chosenFraming = btn.getAttribute('data-frame'); rerender(); }));
+
+      const hintBtn = root.querySelector('#g1-show-hint');
+      if (hintBtn) hintBtn.addEventListener('click', () => { state.showHint = true; rerender(); });
+
+      const checkBtn = root.querySelector('#g1-check');
+      if (checkBtn) checkBtn.addEventListener('click', () => {
+        if (state.safetyBlocked || !state.safetyResolved) return;
+        const issues = [];
+        let hint = '';
+        const sortedChosen = state.chosenSources.slice().sort().join(',');
+        const sortedCorrect = v.correctSources.slice().sort().join(',');
+        if (state.chosenSources.length !== 2) {
+          issues.push('Speld precies twee onafhankelijke bronnen op je veldnotitieboek.');
+          hint = 'Combineer twee feitelijke bronnen die op hetzelfde patroon wijzen.';
+        } else if (sortedChosen !== sortedCorrect) {
+          issues.push('De gekozen broncombinatie bevat een ononderbouwde mening of een niet-passende melding.');
+          hint = 'Kijk welke twee bronnen (bewonersgesprek + locatie-/partnernotitie) hetzelfde concrete wijkpatroon bevestigen.';
+        }
+        if (state.chosenLeefgebied !== v.correctLeefgebied) {
+          issues.push('Het gekozen leefgebied sluit niet aan bij de kern van de verzamelde signalen.');
+          hint = hint || 'Lees de twee kloppende bronnen nog eens: over welk leefgebied uit KD p. 6 gaat dit hoofdsignaal?';
+        }
+        if (state.chosenFraming !== v.correctFraming) {
+          issues.push('De gekozen samenvatting bevat een aanname of voorbarige conclusie over rechten/plichten.');
+          hint = hint || 'Blijf bij feitelijke signalen en een open vervolgstap met bewoners en netwerk.';
+        }
+        if (issues.length === 0) {
+          state.completed = true;
+          state.banner = { type: 'ok', title: 'Wijksignaal onderbouwd en vastgelegd!', text: 'Twee onafhankelijke bronnen, het juiste leefgebied en een feitelijke samenvatting zijn vastgelegd.' };
+          state.hintText = ''; state.showHint = false;
+          SW.beep('ok');
+          SW.saveProgress('game1', { done: true, mistakes: state.mistakes, variant: v.id });
+          if (opts && opts.onComplete) opts.onComplete();
+        } else {
+          state.mistakes++; state.stepErrors.report++;
+          state.banner = { type: 'warn', title: 'Signaalkaart nog niet compleet', text: issues.join(' ') };
+          state.hintText = hint; state.showHint = false;
+          SW.beep('warn');
+        }
+        rerender();
+      });
+
+      root.querySelector('#g1-retry').addEventListener('click', () => {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        initState();
+        render();
+      });
+    }
+
+    initState();
+    render();
+
+    return {
+      help: {
+        steps: [
+          'Klik op locaties op de wijkkaart en klik bij observaties op de loep om het feit te noteren.',
+          'Voer het 2-staps gesprek (eerst aansluiten, dan open doorvragen) en handel de Meldcode veilig af.',
+          'Speld precies 2 onafhankelijke, feitelijke bronnen op het veldnotitieboek.',
+          'Kies het passende leefgebied en een feitelijke samenvatting zonder voorbarige conclusies.'
+        ],
+        terms: [
+          ['Outreachend werken', 'Bewoners actief opzoeken in hun eigen leefomgeving.'],
+          ['Leefgebieden', 'O.a. wonen, financiële bestaanszekerheid, sociale relaties en dagbesteding (KD p. 6).'],
+          ['Meldcode', 'Stappenplan bij signalen van huiselijk geweld, uitbuiting of acute onveiligheid.']
+        ],
+        agreements: [
+          'Fictieve wijkafspraak Noorderkade: bij acute onveiligheid direct intern overleg met de wijkcoördinator.',
+          'AVG-afspraak: noteer signalen feitelijk en zonder onnodige herleidbare persoonsgegevens.'
+        ]
+      }
+    };
+  };
+})(window);
+</script>
+  <script>
+    (function () {
+      SW.initEmbed();
+      SW.initSoundToggle(document.getElementById('btn-sound'));
+      const drawer = document.getElementById('help-drawer');
+      const helpBtn = document.getElementById('btn-help');
+      SW.initHelpToggle(helpBtn, drawer);
+      const api = window.mountGame1(document.getElementById('game-root'), {
+        logoUrl: window.COLLEGE_LOGO_URL
+      });
+      if (api && api.help) SW.renderHelpContent(drawer, api.help);
+    })();
+  </script>
+</body>
+</html>
